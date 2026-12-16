@@ -473,6 +473,17 @@ input:focus,select:focus,textarea:focus{border-color:#fff}
 .sheet .seg button.lo,.sheet .vote button[aria-pressed=true]{background:color-mix(in srgb,var(--burg) 16%,#fff)}
 .sheet .seg button[aria-pressed=true],.sheet .vote button.cur{background:var(--burg);color:#fff}
 
+/* fogli: la palette chiara di prima (bianco caldo, riquadri appena più chiari, pulsanti bianchi bordati), ma piena */
+.sheet{--sheet:#f1eded;--card:#f9f7f7;background:var(--sheet)}
+.sheet .card,.sheet .set,.sheet .fsec{background:var(--card);border:1px solid rgba(0,0,0,.05)}
+.sheet .btn:not(.sun),.sheet .fchip:not([aria-pressed=true]),.sheet .x,.sheet .tag,
+.sheet .card .btn:not(.sun),.sheet .set .btn:not(.sun),.sheet .fsec .fchip:not([aria-pressed=true]){background:#fff;border:1px solid rgba(0,0,0,.1)}
+.sheet .seg button,.sheet .vote button{background:#fff;border:1px solid rgba(0,0,0,.1)}
+.sheet .seg button.lo,.sheet .vote button[aria-pressed=true]{background:#e6e1e1;border-color:rgba(0,0,0,.12)}
+.sheet .seg button[aria-pressed=true],.sheet .vote button.cur{background:var(--burg);border-color:var(--burg);color:#fff}
+.sheet input,.sheet select,.sheet textarea,.sheet .card input,.sheet .card textarea,.sheet .set input{background:#fff;border:1px solid rgba(0,0,0,.1)}
+.fbar{background:#f9f7f7}
+
 /* chi preferisce meno trasparenza o più movimento ridotto */
 @media (prefers-reduced-transparency:reduce){
  .top.scrolled,.tabs{background:#411411}
@@ -480,7 +491,7 @@ input:focus,select:focus,textarea:focus{border-color:#fff}
 }
 @media (prefers-reduced-motion:reduce){.lens,.btn,.fchip,.cd,.row,.tabs button{transition:none}}
 </style>
-<meta name="nicchia-build" content="2026-12-16T19:37:51.021Z c30e8a5f2e53">
+<meta name="nicchia-build" content="2026-12-16T19:41:38.657Z 3adbb6941a67">
 </head>
 <body>
 <header class="top"><div class="top-in"><span class="logo">La Niche</span><span class="today" id="todayLbl"></span><button class="gear" id="gear" type="button" data-act="settings" aria-label="Impostazioni, account e dati"><svg viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="3.6"/><path d="M4.8 20.2c1.1-3.7 3.9-5.6 7.2-5.6s6.1 1.9 7.2 5.6"/></svg></button></div></header>
