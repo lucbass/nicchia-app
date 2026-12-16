@@ -497,6 +497,26 @@ input:focus,select:focus,textarea:focus{border-color:#fff}
 .vrow .lnk,.vrow .lnk.sm{text-decoration:none;color:var(--mut);font-size:14px}
 .scrim{-webkit-backdrop-filter:blur(14px) saturate(120%)!important;backdrop-filter:blur(14px) saturate(120%)!important;background:rgba(4,8,16,.35)}
 
+/* testata della scheda: boccetta grande e campi "invisibili" per nome e brand */
+.sh-head2{display:grid;grid-template-columns:104px minmax(0,1fr) 40px;gap:16px;align-items:start}
+.hbt .bt{--bw:2px;width:104px;color:var(--burg)}
+.hbt .pht{width:104px;border-radius:18px}
+.hf{min-width:0;padding-top:6px}
+.sheet .inv{display:block;width:100%;border:0!important;background:none!important;box-shadow:none!important;padding:0;margin:0;min-height:0;border-radius:0;color:var(--burg);outline:none}
+.sheet .inv.nm{font:400 30px/1.1 var(--serif)!important;resize:none;overflow:hidden;height:34px}
+.sheet .inv.br{font:500 18px/1.3 var(--sans)!important;margin-top:8px;height:26px}
+.sheet .inv::placeholder{color:color-mix(in srgb,var(--burg) 32%,transparent);opacity:1}
+.sheet .inv:focus::placeholder{color:color-mix(in srgb,var(--burg) 20%,transparent)}
+.brw{position:relative}
+.brsug{position:absolute;z-index:5;left:-8px;right:-8px;top:calc(100% + 6px);background:#fff;border:1px solid rgba(0,0,0,.08);border-radius:14px;box-shadow:0 12px 30px rgba(4,8,16,.18);padding:6px;max-height:260px;overflow:auto}
+.brsug button{display:block;width:100%;text-align:start;border:0;background:none;font:500 16px var(--sans);color:var(--burg);padding:10px 10px;border-radius:10px;cursor:pointer}
+.brsug button:active{background:#eef1f6}
+.brsug p{margin:0;padding:10px;font-size:14px;color:var(--mut)}
+.hmeta{margin:10px 0 0;font-size:14px;color:var(--mut)}
+.hmeta .copb{background:var(--burg);color:#fff}
+.sh-head2 .x{margin-top:2px}
+#hProg .revp{margin-top:18px}
+
 /* chi preferisce meno trasparenza o più movimento ridotto */
 @media (prefers-reduced-transparency:reduce){
  .top.scrolled,.tabs{background:#101b2e}
@@ -504,7 +524,7 @@ input:focus,select:focus,textarea:focus{border-color:#fff}
 }
 @media (prefers-reduced-motion:reduce){.lens,.btn,.fchip,.cd,.row,.tabs button{transition:none}}
 </style>
-<meta name="nicchia-build" content="2026-12-16T22:27:29.701Z d7367f2cb96b">
+<meta name="nicchia-build" content="2026-12-16T22:40:42.395Z 15245220e1f5">
 </head>
 <body>
 <header class="top"><div class="top-in"><span class="logo">La Niche</span><span class="today" id="todayLbl"></span><button class="gear" id="gear" type="button" data-act="settings" aria-label="Impostazioni, account e dati"><svg viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="3.6"/><path d="M4.8 20.2c1.1-3.7 3.9-5.6 7.2-5.6s6.1 1.9 7.2 5.6"/></svg></button></div></header>
@@ -1005,7 +1025,7 @@ function renderHero(){
  const w=S.W.get(t),ids=(w?w.ids:[]).filter(id=>S.P.has(id));
  if(ids.length){
   const p=S.P.get(ids[0]),others=ids.slice(1).map(id=>S.P.get(id)),pl=profileLine(p);
-  el.innerHTML=frame(p,`<p class="lab">Il profumo di oggi</p><h1>${esc(p.name)}</h1><p class="brand">${esc(p.brand)}</p><div class="hchips">${heroChips(p)}</div>${pl?`<p class="why">${esc(pl)}</p>`:''}${others.length?`<p class="why">In layering con ${others.map(o=>`<button class="lnk" type="button" data-act="open" data-id="${esc(o.id)}">${esc(o.name)}</button>`).join(', ')}</p>`:''}<label class="nl" for="dayNote">Com’è andata oggi?</label><textarea id="dayNote" data-note="${t}" rows="2" placeholder="Complimenti ricevuti, durata, sensazioni…">${esc(w.note||'')}</textarea><div class="btns"><button class="btn sun" type="button" data-act="open" data-id="${esc(p.id)}">${p.todo||revMissing(p).length?'Completa la recensione':'Scheda'}</button><button class="btn ghost" type="button" data-act="pick" data-mode="replace">Cambia</button><button class="btn ghost" type="button" data-act="pick" data-mode="add">+ Layering</button></div>`);
+  el.innerHTML=frame(p,`<p class="lab">Il profumo di oggi</p><h1>${esc(p.name)}</h1><p class="brand">${esc(p.brand)}</p><div class="hchips">${heroChips(p)}</div>${pl?`<p class="why">${esc(pl)}</p>`:''}${others.length?`<p class="why">In layering con ${others.map(o=>`<button class="lnk" type="button" data-act="open" data-id="${esc(o.id)}">${esc(o.name)}</button>`).join(', ')}</p>`:''}<label class="nl" for="dayNote">Com’è andata oggi?</label><textarea id="dayNote" data-note="${t}" rows="2" placeholder="Complimenti ricevuti, durata, sensazioni…">${esc(w.note||'')}</textarea><div class="btns"><button class="btn sun" type="button" data-act="open" data-id="${esc(p.id)}">${p.todo||revMissing(p).length?'Completa la recensione':'Modifica'}</button><button class="btn ghost" type="button" data-act="pick" data-mode="replace">Cambia</button><button class="btn ghost" type="button" data-act="pick" data-mode="add">+ Layering</button></div>`);
   return;
  }
  const L=ranked(c);if(!L.length){el.innerHTML=frame(ph,`<h1>Niente da indossare</h1><p class="why msg">Tutti i profumi risultano finiti o in wishlist.</p>`);return}
@@ -1270,12 +1290,11 @@ function openDetail(id,seed){
  const flush=()=>{};
  const allTags=()=>{const s=new Set(['cop','estate','inverno','primavera','autunno','ufficio','serata','elegante','fico','marino','speziato']);for(const p of S.P.values())p.tags.forEach(t=>s.add(t));return[...s].sort()};
  const brands=()=>[...new Set([...S.P.values()].map(p=>p.brand))].sort((a,b)=>a.localeCompare(b,'it'));
- const head=()=>{
-  famMemo.delete(d);const wm=d.id?wearMap().get(d.id):null,f=fam(d);
-  const ms=revMissing(d),dn=REVF.length-ms.length;
-  const prog=`<div class="revp${ms.length?'':' ok'}"><div class="bar"><i style="width:${dn/REVF.length*100}%"></i></div><span>${ms.length?`<b>Da recensire</b> · ${dn} di ${REVF.length} · manca ${esc(ms.join(', ').toLowerCase())}`:'<b>Recensione completa</b>'}</span></div>`;
-  return`<div class="sh-head"><div>${bottle(d,true)}</div><div><h2>${esc(d.name||'Nuovo profumo')}${d.tags.includes('cop')?' <i class="copb">COP</i>':''}</h2><p>${esc(d.brand||'')}${f?' · '+esc(f[1]):''}</p>${d.id?`<p class="note">${wm?`Indossato ${wm.n} ${wm.n===1?'volta':'volte'} · ultima il ${fmtD(wm.last)}`:'Mai segnato come indossato'}</p>`:''}</div><button class="x" type="button" data-act="close" aria-label="Chiudi">×</button></div>${prog}`;
- };
+ const metaH=()=>{famMemo.delete(d);const wm=d.id?wearMap().get(d.id):null,f=fam(d);
+  return[d.tags.includes('cop')?'<i class="copb">COP</i>':'',f?esc(f[1]):'',d.id?(wm?`Indossato ${wm.n} ${wm.n===1?'volta':'volte'} · ultima il ${fmtD(wm.last)}`:'Mai indossato'):''].filter(Boolean).join(' · ')};
+ const progH=()=>{const ms=revMissing(d),dn=REVF.length-ms.length;
+  return`<div class="revp${ms.length?'':' ok'}"><div class="bar"><i style="width:${dn/REVF.length*100}%"></i></div><span>${ms.length?`<b>Da recensire</b> · ${dn} di ${REVF.length} · manca ${esc(ms.join(', ').toLowerCase())}`:'<b>Recensione completa</b>'}</span></div>`};
+ const head=()=>`<div class="sh-head2"><div class="hbt" id="hBt">${bottle(d,true)}</div><div class="hf"><textarea id="nm" class="inv nm" rows="1" placeholder="Nome" autocomplete="off" autocapitalize="words" spellcheck="false" aria-label="Nome del profumo">${esc(d.name)}</textarea><div class="brw"><input id="br" class="inv br" value="${esc(d.brand)}" placeholder="Brand" autocomplete="off" autocapitalize="words" spellcheck="false" aria-label="Brand"><div class="brsug" id="brS" hidden></div></div><p class="hmeta" id="hMeta">${metaH()}</p></div><button class="x" type="button" data-act="close" aria-label="Chiudi">×</button></div><div id="hProg">${progH()}</div>`;
  const isCop=()=>d.tags.includes('cop');
  const rating=()=>{const r=d.rating,fl=r==null?null:Math.floor(r);
   const hint=r==null?'Tocca un numero':r===10?(isCop()?'':'Tocca ancora il 10 per segnarlo COP'):'Tocca di nuovo per il mezzo voto';
@@ -1303,12 +1322,11 @@ function openDetail(id,seed){
  const dangerH=()=>d.id?(confirmDel?`<span>Eliminare ${esc(d.name)}?</span><button class="btn del" type="button" data-act="s-del2">Elimina</button><button class="lnk" type="button" data-act="s-del0">Annulla</button>`:`<button class="lnk red" type="button" data-act="s-del">Elimina dalla collezione</button>`):'';
  const phH=()=>`<label class="btn file">${d.photo?'Cambia foto':'Scatta o scegli una foto'}<input type="file" id="phFile" accept="image/*"></label>${d.photo?'<button class="lnk" type="button" data-act="s-phdel">Togli la foto</button>':''}`;
  S.phSet=async file=>{let src;try{src=await shrink(file)}catch(e){toast('Questa immagine non si apre.');return}flush();const v=await setPhoto(d.id,src);if(v){d.photo=v;orig.photo=v;$('#sh-ph').innerHTML=phH();upHead()}};
- const brNote=()=>{const v=($('#br')||{}).value;const t=(v==null?d.brand:v).trim();return t&&!brands().some(b=>norm(b)===norm(t))?`Nuovo brand: «${esc(t)}» verrà creato.`:''};
- const names=`<div class="two"><div><label class="lbl" for="br">Brand</label><input id="br" list="brl" value="${esc(d.brand)}" autocomplete="off" placeholder="Scegli o scrivi un brand nuovo"><datalist id="brl">${brands().map(b=>`<option value="${esc(b)}">`).join('')}</datalist><p class="note" id="brN" style="margin:6px 0 0"></p></div><div><label class="lbl" for="nm">Nome</label><input id="nm" value="${esc(d.name)}" autocomplete="off"></div></div>`;
+
  const card=(t,body,id)=>`<section class="card"${id?` id="${id}"`:''}>${t?`<h4>${t}</h4>`:''}${body}</section>`;
  const row=(l,body)=>`<div class="crow"><span class="k">${l}</span>${body}</div>`;
  showSheet(`<div id="sh-h">${head()}</div>
- ${isNew?card('',names):`<div class="acts"><button class="btn sun" type="button" data-act="s-wear">Indosso oggi</button><a class="btn ghost" id="fragL" href="${esc(fragURL(d))}" target="_blank" rel="noopener">Fragrantica ↗</a></div>`}
+ ${isNew?'':`<div class="acts"><button class="btn sun" type="button" data-act="s-wear">Indosso oggi</button><a class="btn ghost" id="fragL" href="${esc(fragURL(d))}" target="_blank" rel="noopener">Fragrantica ↗</a></div>`}
  ${card('Voto',`<div id="sh-r">${rating()}</div>`)}
  ${card('Stagione',`<div id="sh-se">${seasH()}</div>`)}
  ${card('Momento',`<div id="sh-mo">${momH()}</div>`)}
@@ -1318,15 +1336,24 @@ function openDetail(id,seed){
  ${card('Il mio racconto',`<textarea id="cm" rows="5" placeholder="L’apertura, come evolve sulla pelle, a cosa ti fa pensare, quando lo metti, i complimenti ricevuti…">${esc(d.comment)}</textarea>`)}
  ${card('Stato',`<div id="sh-s">${seg()}</div><p class="note sub">Nessuno dei due: è in collezione e lo usi.</p>`)}
  ${isNew?'':card('Foto',`<div class="acts" id="sh-ph" style="margin-top:0">${phH()}</div>`)}
- ${isNew?'':card('Brand e nome',names)}
  ${isNew?'':`<section class="card info" id="sh-i">${info()}</section>`}
  <div class="savebar"><p class="err" id="svW" role="alert"></p><button class="btn sun wide" type="button" data-act="s-save">${isNew?'Salva nella collezione':'Salva recensione'}</button><button class="btn ghost wide" type="button" data-act="s-draft">Salva come “ancora da recensire”</button><p class="req">Una recensione si registra solo con tutti i campi compilati: voto, stagione, momento, durata, scia, tipologia e racconto.</p></div>
  ${isNew?'':`<div class="danger" id="sh-d">${dangerH()}</div>`}`);
- const upHead=()=>{$('#sh-h').innerHTML=head();const l=$('#fragL');if(l)l.href=fragURL(d)};
+ const upHead=()=>{const b=$('#hBt');if(!b)return;b.innerHTML=bottle(d,true);$('#hMeta').innerHTML=metaH();$('#hProg').innerHTML=progH();const l=$('#fragL');if(l)l.href=fragURL(d)};
+ const fit=()=>{const t=$('#nm');t.style.height='auto';t.style.height=t.scrollHeight+'px'};fit();requestAnimationFrame(fit);
+ const sugg=()=>{const el=$('#brS'),v=norm($('#br').value).trim();
+  if(!v){el.hidden=true;return}
+  const all=brands(),ex=all.find(b=>norm(b)===v),L=all.filter(b=>norm(b)!==v&&norm(b).startsWith(v)).concat(all.filter(b=>norm(b)!==v&&!norm(b).startsWith(v)&&norm(b).includes(v))).slice(0,5);
+  el.innerHTML=L.map(b=>`<button type="button" data-b="${esc(b)}">${esc(b)}</button>`).join('')+(!ex?`<p>Nuovo brand: verrà creato «${esc($('#br').value.trim())}»</p>`:'');
+  el.hidden=!L.length&&!!ex};
  $('#cm').addEventListener('input',e=>{d.comment=e.target.value;persist()});
- $('#nm').addEventListener('input',e=>{d.name=e.target.value.trim();persist();upHead()});
- $('#br').addEventListener('input',e=>{d.brand=e.target.value.trim();persist();upHead();$('#brN').textContent=brNote().replace(/&laquo;|&raquo;/g,'')});
- $('#brN').textContent=brNote();
+ $('#nm').addEventListener('input',e=>{e.target.value=e.target.value.replace(/\n/g,'');d.name=e.target.value.trim();fit();persist()});
+ $('#nm').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();$('#br').focus()}});
+ $('#br').addEventListener('input',e=>{d.brand=e.target.value.trim();persist();sugg()});
+ $('#br').addEventListener('focus',sugg);
+ $('#br').addEventListener('blur',()=>setTimeout(()=>{const el=$('#brS');if(el)el.hidden=true},150));
+ $('#br').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();e.target.blur()}});
+ $('#brS').addEventListener('pointerdown',e=>{const b=e.target.closest('[data-b]');if(!b)return;e.preventDefault();$('#br').value=b.dataset.b;d.brand=b.dataset.b;persist();$('#brS').hidden=true;$('#br').blur()});
  const addTag=()=>{const v=norm($('#tagIn').value).replace(/#/g,'').trim();if(!v)return;if(!d.tags.includes(v)){d.tags.push(v);persist();$('#sh-t').innerHTML=tags();upHead()}$('#tagIn').value=''};
  S.ctl=async(a,b)=>{
   if(a==='s-vote'){const n=+b.dataset.v;
@@ -1336,7 +1363,9 @@ function openDetail(id,seed){
   else if(a==='s-cop'){d.tags=d.tags.filter(t=>t!=='cop');$('#sh-r').innerHTML=rating();persist();upHead()}
   else if(a==='s-save'||a==='s-draft'){
    const todo=a==='s-draft';
-   if(isNew){const nm=$('#nm').value.trim(),br=$('#br').value.trim();if(!nm||!br){toast('Servono brand e nome.');$('#br').closest('.card').classList.add('miss');return}const known=brands().find(x=>norm(x)===norm(br));d.name=nm;d.brand=known||br}
+   if(isNew){const nm=$('#nm').value.trim(),br=$('#br').value.trim();if(!nm||!br){toast('Servono nome e brand.');(nm?$('#br'):$('#nm')).focus();return}const known=brands().find(x=>norm(x)===norm(br));d.name=nm;d.brand=known||br}
+   if(!isNew&&(!d.name||!d.brand)){toast('Servono nome e brand.');(d.name?$('#br'):$('#nm')).focus();return}
+   if(isNew){}
    if(!todo&&revMissing(d).length){tried=true;markMiss();const f=$('.sheet .miss');if(f)f.scrollIntoView({behavior:'smooth',block:'center'});return}
    if(isNew){let nid=slug(d.brand)+'--'+slug(d.name),k=2;const b0=nid;while(S.P.has(nid))nid=b0+'-'+k++;d.id=nid;d.added=today();d.ord=Date.now()}
    ensureRv();d.todo=todo;dirty=false;const doc=strip(d),id=d.id;S.onClose=null;closeSheet();
@@ -1385,7 +1414,7 @@ function settingsHTML(){
   acc=`<p>Accedi con email e password: la collezione si salva online a ogni modifica e la ritrovi su qualunque dispositivo. L’accesso attiva anche Claude per schede olfattive, novità e consigli. Senza accesso la collezione resta solo su questo telefono.</p><div class="fld" style="margin-top:8px"><input id="lgEmail" type="email" autocomplete="username" placeholder="Email" aria-label="Email" value="${esc(L.email||'')}"></div><div class="fld" style="margin-top:8px"><input id="lgPass" type="password" autocomplete="current-password" placeholder="Password (almeno 8 caratteri)" aria-label="Password"></div><div class="acts"><button class="btn sun" type="button" data-act="s-login" ${L.busy?'disabled':''}>${L.busy==='in'?'Entro…':'Entra'}</button><button class="btn ghost" type="button" data-act="s-signup" ${L.busy?'disabled':''}>${L.busy==='up'?'Creo l’account…':'Crea account'}</button></div><p class="note">La prima volta tocca “Crea account”; poi usa “Entra” su ogni dispositivo.</p>`;
  }
  if(!session&&L.err)acc+=`<p class="err">${esc(L.err)}</p>`;
- const imp=S.imp?`<div class="set" style="margin-top:14px"><p class="ok">Il file contiene ${S.imp.p} profumi${S.imp.w?' e '+S.imp.w+' giorni segnati':''}.</p><p>Nella collezione ce ne sono già ${S.P.size}. Cosa faccio?</p><div class="acts"><button class="btn sun" type="button" data-act="s-imp-merge">Aggiungi solo quelli che mancano</button><button class="btn ghost" type="button" data-act="s-imp-all">Sostituisci tutta la collezione</button><button class="lnk" type="button" data-act="s-imp-no">Annulla</button></div></div>`:'';
+ const imp=S.imp?`<div class="set" style="margin-top:14px"><p class="ok">Il file contiene ${S.imp.p} profumi${S.imp.w?' e '+S.imp.w+' giorni segnati':''}.</p><p>Nella collezione ce ne sono già ${S.P.size}. Cosa faccio?</p><div class="acts"><button class="btn sun" type="button" data-act="s-imp-fill">Completa i campi vuoti e aggiungi i mancanti</button><button class="btn ghost" type="button" data-act="s-imp-merge">Aggiungi solo quelli che mancano</button><button class="btn ghost" type="button" data-act="s-imp-all">Sostituisci tutta la collezione</button><button class="lnk" type="button" data-act="s-imp-no">Annulla</button></div></div>`:'';
  const inst=!(navigator.standalone||matchMedia('(display-mode: standalone)').matches);
  return`<div class="sh-top"><h2>Account</h2><button class="x" type="button" data-act="close" aria-label="Chiudi">×</button></div>
  <section class="set"><h3>Account e Claude</h3>${acc}</section>
@@ -1417,6 +1446,7 @@ async function settingsAct(a){
  else if(a==='s-sync'){syncNow()}
  else if(a==='s-export'){exportBackup()}
  else if(a==='s-imp-merge'||a==='s-imp-all'){const e=S.imp&&S.imp.entries;S.imp=null;if(e)await doImport(e,a==='s-imp-all');renderSettings()}
+ else if(a==='s-imp-fill'){const e=S.imp&&S.imp.entries;S.imp=null;if(e)await fillImport(e);renderSettings()}
  else if(a==='s-imp-no'){S.imp=null;renderSettings()}
 }
 async function readImport(file){
@@ -1434,6 +1464,26 @@ async function doImport(entries,all){
  changed();renderAll();
  const n=add.filter(x=>x[0].startsWith('perfumes/')).length;
  toast(n?(all?'Collezione importata: ':'Aggiunti ')+n+' profumi':'Nessun profumo nuovo nel file');
+}
+/* dal file: riempie solo i campi ancora vuoti dei profumi che ci sono già, e aggiunge quelli che mancano */
+async function fillImport(entries){
+ const out=[];let filled=0,added=0;
+ for(const[k,v]of entries){
+  if(k.startsWith('perfumes/')){const id=k.slice(9),cur=S.P.get(id);
+   if(!cur){out.push([k,v]);added++;continue}
+   const n=strip(cur);let ch=false;
+   const take=(f,empty)=>{if(empty(n[f])&&!empty(v[f])){n[f]=v[f];ch=true}};
+   const E=x=>x==null||x===''||(Array.isArray(x)&&!x.length);
+   ['rating','comment','seasons','moments','durata','scia','fmt'].forEach(f=>take(f,E));
+   if(!cur.info&&v.info){n.info=v.info;ch=true}
+   if(ch){n.rv=true;out.push([k,n]);filled++}
+  }else if(k.startsWith('wears/')&&!S.W.has(k.slice(6)))out.push([k,v]);
+ }
+ if(!out.length){toast('Niente da completare: i campi erano già pieni');return}
+ try{await idb.replace(out,false)}catch(e){toast('Non riesco a salvare sul telefono. Riprova.');return}
+ for(const[k,v]of out)applyDoc(k,v);
+ changed();renderAll();
+ toast(`Completati ${filled} profumi${added?', aggiunti '+added:''}`);
 }
 async function exportBackup(){
  const name='nicchia-backup-'+today()+'.json',file=new File([JSON.stringify(snapshot(true))],name,{type:'application/json'});
