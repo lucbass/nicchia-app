@@ -8,8 +8,8 @@
   "id": "/nicchia-app/",
   "display": "standalone",
   "orientation": "portrait",
-  "background_color": "#520b14",
-  "theme_color": "#520b14",
+  "background_color": "#411411",
+  "theme_color": "#411411",
   "icons": [
     {
       "src": "/nicchia-app/icons/icon-192.png",

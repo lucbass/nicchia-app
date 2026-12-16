@@ -6,7 +6,7 @@
 <title>Nicchia</title>
 <meta name="description" content="La mia collezione di profumi di nicchia.">
 <meta name="color-scheme" content="dark">
-<meta name="theme-color" content="#520b14">
+<meta name="theme-color" content="#411411">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
@@ -19,7 +19,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:dark;
---burg:#5e0c16;--bg:var(--burg);--ink:#ffffff;--mut:rgba(255,255,255,.7);--line:rgba(255,255,255,.2);--soft:rgba(255,255,255,.1);
+--burg:#411411;--bg:var(--burg);--ink:#ffffff;--mut:rgba(255,255,255,.7);--line:rgba(255,255,255,.2);--soft:rgba(255,255,255,.1);
 --pri:#ffffff;--prif:#0b0b0b;--acc:#ffffff;
 --serif:'Instrument Serif','Times New Roman',serif;--sans:'Inter Tight',system-ui,-apple-system,sans-serif}
 *{box-sizing:border-box;min-width:0}
@@ -248,18 +248,18 @@ details.fld summary{cursor:pointer;font-weight:600;color:var(--mut);min-height:4
 :root{--g-bg:rgba(255,255,255,.09);--g-bd:rgba(255,255,255,.2);--g-blur:blur(22px) saturate(180%);
  --g-hl:inset 0 1px 0 rgba(255,255,255,.38),inset 0 -1px 0 rgba(255,255,255,.06);--g-lift:0 10px 30px rgba(24,2,4,.28);
  --spring:cubic-bezier(.3,1.45,.5,1)}
-html{background:#3d070e}
+html{background:#2f0e0c}
 body{background:
- radial-gradient(90% 55% at 12% 0%,#8c1a24 0%,transparent 62%),
- radial-gradient(80% 50% at 100% 38%,#70111a 0%,transparent 60%),
- radial-gradient(90% 60% at 0% 100%,#4a0a10 0%,transparent 65%),
- #520b14;background-attachment:fixed;padding-bottom:calc(104px + env(safe-area-inset-bottom,0px))}
+ radial-gradient(90% 55% at 12% 0%,#66231c 0%,transparent 62%),
+ radial-gradient(80% 50% at 100% 38%,#521915 0%,transparent 60%),
+ radial-gradient(90% 60% at 0% 100%,#320f0d 0%,transparent 65%),
+ #411411;background-attachment:fixed;padding-bottom:calc(104px + env(safe-area-inset-bottom,0px))}
 .glass,.top.scrolled,.tabs,.btn,.fchip,.gear,.nav,input,select,textarea,.toast,.cd.has,.rb.good,.tag,.x,.step button.sq{
  -webkit-backdrop-filter:var(--g-blur);backdrop-filter:var(--g-blur)}
 
 /* testata che diventa vetro scorrendo */
 .top{position:sticky;top:0;z-index:15;border-bottom:1px solid transparent;transition:background .3s,border-color .3s}
-.top.scrolled{background:rgba(82,11,20,.42);border-bottom-color:var(--g-bd)}
+.top.scrolled{background:rgba(65,20,17,.42);border-bottom-color:var(--g-bd)}
 
 /* controlli a capsula */
 .btn{border-radius:999px;border-color:var(--g-bd);background:var(--g-bg);box-shadow:var(--g-hl);transition:transform .35s var(--spring),background .2s}
@@ -280,7 +280,7 @@ input,select,textarea{border-radius:16px;background:rgba(255,255,255,.07);border
 
 /* barra delle sezioni: capsula sospesa con lente che scivola */
 .tabs{left:50%;right:auto;bottom:calc(10px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);width:min(calc(100% - 24px),460px);padding:6px;border-radius:999px;
- background:rgba(82,11,20,.38);border:1px solid var(--g-bd);box-shadow:var(--g-hl),var(--g-lift)}
+ background:rgba(65,20,17,.38);border:1px solid var(--g-bd);box-shadow:var(--g-hl),var(--g-lift)}
 .tabs button{position:relative;z-index:1;min-height:54px;max-width:none;border-radius:999px;transition:transform .35s var(--spring),color .2s}
 .lens{position:absolute;z-index:0;top:6px;bottom:6px;left:0;width:0;border-radius:999px;background:rgba(255,255,255,.16);
  box-shadow:inset 0 1px 0 rgba(255,255,255,.5),inset 0 -1px 0 rgba(255,255,255,.1),inset 0 0 12px rgba(255,255,255,.08);
@@ -332,12 +332,12 @@ input,select,textarea{border-radius:16px;background:rgba(255,255,255,.07);border
 
 /* chi preferisce meno trasparenza o più movimento ridotto */
 @media (prefers-reduced-transparency:reduce){
- .top.scrolled,.tabs{background:#520b14}
+ .top.scrolled,.tabs{background:#411411}
  .sheet{background:#fff}
 }
 @media (prefers-reduced-motion:reduce){.lens,.btn,.fchip,.cd,.row,.tabs button{transition:none}}
 </style>
-<meta name="nicchia-build" content="2026-12-16T18:13:21.069Z 71be453fb858">
+<meta name="nicchia-build" content="2026-12-16T18:28:12.609Z e7dea591d0d7">
 </head>
 <body>
 <header class="top"><div class="top-in"><span class="logo">Nicchia</span><span class="today" id="todayLbl"></span><button class="gear" id="gear" type="button" data-act="settings" aria-label="Impostazioni, account e dati"><svg viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="3.6"/><path d="M4.8 20.2c1.1-3.7 3.9-5.6 7.2-5.6s6.1 1.9 7.2 5.6"/></svg></button></div></header>
