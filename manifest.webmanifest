@@ -1,0 +1,31 @@
+{
+  "name": "Nicchia",
+  "short_name": "Nicchia",
+  "description": "La mia collezione di profumi di nicchia.",
+  "lang": "it",
+  "start_url": "/nicchia-app/",
+  "scope": "/nicchia-app/",
+  "id": "/nicchia-app/",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#1c040b",
+  "theme_color": "#1c040b",
+  "icons": [
+    {
+      "src": "/nicchia-app/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/nicchia-app/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "/nicchia-app/icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
