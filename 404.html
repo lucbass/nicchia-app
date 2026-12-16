@@ -385,6 +385,15 @@ input,select,textarea{border-radius:16px;background:rgba(255,255,255,.07);border
 button,a,.row{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 input,select,textarea{font-size:16px!important}
 
+/* avanzamento recensione */
+.revp{margin-top:14px;display:grid;gap:7px}
+.revp .bar{height:4px;border-radius:4px;background:rgba(0,0,0,.08);overflow:hidden}
+.revp .bar i{display:block;height:100%;background:var(--burg);border-radius:4px;transition:width .3s var(--spring,ease)}
+.revp span{font-size:13px;color:var(--mut)}
+.revp b{color:var(--burg);font-weight:600}
+.revp.ok b{color:var(--ink)}
+.row .todo{display:inline-block;width:7px;height:7px;border-radius:50%;border:1.5px solid currentColor;opacity:.55;margin-left:6px;vertical-align:middle}
+
 /* filtri */
 .fsec{margin-top:20px}
 .fsec h3{font-size:20px}
@@ -403,7 +412,7 @@ input,select,textarea{font-size:16px!important}
 }
 @media (prefers-reduced-motion:reduce){.lens,.btn,.fchip,.cd,.row,.tabs button{transition:none}}
 </style>
-<meta name="nicchia-build" content="2026-12-16T19:14:08.469Z 4fb6791037a3">
+<meta name="nicchia-build" content="2026-12-16T19:28:02.595Z be8e38472302">
 </head>
 <body>
 <header class="top"><div class="top-in"><span class="logo">La Niche</span><span class="today" id="todayLbl"></span><button class="gear" id="gear" type="button" data-act="settings" aria-label="Impostazioni, account e dati"><svg viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="3.6"/><path d="M4.8 20.2c1.1-3.7 3.9-5.6 7.2-5.6s6.1 1.9 7.2 5.6"/></svg></button></div></header>
@@ -568,8 +577,10 @@ function bottle(p,label){
 /* stato */
 const S={P:new Map(),W:new Map(),PH:new Map(),pOk:false,slow:false,err:null,ro:false,q:'',F:null,sort:'brand',sugg:0,occ:'',ask:null,disc:null,batch:null,pick:null,ctl:null,onClose:null};
 /* filtri combinabili: tra gruppi vale "e", dentro un gruppo vale "o" */
-const FG={r:'Voto',se:'Stagione',mo:'Giorno o sera',dur:'Durata',scia:'Scia',br:'Brand',fmt:'Tipologia',fam:'Famiglia olfattiva',worn:'Indossato',tag:'Tag',st:'Stato',info:'Scheda dal web'};
-const FMAIN=['r','se','mo','dur','scia','br','fmt'];
+const REVF=[['rating','Voto',p=>p.rating!=null],['seasons','Stagione',p=>!!(p.seasons&&p.seasons.length)],['moments','Momento',p=>!!(p.moments&&p.moments.length)],['durata','Durata',p=>!!p.durata],['scia','Scia',p=>!!p.scia],['fmt','Tipologia',p=>!!p.fmt],['comment','Racconto',p=>!!(p.comment||'').trim()]];
+const revMissing=p=>REVF.filter(f=>!f[2](p)).map(f=>f[1]);
+const FG={rev:'Recensione',r:'Voto',se:'Stagione',mo:'Giorno o sera',dur:'Durata',scia:'Scia',br:'Brand',fmt:'Tipologia',fam:'Famiglia olfattiva',worn:'Indossato',tag:'Tag',st:'Stato',info:'Scheda dal web'};
+const FMAIN=['rev','r','se','mo','dur','scia','br','fmt'];
 const F0=()=>Object.fromEntries(Object.keys(FG).map(k=>[k,[]]));
 const RB=[['r9','9 e oltre',r=>r>=9],['r8','8 – 8,5',r=>r>=8&&r<9],['r7','7 – 7,5',r=>r>=7&&r<8],['r6','6 – 6,5',r=>r>=6&&r<7],['rlow','sotto il 6',r=>r!=null&&r<6],['rnone','da votare',r=>r==null]];
 const WORN=[['never','mai indossati'],['30','negli ultimi 30 giorni'],['often','5 volte o più']];
@@ -586,6 +597,7 @@ function momentsOf(p){
  return['giorno','notte'].filter(x=>o.has(x));
 }
 function fVal(p,k,wm,t){
+ if(k==='rev')return[revMissing(p).length?'todo':'done'];
  if(k==='r'){const b=RB.find(x=>x[2](p.rating));return b?[b[0]]:[]}
  if(k==='se'){const v=seasonsOf(p);return v.length?v:['none']}
  if(k==='mo'){const v=momentsOf(p);return v.length?v:['none']}
@@ -600,6 +612,7 @@ function fVal(p,k,wm,t){
  return[];
 }
 function fLabel(k,v){
+ if(k==='rev')return v==='todo'?'da recensire':'recensiti';
  if(k==='r')return(RB.find(x=>x[0]===v)||[0,v])[1];
  if(k==='se')return v==='none'?'non indicata':v;
  if(k==='mo')return v==='none'?'non indicato':MOM[v]||v;
@@ -900,7 +913,7 @@ function renderHero(){
  const w=S.W.get(t),ids=(w?w.ids:[]).filter(id=>S.P.has(id));
  if(ids.length){
   const p=S.P.get(ids[0]),others=ids.slice(1).map(id=>S.P.get(id)),pl=profileLine(p);
-  el.innerHTML=frame(p,`<p class="lab">Il profumo di oggi</p><h1>${esc(p.name)}</h1><p class="brand">${esc(p.brand)}</p><div class="hchips">${heroChips(p)}</div>${pl?`<p class="why">${esc(pl)}</p>`:''}${others.length?`<p class="why">In layering con ${others.map(o=>`<button class="lnk" type="button" data-act="open" data-id="${esc(o.id)}">${esc(o.name)}</button>`).join(', ')}</p>`:''}<label class="nl" for="dayNote">Com’è andata oggi?</label><textarea id="dayNote" data-note="${t}" rows="2" placeholder="Complimenti ricevuti, durata, sensazioni…">${esc(w.note||'')}</textarea><div class="btns"><button class="btn sun" type="button" data-act="open" data-id="${esc(p.id)}">Scheda</button><button class="btn ghost" type="button" data-act="pick" data-mode="replace">Cambia</button><button class="btn ghost" type="button" data-act="pick" data-mode="add">+ Layering</button></div>`);
+  el.innerHTML=frame(p,`<p class="lab">Il profumo di oggi</p><h1>${esc(p.name)}</h1><p class="brand">${esc(p.brand)}</p><div class="hchips">${heroChips(p)}</div>${pl?`<p class="why">${esc(pl)}</p>`:''}${others.length?`<p class="why">In layering con ${others.map(o=>`<button class="lnk" type="button" data-act="open" data-id="${esc(o.id)}">${esc(o.name)}</button>`).join(', ')}</p>`:''}<label class="nl" for="dayNote">Com’è andata oggi?</label><textarea id="dayNote" data-note="${t}" rows="2" placeholder="Complimenti ricevuti, durata, sensazioni…">${esc(w.note||'')}</textarea><div class="btns"><button class="btn sun" type="button" data-act="open" data-id="${esc(p.id)}">${revMissing(p).length?'Completa la recensione':'Scheda'}</button><button class="btn ghost" type="button" data-act="pick" data-mode="replace">Cambia</button><button class="btn ghost" type="button" data-act="pick" data-mode="add">+ Layering</button></div>`);
   return;
  }
  const L=ranked(c);if(!L.length){el.innerHTML=frame(ph,`<h1>Niente da indossare</h1><p class="why msg">Tutti i profumi risultano finiti o in wishlist.</p>`);return}
@@ -987,7 +1000,7 @@ function renderColl(){
  $('#profile').innerHTML=`<summary><h3>Il tuo naso</h3></summary><p>Le famiglie dei ${loved.length} profumi con voto 8 o più. Tocca per filtrare.</p>`+FL.map(([k,n])=>{const f=FAM.find(x=>x[0]===k);return`<button class="pbar" type="button" data-act="ffam" data-v="${k}" aria-pressed="${S.F.fam.includes(k)}" style="--c:${f[2]}"><span>${f[1]}</span><i style="width:${n/mx*100}%"></i><b>${n}</b></button>`}).join('');
  // filtri: pulsante, filtri attivi rimovibili, scorciatoie
  const n=fCount(),act=[];for(const k in FG)for(const v of S.F[k])act.push([k,v]);
- const quick=[['r','r9','Voto 9+'],['tag','cop','COP'],['r','rnone','Da votare'],['fmt','campione','Campioncini'],['worn','never','Mai indossati']];
+ const quick=[['r','r9','Voto 9+'],['tag','cop','COP'],['rev','todo','Da recensire'],['fmt','campione','Campioncini'],['worn','never','Mai indossati']];
  $('#filters').innerHTML=`<button class="fchip fbtn" type="button" data-act="filters" aria-pressed="${n>0}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4"/></svg>Filtri${n?' · '+n:''}</button>`+(act.length?act.map(([k,v])=>`<button class="fchip" type="button" data-act="funset" data-k="${k}" data-v="${esc(v)}" aria-pressed="true" aria-label="${esc('Togli il filtro '+FG[k]+': '+fLabel(k,v))}">${esc(fLabel(k,v))} ×</button>`).join('')+(act.length>1?'<button class="lnk" type="button" data-act="freset">Azzera</button>':''):quick.map(([k,v,l])=>`<button class="fchip" type="button" data-act="fquick" data-k="${k}" data-v="${esc(v)}">${esc(l)}</button>`).join(''));
  $('#sort').value=S.sort;
  renderList();
@@ -1000,7 +1013,7 @@ function filtered(){
 function rowHTML(p,withBrand,wm){
  const meta=[withBrand?p.brand:'',FMT[p.fmt]||'',STL[p.status]||'',p.qty>1?'×'+p.qty:'',...p.tags.filter(t=>t!=='cop').map(tagL),wm&&wm.get(p.id)?'indossato '+wm.get(p.id).n+'×':''].filter(Boolean).join(' · ');
  const cm=(p.comment||'').split('\n')[0];
- return`<button class="row" type="button" data-act="open" data-id="${esc(p.id)}"><span class="dot" style="--c:${famColor(p)}"></span><span class="rt"><b>${esc(p.name)}${p.tags.includes('cop')?' <i class="copb">COP</i>':''}</b>${meta?`<small>${esc(meta)}</small>`:''}${cm?`<em>${esc(cm)}</em>`:''}</span>${rb(p.rating)}</button>`;
+ return`<button class="row" type="button" data-act="open" data-id="${esc(p.id)}"><span class="dot" style="--c:${famColor(p)}"></span><span class="rt"><b>${esc(p.name)}${p.tags.includes('cop')?' <i class="copb">COP</i>':''}${revMissing(p).length?' <i class="todo" title="Da recensire"></i>':''}</b>${meta?`<small>${esc(meta)}</small>`:''}${cm?`<em>${esc(cm)}</em>`:''}</span>${rb(p.rating)}</button>`;
 }
 function renderList(){
  const el=$('#list');
@@ -1108,7 +1121,7 @@ function filtersHTML(){
   for(const p of C)for(const v of fVal(p,k,wm,t))all.set(v,0);
   for(const p of base)for(const v of fVal(p,k,wm,t))cnt.set(v,(cnt.get(v)||0)+1);
   let keys=[...all.keys()];
-  const order={r:RB.map(x=>x[0]),st:['uso','finito'],scia:['1','2','3','4','5','none'],dur:['1','2','3','4','5','none'],se:[...SEA4,'none'],mo:['giorno','notte','none'],fmt:[...Object.keys(FMT),'none'],worn:WORN.map(x=>x[0]),info:['yes','no'],fam:[...FAM.map(x=>x[0]),'none']}[k];
+  const order={rev:['todo','done'],r:RB.map(x=>x[0]),st:['uso','finito'],scia:['1','2','3','4','5','none'],dur:['1','2','3','4','5','none'],se:[...SEA4,'none'],mo:['giorno','notte','none'],fmt:[...Object.keys(FMT),'none'],worn:WORN.map(x=>x[0]),info:['yes','no'],fam:[...FAM.map(x=>x[0]),'none']}[k];
   if(order)keys=order.filter(x=>all.has(x));
   else keys.sort((a,b)=>(cnt.get(b)||0)-(cnt.get(a)||0)||a.localeCompare(b,'it'));
   if(k==='br'&&bq)keys=keys.filter(x=>norm(x).includes(bq));
@@ -1158,13 +1171,15 @@ function openDetail(id,seed){
  const d=JSON.parse(JSON.stringify(base)),orig=JSON.parse(JSON.stringify(base));
  let changed=false,tm=null,confirmDel=false,enriching=false,enrErr='';
  const isNew=!d.id;
- const persist=()=>{if(!d.id)return;changed=true;clearTimeout(tm);tm=setTimeout(()=>{tm=null;saveDoc('perfumes/'+d.id,strip(d))},500)};
+ const persist=()=>{upHead();if(!d.id)return;changed=true;clearTimeout(tm);tm=setTimeout(()=>{tm=null;saveDoc('perfumes/'+d.id,strip(d))},500)};
  const flush=()=>{if(tm){clearTimeout(tm);tm=null;saveDoc('perfumes/'+d.id,strip(d))}};
  const allTags=()=>{const s=new Set(['cop','estate','inverno','primavera','autunno','ufficio','serata','elegante','fico','marino','speziato']);for(const p of S.P.values())p.tags.forEach(t=>s.add(t));return[...s].sort()};
  const brands=()=>[...new Set([...S.P.values()].map(p=>p.brand))].sort((a,b)=>a.localeCompare(b,'it'));
  const head=()=>{
   famMemo.delete(d);const wm=d.id?wearMap().get(d.id):null,f=fam(d);
-  return`<div class="sh-head"><div>${bottle(d,true)}</div><div><h2>${esc(d.name||'Nuovo profumo')}${d.tags.includes('cop')?' <i class="copb">COP</i>':''}</h2><p>${esc(d.brand||'')}${f?' · '+esc(f[1]):''}</p>${d.id?`<p class="note">${wm?`Indossato ${wm.n} ${wm.n===1?'volta':'volte'} · ultima il ${fmtD(wm.last)}`:'Mai segnato come indossato'}</p>`:''}</div><button class="x" type="button" data-act="close" aria-label="Chiudi">×</button></div>`;
+  const ms=revMissing(d),dn=REVF.length-ms.length;
+  const prog=`<div class="revp${ms.length?'':' ok'}"><div class="bar"><i style="width:${dn/REVF.length*100}%"></i></div><span>${ms.length?`<b>Da recensire</b> · ${dn} di ${REVF.length} · manca ${esc(ms.join(', ').toLowerCase())}`:'<b>Recensione completa</b>'}</span></div>`;
+  return`<div class="sh-head"><div>${bottle(d,true)}</div><div><h2>${esc(d.name||'Nuovo profumo')}${d.tags.includes('cop')?' <i class="copb">COP</i>':''}</h2><p>${esc(d.brand||'')}${f?' · '+esc(f[1]):''}</p>${d.id?`<p class="note">${wm?`Indossato ${wm.n} ${wm.n===1?'volta':'volte'} · ultima il ${fmtD(wm.last)}`:'Mai segnato come indossato'}</p>`:''}</div><button class="x" type="button" data-act="close" aria-label="Chiudi">×</button></div>${prog}`;
  };
  const isCop=()=>d.tags.includes('cop');
  const rating=()=>{const r=d.rating,fl=r==null?null:Math.floor(r);
@@ -1202,7 +1217,7 @@ function openDetail(id,seed){
  ${card('Voto',`<div id="sh-r">${rating()}</div>`)}
  ${card('Carattere',row('Stagione',`<div id="sh-se">${seasH()}</div>`)+row('Momento',`<div id="sh-mo">${momH()}</div>`)+row('Durata',`<div id="sh-durata">${dots('durata')}</div>`)+row('Scia',`<div id="sh-scia">${dots('scia')}</div>`))}
  ${card('La boccetta',row('Tipologia',`<div id="sh-f">${fmtH()}</div>`)+row('Stato',`<div id="sh-s">${seg()}</div><p class="note sub">Nessuno dei due: è in collezione e lo usi.</p>`)+(isNew?'':row('Foto',`<div class="acts" id="sh-ph" style="margin-top:0">${phH()}</div>`)))}
- ${card('Il mio racconto',`<textarea id="cm" rows="5" placeholder="L’apertura, come evolve sulla pelle, a cosa ti fa pensare, quando lo metti, i complimenti ricevuti…">${esc(d.comment)}</textarea>`+row('Tag',`<div class="chips" id="sh-t">${tags()}</div><div class="askrow"><input id="tagIn" list="tgl" placeholder="es. regalo, preferito" autocomplete="off" aria-label="Nuovo tag"><button class="btn ghost" type="button" data-act="s-tag">Aggiungi</button></div><datalist id="tgl">${allTags().filter(t=>t!=='cop').map(t=>`<option value="${esc(t)}">`).join('')}</datalist>`))}
+ ${card('Il mio racconto',`<textarea id="cm" rows="5" placeholder="L’apertura, come evolve sulla pelle, a cosa ti fa pensare, quando lo metti, i complimenti ricevuti…">${esc(d.comment)}</textarea>`)}
  ${isNew?'':card('Brand e nome',names)}
  ${isNew?'':`<section class="card info" id="sh-i">${info()}</section>`}
  <div class="savebar">${isNew?`<p class="req">Brand e nome sono obbligatori. Il resto puoi completarlo dopo.</p><button class="btn sun wide" type="button" data-act="s-create">Salva nella collezione</button>`:`<button class="btn sun wide" type="button" data-act="s-save">Salva</button>`}</div>
@@ -1213,7 +1228,6 @@ function openDetail(id,seed){
  $('#br').addEventListener('input',e=>{d.brand=e.target.value.trim();persist();upHead();$('#brN').textContent=brNote().replace(/&laquo;|&raquo;/g,'')});
  $('#brN').textContent=brNote();
  const addTag=()=>{const v=norm($('#tagIn').value).replace(/#/g,'').trim();if(!v)return;if(!d.tags.includes(v)){d.tags.push(v);persist();$('#sh-t').innerHTML=tags();upHead()}$('#tagIn').value=''};
- $('#tagIn').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();addTag()}});
  S.ctl=async(a,b)=>{
   if(a==='s-vote'){const n=+b.dataset.v;
    if(n===10&&d.rating===10){d.tags=isCop()?d.tags.filter(t=>t!=='cop'):[...d.tags,'cop'];if(isCop())toast('COP: lo vuoi comprare')}
