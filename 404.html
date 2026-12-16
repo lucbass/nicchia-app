@@ -2,7 +2,7 @@
 <html lang="it">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>La Niche</title>
 <meta name="description" content="La mia collezione di profumi di nicchia.">
 <meta name="color-scheme" content="dark">
@@ -24,7 +24,7 @@
 --serif:'Newsreader',Georgia,serif;--sans:'Inter Tight',system-ui,-apple-system,sans-serif}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
-html{-webkit-text-size-adjust:100%;scroll-padding-top:72px;background:var(--burg)}
+html{-webkit-text-size-adjust:100%;touch-action:pan-x pan-y;-webkit-tap-highlight-color:transparent;scroll-padding-top:72px;background:var(--burg)}
 body{margin:0;background:var(--burg);color:var(--ink);font:16px/1.5 var(--sans);overflow-x:clip;padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))}
 h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.08;margin:0;letter-spacing:-.012em}
 h1{font-size:clamp(34px,7.4vw,46px)}
@@ -43,7 +43,7 @@ select option{color:#0b0b0b}
 /* testata */
 .top{padding:calc(12px + env(safe-area-inset-top,0px)) max(18px,4vw,env(safe-area-inset-right,0px)) 12px max(18px,4vw,env(safe-area-inset-left,0px));border-bottom:1px solid var(--line)}
 .top-in{max-width:1000px;margin:auto;display:flex;align-items:center;gap:14px}
-.logo{font:500 15px/1 var(--sans);letter-spacing:.26em;text-transform:uppercase}
+.logo{font:400 26px/1 var(--serif);letter-spacing:.01em}
 .today{color:var(--mut);font-size:13px;margin-inline-start:auto}
 .gear{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:transparent;color:var(--ink);display:grid;place-items:center;cursor:pointer;flex:none}
 .gear svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.6}
@@ -351,6 +351,40 @@ input,select,textarea{border-radius:16px;background:rgba(255,255,255,.07);border
 .fmore{margin-top:24px;border-top:1px solid var(--line);padding-top:6px}
 .fmore summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center;color:var(--mut)}
 
+/* scheda: card uniformi */
+.sheet .card{background:rgba(255,255,255,.72);border:1px solid rgba(0,0,0,.06);border-radius:20px;padding:14px 14px 16px;margin-top:12px}
+.sheet .card h4{margin:0 0 10px;font:600 12px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--mut)}
+.sheet .card.info h3{margin:0 0 10px;font:600 12px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--mut)}
+.crow+.crow{margin-top:14px;padding-top:14px;border-top:1px solid rgba(0,0,0,.06)}
+.crow .k{display:block;font-size:13px;font-weight:600;margin-bottom:8px}
+.card textarea+.crow{margin-top:14px}
+.seg{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:6px}
+.seg button{min-height:42px;padding:0 4px;border-radius:12px;border:1px solid rgba(0,0,0,.1);background:#fff;color:var(--ink);font:500 14px/1.1 var(--sans);cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:background .15s,color .15s}
+.seg[style*="--n:5"] button{font-size:13px;padding:0 2px}
+.seg button.lo{background:color-mix(in srgb,var(--burg) 14%,#fff)}
+.seg button[aria-pressed=true]{background:var(--burg);border-color:var(--burg);color:#fff}
+.note.sub{margin:8px 0 0;font-size:13px}
+.vote{gap:5px}
+.sheet .vote button{border-color:rgba(0,0,0,.1);background:#fff;font-size:14px}
+.sheet .vote button[aria-pressed=true]{background:color-mix(in srgb,var(--burg) 14%,#fff);border-color:rgba(0,0,0,.1)}
+.sheet .vote button.cur{background:var(--burg);border-color:var(--burg);color:#fff}
+.vrow{display:flex;align-items:baseline;gap:10px;margin-top:12px}
+.vrow .note{margin:0;flex:1;font-size:13px}
+.copbox{display:grid;grid-template-columns:auto minmax(0,1fr) 36px;gap:12px;align-items:center;margin-top:14px;padding:12px 12px 12px 14px;border-radius:16px;background:var(--burg);color:#fff}
+.copbox b{display:block;font:400 20px/1.15 var(--serif)}
+.copbox small{opacity:.75;font-size:13px}
+.copbox .x{width:32px;height:32px;min-height:0;background:rgba(255,255,255,.14);color:#fff;border:0}
+.copb{display:inline-block;font:700 11px/1 var(--sans);letter-spacing:.14em;padding:5px 8px 4px;border-radius:999px;background:#fff;color:var(--burg);vertical-align:middle;font-style:normal}
+.copbox .copb{font-size:13px;padding:7px 10px 6px}
+.copb.lg{font-size:13px;padding:9px 12px 8px;align-self:center}
+.sh-head h2 .copb{background:var(--burg);color:#fff;font-size:11px;position:relative;top:-4px}
+.row .copb{background:#fff;color:var(--burg);margin-left:6px;font-size:10px;padding:4px 7px 3px}
+.savebar{margin-top:20px}
+.btn.wide{width:100%;min-height:52px;font-size:17px}
+.sheet .danger{margin-top:8px;text-align:center}
+button,a,.row{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+input,select,textarea{font-size:16px!important}
+
 /* filtri */
 .fsec{margin-top:20px}
 .fsec h3{font-size:20px}
@@ -369,7 +403,7 @@ input,select,textarea{border-radius:16px;background:rgba(255,255,255,.07);border
 }
 @media (prefers-reduced-motion:reduce){.lens,.btn,.fchip,.cd,.row,.tabs button{transition:none}}
 </style>
-<meta name="nicchia-build" content="2026-12-16T18:58:34.683Z c28cb31c8837">
+<meta name="nicchia-build" content="2026-12-16T19:14:08.469Z 4fb6791037a3">
 </head>
 <body>
 <header class="top"><div class="top-in"><span class="logo">La Niche</span><span class="today" id="todayLbl"></span><button class="gear" id="gear" type="button" data-act="settings" aria-label="Impostazioni, account e dati"><svg viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="3.6"/><path d="M4.8 20.2c1.1-3.7 3.9-5.6 7.2-5.6s6.1 1.9 7.2 5.6"/></svg></button></div></header>
@@ -853,7 +887,7 @@ const hay=p=>norm([p.brand,p.name,p.comment,p.tags.join(' '),STL[p.status]||'',F
 const OCC=['Ufficio','Cena','Appuntamento','Tempo libero','Evento elegante','Viaggio','Sport'];
 const MOODS=['Fresco','Avvolgente','Pulito','Discreto','Audace','Sensuale'];
 function profileLine(p){const b=[];const m=momentsOf(p);if(m.length)b.push(m.length===2?'giorno e sera':MOM[m[0]].toLowerCase());if(p.scia)b.push('scia '+SCIA[p.scia]);if(p.durata)b.push('dura '+DUR[p.durata]);if(p.fmt)b.push(FMT[p.fmt].toLowerCase());return b.join(' · ')}
-function heroChips(p){return rb(p.rating)+seasonsOf(p).map(x=>`<span class="tag">${esc(x)}</span>`).join('')}
+function heroChips(p){return rb(p.rating)+(p.tags.includes('cop')?'<span class="copb lg">COP</span>':'')+seasonsOf(p).map(x=>`<span class="tag">${esc(x)}</span>`).join('')}
 function renderHero(){
  const el=$('#hero');
  if(document.activeElement&&document.activeElement.id==='dayNote')return;
@@ -964,9 +998,9 @@ function filtered(){
  return L;
 }
 function rowHTML(p,withBrand,wm){
- const meta=[withBrand?p.brand:'',FMT[p.fmt]||'',STL[p.status]||'',p.qty>1?'×'+p.qty:'',...p.tags.map(tagL),wm&&wm.get(p.id)?'indossato '+wm.get(p.id).n+'×':''].filter(Boolean).join(' · ');
+ const meta=[withBrand?p.brand:'',FMT[p.fmt]||'',STL[p.status]||'',p.qty>1?'×'+p.qty:'',...p.tags.filter(t=>t!=='cop').map(tagL),wm&&wm.get(p.id)?'indossato '+wm.get(p.id).n+'×':''].filter(Boolean).join(' · ');
  const cm=(p.comment||'').split('\n')[0];
- return`<button class="row" type="button" data-act="open" data-id="${esc(p.id)}"><span class="dot" style="--c:${famColor(p)}"></span><span class="rt"><b>${esc(p.name)}</b>${meta?`<small>${esc(meta)}</small>`:''}${cm?`<em>${esc(cm)}</em>`:''}</span>${rb(p.rating)}</button>`;
+ return`<button class="row" type="button" data-act="open" data-id="${esc(p.id)}"><span class="dot" style="--c:${famColor(p)}"></span><span class="rt"><b>${esc(p.name)}${p.tags.includes('cop')?' <i class="copb">COP</i>':''}</b>${meta?`<small>${esc(meta)}</small>`:''}${cm?`<em>${esc(cm)}</em>`:''}</span>${rb(p.rating)}</button>`;
 }
 function renderList(){
  const el=$('#list');
@@ -1130,16 +1164,23 @@ function openDetail(id,seed){
  const brands=()=>[...new Set([...S.P.values()].map(p=>p.brand))].sort((a,b)=>a.localeCompare(b,'it'));
  const head=()=>{
   famMemo.delete(d);const wm=d.id?wearMap().get(d.id):null,f=fam(d);
-  return`<div class="sh-head"><div>${bottle(d,true)}</div><div><h2>${esc(d.name||'Nuovo profumo')}</h2><p>${esc(d.brand||'')}${f?' · '+esc(f[1]):''}</p>${d.id?`<p class="note">${wm?`Indossato ${wm.n} ${wm.n===1?'volta':'volte'} · ultima il ${fmtD(wm.last)}`:'Mai segnato come indossato'}</p>`:''}</div><button class="x" type="button" data-act="close" aria-label="Chiudi">×</button></div>`;
+  return`<div class="sh-head"><div>${bottle(d,true)}</div><div><h2>${esc(d.name||'Nuovo profumo')}${d.tags.includes('cop')?' <i class="copb">COP</i>':''}</h2><p>${esc(d.brand||'')}${f?' · '+esc(f[1]):''}</p>${d.id?`<p class="note">${wm?`Indossato ${wm.n} ${wm.n===1?'volta':'volte'} · ultima il ${fmtD(wm.last)}`:'Mai segnato come indossato'}</p>`:''}</div><button class="x" type="button" data-act="close" aria-label="Chiudi">×</button></div>`;
  };
- const rating=()=>{const r=d.rating,fl=r==null?null:Math.floor(r);return`<div class="vote">${[1,2,3,4,5,6,7,8,9,10].map(n=>`<button type="button" data-act="s-vote" data-v="${n}" aria-pressed="${fl!=null&&n<=fl}" class="${fl===n?'cur':''}" aria-label="Voto ${n}">${n}</button>`).join('')}</div><p class="note vnote"><b class="vbig">${r==null?'–':fmtR(r)}</b>${r==null?'Tocca un numero':r<10?'Tocca di nuovo lo stesso numero per il mezzo voto':''}${r!=null?' · <button class="lnk sm" type="button" data-act="s-vote" data-v="0">togli</button>':''}</p>`};
+ const isCop=()=>d.tags.includes('cop');
+ const rating=()=>{const r=d.rating,fl=r==null?null:Math.floor(r);
+  const hint=r==null?'Tocca un numero':r===10?(isCop()?'':'Tocca ancora il 10 per segnarlo COP'):'Tocca di nuovo per il mezzo voto';
+  return`<div class="vote">${[1,2,3,4,5,6,7,8,9,10].map(n=>`<button type="button" data-act="s-vote" data-v="${n}" aria-pressed="${fl!=null&&n<=fl}" class="${fl===n?'cur':''}" aria-label="Voto ${n}">${n}</button>`).join('')}</div>
+  <div class="vrow"><b class="vbig">${r==null?'–':fmtR(r)}</b><span class="note">${hint}</span>${r!=null?'<button class="lnk sm" type="button" data-act="s-vote" data-v="0">Togli</button>':''}</div>
+  ${isCop()?`<div class="copbox"><span class="copb">COP</span><div><b>Lo voglio comprare</b><small>Un profumo che ti piacerebbe comprare</small></div><button class="x sm" type="button" data-act="s-cop" aria-label="Togli COP">×</button></div>`:''}`};
  const ensureRv=()=>{if(!d.rv){d.seasons=seasonsOf(d);d.moments=momentsOf(d);d.rv=true}};
- const seasH=()=>SEA4.map(x=>`<button class="fchip" type="button" data-act="s-sea" data-v="${x}" aria-pressed="${seasonsOf(d).includes(x)}">${x[0].toUpperCase()+x.slice(1)}</button>`).join('');
- const momH=()=>Object.entries(MOM).map(([k,l])=>`<button class="fchip" type="button" data-act="s-mom" data-v="${k}" aria-pressed="${momentsOf(d).includes(k)}">${l}</button>`).join('');
- const fmtH=()=>Object.entries(FMT).map(([k,l])=>`<button class="fchip" type="button" data-act="s-fmt" data-v="${k}" aria-pressed="${d.fmt===k}">${l}${FMTN[k]?`<small>${FMTN[k]}</small>`:''}</button>`).join('');
- const seg=()=>Object.entries(STL).map(([s,l])=>`<button class="fchip" type="button" data-act="s-st" data-v="${s}" aria-pressed="${d.status===s}">${l}</button>`).join('');
- const dots=k=>[1,2,3,4,5].map(n=>`<button type="button" data-act="s-dot" data-k="${k}" data-v="${n}" class="${(d[k]||0)>=n?'on':''}" aria-label="${k} ${n} su 5: ${(k==='scia'?SCIA:DUR)[n]}"><i></i></button>`).join('')+`<span class="dlab">${d[k]?(k==='scia'?SCIA:DUR)[d[k]]:'non indicata'}</span>`;
- const tags=()=>d.tags.length?d.tags.map(t=>`<span class="tagx">${esc(tagL(t))}<button type="button" data-act="s-untag" data-v="${esc(t)}" aria-label="Togli ${esc(t)}">×</button></span>`).join(''):'<span class="note">Nessun tag</span>';
+ const segH=(act,items,on,scale)=>`<div class="seg" style="--n:${items.length<=5?items.length:3}">${items.map(([v,l],i)=>`<button type="button" data-act="${act}" data-v="${v}" aria-pressed="${on(v)}"${scale&&scale>i+1?' class="lo"':''}>${l}</button>`).join('')}</div>`;
+ const seasH=()=>segH('s-sea',SEA4.map(x=>[x,x[0].toUpperCase()+x.slice(1)]),v=>seasonsOf(d).includes(v));
+ const momH=()=>segH('s-mom',Object.entries(MOM),v=>momentsOf(d).includes(v));
+ const fmtH=()=>segH('s-fmt',Object.entries(FMT).map(([k,l])=>[k,k==='flacone'?'Altro':k==='ml125'?'125+ ml':l]),v=>d.fmt===v);
+ const seg=()=>segH('s-st',Object.entries(STL),v=>d.status===v);
+ const SHORT={durata:['','< 2h','2–4h','4–6h','6–8h','8h +'],scia:['','Intima','Leggera','Media','Ampia','Enorme']};
+ const dots=k=>segH('s-dot" data-k="'+k,[1,2,3,4,5].map(n=>[n,SHORT[k][n]]),v=>d[k]===v,d[k]||0)+`<p class="note sub">${d[k]?(k==='scia'?'Scia '+SCIA[d[k]]:'Dura '+DUR[d[k]]):'Non indicata'}</p>`;
+ const tags=()=>d.tags.filter(t=>t!=='cop').length?d.tags.filter(t=>t!=='cop').map(t=>`<span class="tagx">${esc(tagL(t))}<button type="button" data-act="s-untag" data-v="${esc(t)}" aria-label="Togli ${esc(t)}">×</button></span>`).join(''):'<span class="note">Nessun tag</span>';
  const info=()=>{
   const i=d.info;
   const btn=smp&&d.id?`<button class="btn ${i?'ghost':'sun'}" type="button" data-act="s-enrich" ${enriching?'disabled':''}>${enriching?'Cerco…':i?'Aggiorna dal web':'Cerca la scheda sul web'}</button>`:'';
@@ -1154,22 +1195,18 @@ function openDetail(id,seed){
  S.phSet=async file=>{let src;try{src=await shrink(file)}catch(e){toast('Questa immagine non si apre.');return}flush();const v=await setPhoto(d.id,src);if(v){d.photo=v;orig.photo=v;$('#sh-ph').innerHTML=phH();upHead()}};
  const brNote=()=>{const v=($('#br')||{}).value;const t=(v==null?d.brand:v).trim();return t&&!brands().some(b=>norm(b)===norm(t))?`Nuovo brand: «${esc(t)}» verrà creato.`:''};
  const names=`<div class="two"><div><label class="lbl" for="br">Brand</label><input id="br" list="brl" value="${esc(d.brand)}" autocomplete="off" placeholder="Scegli o scrivi un brand nuovo"><datalist id="brl">${brands().map(b=>`<option value="${esc(b)}">`).join('')}</datalist><p class="note" id="brN" style="margin:6px 0 0"></p></div><div><label class="lbl" for="nm">Nome</label><input id="nm" value="${esc(d.name)}" autocomplete="off"></div></div>`;
+ const card=(t,body,id)=>`<section class="card"${id?` id="${id}"`:''}>${t?`<h4>${t}</h4>`:''}${body}</section>`;
+ const row=(l,body)=>`<div class="crow"><span class="k">${l}</span>${body}</div>`;
  showSheet(`<div id="sh-h">${head()}</div>
- ${isNew?`<div class="fld">${names}<p class="req">Brand e nome sono obbligatori. Il resto puoi completarlo dopo.</p><div class="acts"><button class="btn sun" type="button" data-act="s-create">Salva nella collezione</button></div></div>`:`<div class="acts"><button class="btn sun" type="button" data-act="s-wear">Indosso oggi</button><a class="btn ghost" id="fragL" href="${esc(fragURL(d))}" target="_blank" rel="noopener">Fragrantica ↗</a></div>`}
- <section class="rev"><h3>La mia recensione</h3>
- <div class="fld"><span class="lbl">Voto</span><div id="sh-r">${rating()}</div></div>
- <div class="fld"><span class="lbl">Stagione</span><div class="chips" id="sh-se">${seasH()}</div></div>
- <div class="fld"><span class="lbl">Giorno o sera</span><div class="chips" id="sh-mo">${momH()}</div></div>
- <div class="fld"><span class="lbl">Durata</span><div class="dots" id="sh-durata">${dots('durata')}</div></div>
- <div class="fld"><span class="lbl">Scia</span><div class="dots" id="sh-scia">${dots('scia')}</div></div>
- <div class="fld"><span class="lbl">Tipologia</span><div class="chips" id="sh-f">${fmtH()}</div></div>
- <div class="fld"><label for="cm">Il mio racconto</label><textarea id="cm" rows="6" placeholder="Com’è: l’apertura, come evolve sulla pelle, a cosa ti fa pensare, quando lo metti, i complimenti ricevuti…">${esc(d.comment)}</textarea></div>
- ${isNew?'':`<div class="fld"><span class="lbl">Brand e nome</span>${names}</div>`}
- </section>
- ${isNew?'':`<div class="fld"><span class="lbl">La tua boccetta</span><div class="acts" id="sh-ph" style="margin-top:0">${phH()}</div></div>`}
- <div class="fld"><span class="lbl">Stato</span><div class="chips" id="sh-s">${seg()}</div><p class="note" style="margin:6px 0 0">Nessuno dei due: è in collezione e lo usi.</p></div>
- <div class="fld"><span class="lbl">Tag</span><div class="chips" id="sh-t">${tags()}</div><div class="askrow"><input id="tagIn" list="tgl" placeholder="es. cop, regalo, preferito" autocomplete="off" aria-label="Nuovo tag"><button class="btn ghost" type="button" data-act="s-tag">Aggiungi</button></div><datalist id="tgl">${allTags().map(t=>`<option value="${esc(t)}">`).join('')}</datalist></div>
- ${isNew?'':`<div class="info" id="sh-i">${info()}</div><div class="danger" id="sh-d">${dangerH()}</div>`}`);
+ ${isNew?card('',names):`<div class="acts"><button class="btn sun" type="button" data-act="s-wear">Indosso oggi</button><a class="btn ghost" id="fragL" href="${esc(fragURL(d))}" target="_blank" rel="noopener">Fragrantica ↗</a></div>`}
+ ${card('Voto',`<div id="sh-r">${rating()}</div>`)}
+ ${card('Carattere',row('Stagione',`<div id="sh-se">${seasH()}</div>`)+row('Momento',`<div id="sh-mo">${momH()}</div>`)+row('Durata',`<div id="sh-durata">${dots('durata')}</div>`)+row('Scia',`<div id="sh-scia">${dots('scia')}</div>`))}
+ ${card('La boccetta',row('Tipologia',`<div id="sh-f">${fmtH()}</div>`)+row('Stato',`<div id="sh-s">${seg()}</div><p class="note sub">Nessuno dei due: è in collezione e lo usi.</p>`)+(isNew?'':row('Foto',`<div class="acts" id="sh-ph" style="margin-top:0">${phH()}</div>`)))}
+ ${card('Il mio racconto',`<textarea id="cm" rows="5" placeholder="L’apertura, come evolve sulla pelle, a cosa ti fa pensare, quando lo metti, i complimenti ricevuti…">${esc(d.comment)}</textarea>`+row('Tag',`<div class="chips" id="sh-t">${tags()}</div><div class="askrow"><input id="tagIn" list="tgl" placeholder="es. regalo, preferito" autocomplete="off" aria-label="Nuovo tag"><button class="btn ghost" type="button" data-act="s-tag">Aggiungi</button></div><datalist id="tgl">${allTags().filter(t=>t!=='cop').map(t=>`<option value="${esc(t)}">`).join('')}</datalist>`))}
+ ${isNew?'':card('Brand e nome',names)}
+ ${isNew?'':`<section class="card info" id="sh-i">${info()}</section>`}
+ <div class="savebar">${isNew?`<p class="req">Brand e nome sono obbligatori. Il resto puoi completarlo dopo.</p><button class="btn sun wide" type="button" data-act="s-create">Salva nella collezione</button>`:`<button class="btn sun wide" type="button" data-act="s-save">Salva</button>`}</div>
+ ${isNew?'':`<div class="danger" id="sh-d">${dangerH()}</div>`}`);
  const upHead=()=>{$('#sh-h').innerHTML=head();const l=$('#fragL');if(l)l.href=fragURL(d)};
  $('#cm').addEventListener('input',e=>{d.comment=e.target.value;persist()});
  $('#nm').addEventListener('input',e=>{d.name=e.target.value.trim();persist();upHead()});
@@ -1178,7 +1215,12 @@ function openDetail(id,seed){
  const addTag=()=>{const v=norm($('#tagIn').value).replace(/#/g,'').trim();if(!v)return;if(!d.tags.includes(v)){d.tags.push(v);persist();$('#sh-t').innerHTML=tags();upHead()}$('#tagIn').value=''};
  $('#tagIn').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();addTag()}});
  S.ctl=async(a,b)=>{
-  if(a==='s-vote'){const n=+b.dataset.v;d.rating=n===0?null:d.rating===n&&n<10?n+.5:d.rating===n+.5?n:n;$('#sh-r').innerHTML=rating();persist();upHead()}
+  if(a==='s-vote'){const n=+b.dataset.v;
+   if(n===10&&d.rating===10){d.tags=isCop()?d.tags.filter(t=>t!=='cop'):[...d.tags,'cop'];if(isCop())toast('COP: lo vuoi comprare')}
+   else d.rating=n===0?null:d.rating===n?n+.5:n;
+   $('#sh-r').innerHTML=rating();persist();upHead()}
+  else if(a==='s-cop'){d.tags=d.tags.filter(t=>t!=='cop');$('#sh-r').innerHTML=rating();persist();upHead()}
+  else if(a==='s-save'){flush();closeSheet();toast('Salvato')}
   else if(a==='s-sea'){ensureRv();const v=b.dataset.v;d.seasons=d.seasons.includes(v)?d.seasons.filter(x=>x!==v):SEA4.filter(x=>x===v||d.seasons.includes(x));$('#sh-se').innerHTML=seasH();persist();upHead()}
   else if(a==='s-mom'){ensureRv();const v=b.dataset.v;d.moments=d.moments.includes(v)?d.moments.filter(x=>x!==v):['giorno','notte'].filter(x=>x===v||d.moments.includes(x));$('#sh-mo').innerHTML=momH();persist()}
   else if(a==='s-fmt'){d.fmt=d.fmt===b.dataset.v?'':b.dataset.v;$('#sh-f').innerHTML=fmtH();persist()}
@@ -1394,6 +1436,7 @@ setAI();renderAll();
  try{loadEntries(await idb.all())}catch(e){S.err='idb'}
  S.pOk=true;renderAll();
  if(session)syncNow();
+ ['gesturestart','gesturechange'].forEach(t=>document.addEventListener(t,e=>e.preventDefault(),{passive:false}));
  getWeather(false).then(w=>{if(w){renderHero();if(tab()==='oggi')renderAsk()}}).catch(()=>{});
 })();
 document.addEventListener('visibilitychange',()=>{if(!session)return;if(document.visibilityState==='visible')syncNow();else if(syncSt().dirty){clearTimeout(syncT);syncNow()}});
