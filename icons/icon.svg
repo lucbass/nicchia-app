@@ -1,23 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024">
- <defs>
-  <radialGradient id="bg" cx="30%" cy="18%" r="95%">
-   <stop offset="0" stop-color="#8e1a3c"/><stop offset=".55" stop-color="#4a0b1f"/><stop offset="1" stop-color="#1c040b"/>
-  </radialGradient>
-  <linearGradient id="cap" x1="0" y1="0" x2="1" y2="0">
-   <stop offset="0" stop-color="#f3dca4"/><stop offset=".5" stop-color="#d9b878"/><stop offset="1" stop-color="#9c7533"/>
-  </linearGradient>
-  <linearGradient id="juice" x1="0" y1="0" x2="0" y2="1">
-   <stop offset="0" stop-color="#c2405f"/><stop offset="1" stop-color="#6b0f2a"/>
-  </linearGradient>
-  <clipPath id="body"><rect x="302" y="420" width="420" height="430" rx="70"/></clipPath>
- </defs>
- <rect width="1024" height="1024" fill="url(#bg)"/>
- <rect x="372" y="170" width="280" height="190" rx="22" fill="url(#cap)"/>
- <rect x="452" y="356" width="120" height="70" fill="#ffffff" opacity=".85"/>
- <g clip-path="url(#body)">
-  <rect x="300" y="540" width="430" height="320" fill="url(#juice)"/>
-  <rect x="610" y="400" width="140" height="480" fill="#000" opacity=".18"/>
-  <rect x="338" y="468" width="22" height="330" rx="11" fill="#fff" opacity=".7"/>
- </g>
- <rect x="302" y="420" width="420" height="430" rx="70" fill="none" stroke="#ffffff" stroke-width="22"/>
+ <rect width="1024" height="1024" fill="#5c0a24"/>
+ <rect x="392" y="190" width="240" height="170" fill="#ffffff"/>
+ <rect x="462" y="360" width="100" height="64" fill="#ffffff"/>
+ <rect x="312" y="424" width="400" height="420" rx="56" fill="none" stroke="#ffffff" stroke-width="26"/>
+ <rect x="325" y="560" width="374" height="271" fill="#ffffff"/>
 </svg>
