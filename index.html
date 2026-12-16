@@ -411,6 +411,68 @@ input,select,textarea{font-size:16px!important}
 .toast{border-radius:999px;background:rgba(15,2,6,.72);border:1px solid rgba(255,255,255,.18);box-shadow:var(--g-hl),var(--g-lift);bottom:calc(92px + env(safe-area-inset-bottom,0px))}
 .pick,.dcard{border-bottom-color:var(--line)}
 
+
+/* ===== tinta unita: burgundy, nero e bianco pieni; il vetro resta solo sulla barra in basso ===== */
+:root{--s1:#521b17;--s2:#5f221d;--sheet:#f2eeed;--card:#fff;--hair:rgba(255,255,255,.1);--r-card:24px;--r-ctl:14px}
+html,body{background:#411411}
+body{background-attachment:scroll}
+*:not(.tabs):not(.lens){-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+.top.scrolled{background:#411411;border-bottom-color:var(--hair)}
+.btn,.fchip,.gear,.nav,.x,.tag,.rb.good{background:var(--s1);border-color:transparent;box-shadow:none}
+.btn.sun,.fchip[aria-pressed=true],.gear[data-on=true]{background:#fff;color:#0b0b0b;border-color:#fff;box-shadow:none}
+.btn{border-radius:var(--r-ctl)}
+input,select,textarea{background:var(--s1);border-color:transparent;box-shadow:none;border-radius:var(--r-ctl)}
+input:focus,select:focus,textarea:focus{border-color:#fff}
+.toast{background:#0b0b0b;border:0;box-shadow:0 8px 24px rgba(0,0,0,.3);border-radius:var(--r-ctl)}
+.tabs .lens{background:rgba(255,255,255,.16)}
+/* sezioni come riquadri arrotondati */
+.block,#askBlock,.profile,.grp,.calsum,.dcard,.set{background:var(--s1);border:0;border-radius:var(--r-card);padding:20px 18px}
+#askBlock{margin-top:8px}
+#askBlock .btn:not(.sun),#askBlock .fchip:not([aria-pressed=true]),.block .btn:not(.sun),.block .fchip:not([aria-pressed=true]),#askBlock input,.block .rb.good{background:var(--s2)}
+.block{margin-top:14px}
+.block h2,#askBlock h2{margin-top:0}
+.profile{margin-top:18px}
+.grp{padding:16px 16px 6px;margin-top:12px;break-inside:avoid}
+#list{column-gap:12px}
+.grp h3{border-bottom:0;padding-bottom:4px}
+.grp .row:last-child,.block .row:last-child,.mrow:last-child{border-bottom:0}
+.row,.mrow{border-bottom-color:var(--hair)}
+.calsum{padding:14px 18px;margin-top:14px}
+.cd{background:var(--s1);border-radius:12px}
+.cd.has{background:var(--s2)}
+.samp,.sea{background:var(--s2);border:0;box-shadow:none;border-radius:20px}
+.samp .btn:not(.sun),.sea .btn:not(.sun){background:var(--s1)}
+.pick{border-bottom-color:var(--hair)}
+.hero-art{background:radial-gradient(closest-side,color-mix(in srgb,var(--c) 30%,transparent),transparent)}
+/* fogli bianchi pieni, riquadri bianchi su grigio caldo */
+.scrim{background:rgba(20,4,3,.5)}
+.sheet{--g-bg:#fff;--g-bd:rgba(0,0,0,.08);background:var(--sheet);border:0;box-shadow:0 -10px 40px rgba(0,0,0,.25);border-radius:28px}
+.sheet .btn,.sheet .fchip,.sheet .x,.sheet .tag,.sheet .gear{background:#fff;color:#0b0b0b;border-color:rgba(0,0,0,.08)}
+.sheet .btn.sun{background:var(--burg);color:#fff;border-color:var(--burg)}
+.sheet .fchip[aria-pressed=true]{background:#0b0b0b;color:#fff;border-color:#0b0b0b}
+.sheet input,.sheet select,.sheet textarea{background:#fff;border-color:rgba(0,0,0,.1)}
+.sheet .card input,.sheet .card textarea,.sheet .set input{background:var(--sheet);border-color:transparent}
+.sheet .card input:focus,.sheet .card textarea:focus,.sheet .set input:focus{border-color:var(--burg)}
+.sheet .card{background:var(--card);border:0;border-radius:20px}
+.sheet .card .btn:not(.sun){background:var(--sheet);border-color:transparent}
+.sheet .set{background:var(--card);border-radius:20px;padding:18px 16px;margin-top:12px}
+.sheet .set h3{margin-top:0;font:600 12px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--mut);margin-bottom:12px}
+.sheet .set .btn:not(.sun){background:var(--sheet);border-color:transparent}
+.sheet .fsec{background:var(--card);border-radius:20px;padding:16px;margin-top:12px}
+.sheet .fsec .fchip:not([aria-pressed=true]){background:var(--sheet);border-color:transparent}
+.sheet .fmore{border-top:0}
+.fbar{background:#fff;border-top:1px solid rgba(0,0,0,.06)}
+.sheet .x{border:0;background:#fff}
+.sheet .row,.sheet .pick{border-bottom-color:rgba(0,0,0,.07)}
+.acchead{display:flex;align-items:center;gap:14px;margin-bottom:6px}
+.avatar{width:52px;height:52px;border-radius:50%;background:var(--burg);color:#fff;display:grid;place-items:center;font:400 24px/1 var(--serif);flex:none}
+.acchead b{display:block;font-weight:600}
+.acchead small{color:var(--mut);font-size:14px}
+.seg button,.vote button{box-shadow:none}
+.sheet .seg button,.sheet .vote button{background:var(--sheet);border-color:transparent}
+.sheet .seg button.lo,.sheet .vote button[aria-pressed=true]{background:color-mix(in srgb,var(--burg) 16%,#fff)}
+.sheet .seg button[aria-pressed=true],.sheet .vote button.cur{background:var(--burg);color:#fff}
+
 /* chi preferisce meno trasparenza o più movimento ridotto */
 @media (prefers-reduced-transparency:reduce){
  .top.scrolled,.tabs{background:#411411}
@@ -418,7 +480,7 @@ input,select,textarea{font-size:16px!important}
 }
 @media (prefers-reduced-motion:reduce){.lens,.btn,.fchip,.cd,.row,.tabs button{transition:none}}
 </style>
-<meta name="nicchia-build" content="2026-12-16T19:31:24.774Z eddd96840802">
+<meta name="nicchia-build" content="2026-12-16T19:37:51.021Z c30e8a5f2e53">
 </head>
 <body>
 <header class="top"><div class="top-in"><span class="logo">La Niche</span><span class="today" id="todayLbl"></span><button class="gear" id="gear" type="button" data-act="settings" aria-label="Impostazioni, account e dati"><svg viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="3.6"/><path d="M4.8 20.2c1.1-3.7 3.9-5.6 7.2-5.6s6.1 1.9 7.2 5.6"/></svg></button></div></header>
@@ -1289,14 +1351,14 @@ function settingsHTML(){
  let acc;
  if(session){
   const state=syncing?'Salvataggio online in corso…':syncErr?syncErr:st.dirty?'Ci sono modifiche ancora da salvare online.':st.at?'Salvata online '+fmtAt(st.at)+'.':'Non ancora salvata online.';
-  acc=`<p>Accesso con <span class="ok">${esc(session.email)}</span>. Claude è attivo per schede olfattive, novità e consigli; la collezione si salva anche online e la ritrovi uguale su ogni dispositivo.</p><p class="note">${esc(state)}${Object.keys(phQ()).length?' '+Object.keys(phQ()).length+' foto da salvare online.':''}${phErr?' '+esc(phErr):''}</p><div class="acts"><button class="btn ghost" type="button" data-act="s-sync" ${syncing?'disabled':''}>Salva ora</button><button class="lnk" type="button" data-act="s-out">Esci</button></div>`;
+  acc=`<div class="acchead"><span class="avatar">${esc((session.email||'?')[0].toUpperCase())}</span><div><b>${esc(session.email)}</b><small>${syncErr?'Problema col salvataggio online':'Account attivo'}</small></div></div><p>Claude è attivo per schede olfattive, novità e consigli; la collezione si salva anche online e la ritrovi uguale su ogni dispositivo.</p><p class="note">${esc(state)}${Object.keys(phQ()).length?' '+Object.keys(phQ()).length+' foto da salvare online.':''}${phErr?' '+esc(phErr):''}</p><div class="acts"><button class="btn ghost" type="button" data-act="s-sync" ${syncing?'disabled':''}>Salva ora</button><button class="lnk" type="button" data-act="s-out">Esci</button></div>`;
  }else{
   acc=`<p>Accedi con email e password: la collezione si salva online a ogni modifica e la ritrovi su qualunque dispositivo. L’accesso attiva anche Claude per schede olfattive, novità e consigli. Senza accesso la collezione resta solo su questo telefono.</p><div class="fld" style="margin-top:8px"><input id="lgEmail" type="email" autocomplete="username" placeholder="Email" aria-label="Email" value="${esc(L.email||'')}"></div><div class="fld" style="margin-top:8px"><input id="lgPass" type="password" autocomplete="current-password" placeholder="Password (almeno 8 caratteri)" aria-label="Password"></div><div class="acts"><button class="btn sun" type="button" data-act="s-login" ${L.busy?'disabled':''}>${L.busy==='in'?'Entro…':'Entra'}</button><button class="btn ghost" type="button" data-act="s-signup" ${L.busy?'disabled':''}>${L.busy==='up'?'Creo l’account…':'Crea account'}</button></div><p class="note">La prima volta tocca “Crea account”; poi usa “Entra” su ogni dispositivo.</p>`;
  }
  if(!session&&L.err)acc+=`<p class="err">${esc(L.err)}</p>`;
  const imp=S.imp?`<div class="set" style="margin-top:14px"><p class="ok">Il file contiene ${S.imp.p} profumi${S.imp.w?' e '+S.imp.w+' giorni segnati':''}.</p><p>Nella collezione ce ne sono già ${S.P.size}. Cosa faccio?</p><div class="acts"><button class="btn sun" type="button" data-act="s-imp-merge">Aggiungi solo quelli che mancano</button><button class="btn ghost" type="button" data-act="s-imp-all">Sostituisci tutta la collezione</button><button class="lnk" type="button" data-act="s-imp-no">Annulla</button></div></div>`:'';
  const inst=!(navigator.standalone||matchMedia('(display-mode: standalone)').matches);
- return`<div class="sh-top"><h2>Impostazioni</h2><button class="x" type="button" data-act="close" aria-label="Chiudi">×</button></div>
+ return`<div class="sh-top"><h2>Account</h2><button class="x" type="button" data-act="close" aria-label="Chiudi">×</button></div>
  <section class="set"><h3>Account e Claude</h3>${acc}</section>
  <section class="set"><h3>Dati</h3><p>Su questo telefono: ${n} profumi in collezione, ${w} in wishlist, ${S.W.size} giorni segnati.</p><div class="acts"><label class="btn sun file">Importa da file<input type="file" id="impFile" accept=".json,application/json"></label><button class="btn ghost" type="button" data-act="s-export" ${S.P.size?'':'disabled'}>Esporta backup</button></div>${imp}<p class="note">Importa qui il file della collezione o un backup esportato in passato. Il backup è un file .json che puoi tenere in iCloud Drive.</p></section>
  ${inst?`<section class="set"><h3>Sulla schermata Home</h3><ol class="steps"><li>Apri questa pagina con Safari.</li><li>Tocca Condividi, poi “Aggiungi alla schermata Home”.</li><li>Apri La Niche dall’icona: funziona anche senza connessione.</li></ol><p class="note">L’app sulla Home ha dati separati da Safari: importa la collezione dopo averla aggiunta.</p></section>`:''}`;
