@@ -6,7 +6,7 @@
 <title>La Niche</title>
 <meta name="description" content="La mia collezione di profumi di nicchia.">
 <meta name="color-scheme" content="dark">
-<meta name="theme-color" content="#411411">
+<meta name="theme-color" content="#101b2e">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
@@ -19,7 +19,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Newsreader:opsz,wght@6..72,400;6..72,500&family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:dark;
---burg:#411411;--bg:var(--burg);--ink:#ffffff;--mut:rgba(255,255,255,.7);--line:rgba(255,255,255,.2);--soft:rgba(255,255,255,.1);
+--burg:#101b2e;--bg:var(--burg);--ink:#ffffff;--mut:rgba(255,255,255,.7);--line:rgba(255,255,255,.2);--soft:rgba(255,255,255,.1);
 --pri:#ffffff;--prif:#0b0b0b;--acc:#ffffff;
 --serif:'Newsreader',Georgia,serif;--sans:'Inter Tight',system-ui,-apple-system,sans-serif}
 *{box-sizing:border-box;min-width:0}
@@ -243,24 +243,24 @@ details.fld summary{cursor:pointer;font-weight:600;color:var(--mut);min-height:4
 }
 /* ===== liquid glass: superfici traslucide sopra un burgundy profondo ===== */
 :root{--g-bg:rgba(255,255,255,.09);--g-bd:rgba(255,255,255,.2);--g-blur:blur(22px) saturate(180%);
- --g-hl:inset 0 1px 0 rgba(255,255,255,.38),inset 0 -1px 0 rgba(255,255,255,.06);--g-lift:0 10px 30px rgba(24,2,4,.28);
+ --g-hl:inset 0 1px 0 rgba(255,255,255,.38),inset 0 -1px 0 rgba(255,255,255,.06);--g-lift:0 10px 30px rgba(4,8,16,.28);
  --spring:cubic-bezier(.3,1.45,.5,1)}
-html{background:#2f0e0c}
+html{background:#0b1422}
 body{background:
- radial-gradient(90% 55% at 12% 0%,#66231c 0%,transparent 62%),
- radial-gradient(80% 50% at 100% 38%,#521915 0%,transparent 60%),
- radial-gradient(90% 60% at 0% 100%,#320f0d 0%,transparent 65%),
- #411411;background-attachment:fixed;padding-bottom:calc(104px + env(safe-area-inset-bottom,0px))}
+ radial-gradient(90% 55% at 12% 0%,#1d2f4f 0%,transparent 62%),
+ radial-gradient(80% 50% at 100% 38%,#172741 0%,transparent 60%),
+ radial-gradient(90% 60% at 0% 100%,#0c1525 0%,transparent 65%),
+ #101b2e;background-attachment:fixed;padding-bottom:calc(104px + env(safe-area-inset-bottom,0px))}
 .glass,.top.scrolled,.tabs,.btn,.fchip,.gear,.nav,input,select,textarea,.toast,.cd.has,.rb.good,.tag,.x,.step button.sq{
  -webkit-backdrop-filter:var(--g-blur);backdrop-filter:var(--g-blur)}
 
 /* testata che diventa vetro scorrendo */
 .top{position:sticky;top:0;z-index:15;border-bottom:1px solid transparent;transition:background .3s,border-color .3s}
-.top.scrolled{background:rgba(65,20,17,.42);border-bottom-color:var(--g-bd)}
+.top.scrolled{background:rgba(16,27,46,.42);border-bottom-color:var(--g-bd)}
 
 /* controlli a capsula */
 .btn{border-radius:999px;border-color:var(--g-bd);background:var(--g-bg);box-shadow:var(--g-hl);transition:transform .35s var(--spring),background .2s}
-.btn.sun{background:rgba(255,255,255,.94);color:#0b0b0b;border-color:rgba(255,255,255,.9);box-shadow:var(--g-hl),0 6px 18px rgba(24,2,4,.22)}
+.btn.sun{background:rgba(255,255,255,.94);color:#0b0b0b;border-color:rgba(255,255,255,.9);box-shadow:var(--g-hl),0 6px 18px rgba(4,8,16,.22)}
 .fchip{background:var(--g-bg);border-color:var(--g-bd);box-shadow:var(--g-hl);transition:transform .35s var(--spring),background .2s}
 .fchip[aria-pressed=true]{background:rgba(255,255,255,.94);color:#0b0b0b;border-color:#fff}
 .fchip:disabled{opacity:.35}
@@ -277,17 +277,17 @@ input,select,textarea{border-radius:16px;background:rgba(255,255,255,.07);border
 
 /* barra delle sezioni: capsula sospesa con lente che scivola */
 .tabs{left:50%;right:auto;bottom:calc(10px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);width:min(calc(100% - 24px),460px);padding:6px;border-radius:999px;
- background:rgba(65,20,17,.38);border:1px solid var(--g-bd);box-shadow:var(--g-hl),var(--g-lift)}
+ background:rgba(16,27,46,.38);border:1px solid var(--g-bd);box-shadow:var(--g-hl),var(--g-lift)}
 .tabs button{position:relative;z-index:1;min-height:54px;max-width:none;border-radius:999px;transition:transform .35s var(--spring),color .2s}
 .lens{position:absolute;z-index:0;top:6px;bottom:6px;left:0;width:0;border-radius:999px;background:rgba(255,255,255,.16);
  box-shadow:inset 0 1px 0 rgba(255,255,255,.5),inset 0 -1px 0 rgba(255,255,255,.1),inset 0 0 12px rgba(255,255,255,.08);
  transition:transform .55s var(--spring),width .55s var(--spring)}
 
 /* fogli: vetro chiaro, testo nero, sospesi */
-.scrim{background:rgba(24,2,4,.32);-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px)}
+.scrim{background:rgba(4,8,16,.32);-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px)}
 .sheet{--g-bg:rgba(255,255,255,.55);--g-bd:rgba(0,0,0,.1);--g-hl:inset 0 1px 0 rgba(255,255,255,.9);
  background:rgba(255,255,255,.9);-webkit-backdrop-filter:blur(44px) saturate(190%);backdrop-filter:blur(44px) saturate(190%);
- border:1px solid rgba(255,255,255,.7);box-shadow:inset 0 1px 0 #fff,0 -10px 40px rgba(24,2,4,.25);
+ border:1px solid rgba(255,255,255,.7);box-shadow:inset 0 1px 0 #fff,0 -10px 40px rgba(4,8,16,.25);
  margin:0 8px calc(8px + env(safe-area-inset-bottom,0px));width:calc(100% - 16px);border-radius:30px;padding-bottom:28px;max-height:calc(100% - 60px)}
 .sheet .btn.sun{background:var(--burg);color:#fff;border-color:var(--burg)}
 .sheet .fchip[aria-pressed=true]{background:#0b0b0b;color:#fff;border-color:#0b0b0b}
@@ -300,7 +300,7 @@ input,select,textarea{border-radius:16px;background:rgba(255,255,255,.07);border
 .cal .wd{border:0;padding:4px 0 6px}
 .cd{border:0;border-radius:14px;background:rgba(255,255,255,.04);transition:transform .35s var(--spring)}
 .cd.has{background:var(--g-bg);box-shadow:var(--g-hl)}
-.cd.on{background:rgba(255,255,255,.95);color:var(--burg);box-shadow:var(--g-hl),0 6px 18px rgba(24,2,4,.25)}
+.cd.on{background:rgba(255,255,255,.95);color:var(--burg);box-shadow:var(--g-hl),0 6px 18px rgba(4,8,16,.25)}
 .cd.pad{background:none}
 
 /* foto, campioni, stagioni */
@@ -408,16 +408,16 @@ input,select,textarea{font-size:16px!important}
 .fbar{position:sticky;bottom:-28px;margin:24px calc(-1*max(18px,3vw)) -28px;padding:12px max(18px,3vw) calc(14px + env(safe-area-inset-bottom,0px));display:flex;justify-content:space-between;align-items:center;gap:10px;
  background:rgba(255,255,255,.72);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);border-top:1px solid rgba(0,0,0,.08)}
 
-.toast{border-radius:999px;background:rgba(15,2,6,.72);border:1px solid rgba(255,255,255,.18);box-shadow:var(--g-hl),var(--g-lift);bottom:calc(92px + env(safe-area-inset-bottom,0px))}
+.toast{border-radius:999px;background:rgba(3,6,12,.72);border:1px solid rgba(255,255,255,.18);box-shadow:var(--g-hl),var(--g-lift);bottom:calc(92px + env(safe-area-inset-bottom,0px))}
 .pick,.dcard{border-bottom-color:var(--line)}
 
 
 /* ===== tinta unita: burgundy, nero e bianco pieni; il vetro resta solo sulla barra in basso ===== */
-:root{--s1:#521b17;--s2:#5f221d;--sheet:#f2eeed;--card:#fff;--hair:rgba(255,255,255,.1);--r-card:24px;--r-ctl:14px}
-html,body{background:#411411}
+:root{--s1:#182640;--s2:#213354;--sheet:#f2eeed;--card:#fff;--hair:rgba(255,255,255,.1);--r-card:24px;--r-ctl:14px}
+html,body{background:#101b2e}
 body{background-attachment:scroll}
-*:not(.tabs):not(.lens){-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
-.top.scrolled{background:#411411;border-bottom-color:var(--hair)}
+*:not(.tabs):not(.lens):not(.scrim){-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+.top.scrolled{background:#101b2e;border-bottom-color:var(--hair)}
 .btn,.fchip,.gear,.nav,.x,.tag,.rb.good{background:var(--s1);border-color:transparent;box-shadow:none}
 .btn.sun,.fchip[aria-pressed=true],.gear[data-on=true]{background:#fff;color:#0b0b0b;border-color:#fff;box-shadow:none}
 .btn{border-radius:var(--r-ctl)}
@@ -445,7 +445,7 @@ input:focus,select:focus,textarea:focus{border-color:#fff}
 .pick{border-bottom-color:var(--hair)}
 .hero-art{background:radial-gradient(closest-side,color-mix(in srgb,var(--c) 30%,transparent),transparent)}
 /* fogli bianchi pieni, riquadri bianchi su grigio caldo */
-.scrim{background:rgba(20,4,3,.5)}
+.scrim{background:rgba(4,8,16,.5)}
 .sheet{--g-bg:#fff;--g-bd:rgba(0,0,0,.08);background:var(--sheet);border:0;box-shadow:0 -10px 40px rgba(0,0,0,.25);border-radius:28px}
 .sheet .btn,.sheet .fchip,.sheet .x,.sheet .tag,.sheet .gear{background:#fff;color:#0b0b0b;border-color:rgba(0,0,0,.08)}
 .sheet .btn.sun{background:var(--burg);color:#fff;border-color:var(--burg)}
@@ -474,24 +474,37 @@ input:focus,select:focus,textarea:focus{border-color:#fff}
 .sheet .seg button[aria-pressed=true],.sheet .vote button.cur{background:var(--burg);color:#fff}
 
 /* fogli: la palette chiara di prima (bianco caldo, riquadri appena più chiari, pulsanti bianchi bordati), ma piena */
-.sheet{--sheet:#f1eded;--card:#f9f7f7;background:var(--sheet)}
+.sheet{--sheet:#f1f2f4;--card:#f9fafb;background:var(--sheet)}
 .sheet .card,.sheet .set,.sheet .fsec{background:var(--card);border:1px solid rgba(0,0,0,.05)}
 .sheet .btn:not(.sun),.sheet .fchip:not([aria-pressed=true]),.sheet .x,.sheet .tag,
 .sheet .card .btn:not(.sun),.sheet .set .btn:not(.sun),.sheet .fsec .fchip:not([aria-pressed=true]){background:#fff;border:1px solid rgba(0,0,0,.1)}
 .sheet .seg button,.sheet .vote button{background:#fff;border:1px solid rgba(0,0,0,.1)}
-.sheet .seg button.lo,.sheet .vote button[aria-pressed=true]{background:#e6e1e1;border-color:rgba(0,0,0,.12)}
+.sheet .seg button.lo,.sheet .vote button[aria-pressed=true]{background:#e2e6ee;border-color:rgba(0,0,0,.12)}
 .sheet .seg button[aria-pressed=true],.sheet .vote button.cur{background:var(--burg);border-color:var(--burg);color:#fff}
 .sheet input,.sheet select,.sheet textarea,.sheet .card input,.sheet .card textarea,.sheet .set input{background:#fff;border:1px solid rgba(0,0,0,.1)}
-.fbar{background:#f9f7f7}
+.fbar{background:#f9fafb}
+
+/* recensione senza riquadri: voci grandi in navy, ben spaziate */
+.sheet .card{background:none;border:0;border-radius:0;padding:0;margin-top:26px}
+.sheet .card>h4{margin:0 0 12px;font:600 19px/1.2 var(--sans);letter-spacing:0;text-transform:none;color:var(--burg)}
+.sheet .card.miss{box-shadow:none}
+.sheet .card.miss>h4::after{content:' · obbligatorio';font-weight:500;font-size:14px;color:#b3261e}
+.sheet .card.miss .seg button:not([aria-pressed=true]),.sheet .card.miss .vote button:not([aria-pressed=true]),.sheet .card.miss textarea{border-color:#b3261e}
+.sheet .card.info{background:var(--card);border:1px solid rgba(0,0,0,.05);border-radius:20px;padding:16px;margin-top:30px}
+.sheet .seg button{min-height:46px;font-size:15px}
+.sheet .seg[style*="--n:5"] button{font-size:14px}
+.sheet .vote button{font-size:16px}
+.vrow .lnk,.vrow .lnk.sm{text-decoration:none;color:var(--mut);font-size:14px}
+.scrim{-webkit-backdrop-filter:blur(14px) saturate(120%)!important;backdrop-filter:blur(14px) saturate(120%)!important;background:rgba(4,8,16,.35)}
 
 /* chi preferisce meno trasparenza o più movimento ridotto */
 @media (prefers-reduced-transparency:reduce){
- .top.scrolled,.tabs{background:#411411}
+ .top.scrolled,.tabs{background:#101b2e}
  .sheet{background:#fff}
 }
 @media (prefers-reduced-motion:reduce){.lens,.btn,.fchip,.cd,.row,.tabs button{transition:none}}
 </style>
-<meta name="nicchia-build" content="2026-12-16T19:41:38.657Z 3adbb6941a67">
+<meta name="nicchia-build" content="2026-12-16T22:27:29.701Z d7367f2cb96b">
 </head>
 <body>
 <header class="top"><div class="top-in"><span class="logo">La Niche</span><span class="today" id="todayLbl"></span><button class="gear" id="gear" type="button" data-act="settings" aria-label="Impostazioni, account e dati"><svg viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="3.6"/><path d="M4.8 20.2c1.1-3.7 3.9-5.6 7.2-5.6s6.1 1.9 7.2 5.6"/></svg></button></div></header>
@@ -1252,7 +1265,7 @@ function openDetail(id,seed){
  const isNew=!d.id;
  if(!d.rv){d.seasons=seasonsOf(d);d.moments=momentsOf(d)}
  const FLD={rating:'#sh-r',seasons:'#sh-se',moments:'#sh-mo',durata:'#sh-durata',scia:'#sh-scia',fmt:'#sh-f',comment:'#cm'};
- const markMiss=()=>{const ms=REVF.filter(f=>!f[2](d)).map(f=>f[0]);for(const k in FLD){const e=$(FLD[k]);if(!e)continue;const box=e.closest('.crow')||e.closest('.card');box.classList.toggle('miss',tried&&ms.includes(k))}const w=$('#svW');if(w)w.textContent=tried&&ms.length?'Per registrarla manca: '+REVF.filter(f=>ms.includes(f[0])).map(f=>f[1].toLowerCase()).join(', ')+'.':''};
+ const markMiss=()=>{const ms=REVF.filter(f=>!f[2](d)).map(f=>f[0]);for(const k in FLD){const e=$(FLD[k]);if(!e)continue;const box=e.closest('.card');box.classList.toggle('miss',tried&&ms.includes(k))}const w=$('#svW');if(w)w.textContent=tried&&ms.length?'Per registrarla manca: '+REVF.filter(f=>ms.includes(f[0])).map(f=>f[1].toLowerCase()).join(', ')+'.':''};
  const persist=()=>{dirty=true;upHead();markMiss()};
  const flush=()=>{};
  const allTags=()=>{const s=new Set(['cop','estate','inverno','primavera','autunno','ufficio','serata','elegante','fico','marino','speziato']);for(const p of S.P.values())p.tags.forEach(t=>s.add(t));return[...s].sort()};
@@ -1276,7 +1289,7 @@ function openDetail(id,seed){
  const fmtH=()=>segH('s-fmt',Object.entries(FMT).map(([k,l])=>[k,k==='flacone'?'Altro':k==='ml125'?'125+ ml':l]),v=>d.fmt===v);
  const seg=()=>segH('s-st',Object.entries(STL),v=>d.status===v);
  const SHORT={durata:['','< 2h','2–4h','4–6h','6–8h','8h +'],scia:['','Intima','Leggera','Media','Ampia','Enorme']};
- const dots=k=>segH('s-dot" data-k="'+k,[1,2,3,4,5].map(n=>[n,SHORT[k][n]]),v=>d[k]===v,d[k]||0)+`<p class="note sub">${d[k]?(k==='scia'?'Scia '+SCIA[d[k]]:'Dura '+DUR[d[k]]):'Non indicata'}</p>`;
+ const dots=k=>segH('s-dot" data-k="'+k,[1,2,3,4,5].map(n=>[n,SHORT[k][n]]),v=>d[k]===v,d[k]||0);
  const tags=()=>d.tags.filter(t=>t!=='cop').length?d.tags.filter(t=>t!=='cop').map(t=>`<span class="tagx">${esc(tagL(t))}<button type="button" data-act="s-untag" data-v="${esc(t)}" aria-label="Togli ${esc(t)}">×</button></span>`).join(''):'<span class="note">Nessun tag</span>';
  const info=()=>{
   const i=d.info;
@@ -1297,9 +1310,14 @@ function openDetail(id,seed){
  showSheet(`<div id="sh-h">${head()}</div>
  ${isNew?card('',names):`<div class="acts"><button class="btn sun" type="button" data-act="s-wear">Indosso oggi</button><a class="btn ghost" id="fragL" href="${esc(fragURL(d))}" target="_blank" rel="noopener">Fragrantica ↗</a></div>`}
  ${card('Voto',`<div id="sh-r">${rating()}</div>`)}
- ${card('Carattere',row('Stagione',`<div id="sh-se">${seasH()}</div>`)+row('Momento',`<div id="sh-mo">${momH()}</div>`)+row('Durata',`<div id="sh-durata">${dots('durata')}</div>`)+row('Scia',`<div id="sh-scia">${dots('scia')}</div>`))}
- ${card('La boccetta',row('Tipologia',`<div id="sh-f">${fmtH()}</div>`)+row('Stato',`<div id="sh-s">${seg()}</div><p class="note sub">Nessuno dei due: è in collezione e lo usi.</p>`)+(isNew?'':row('Foto',`<div class="acts" id="sh-ph" style="margin-top:0">${phH()}</div>`)))}
+ ${card('Stagione',`<div id="sh-se">${seasH()}</div>`)}
+ ${card('Momento',`<div id="sh-mo">${momH()}</div>`)}
+ ${card('Durata',`<div id="sh-durata">${dots('durata')}</div>`)}
+ ${card('Scia',`<div id="sh-scia">${dots('scia')}</div>`)}
+ ${card('Tipologia',`<div id="sh-f">${fmtH()}</div>`)}
  ${card('Il mio racconto',`<textarea id="cm" rows="5" placeholder="L’apertura, come evolve sulla pelle, a cosa ti fa pensare, quando lo metti, i complimenti ricevuti…">${esc(d.comment)}</textarea>`)}
+ ${card('Stato',`<div id="sh-s">${seg()}</div><p class="note sub">Nessuno dei due: è in collezione e lo usi.</p>`)}
+ ${isNew?'':card('Foto',`<div class="acts" id="sh-ph" style="margin-top:0">${phH()}</div>`)}
  ${isNew?'':card('Brand e nome',names)}
  ${isNew?'':`<section class="card info" id="sh-i">${info()}</section>`}
  <div class="savebar"><p class="err" id="svW" role="alert"></p><button class="btn sun wide" type="button" data-act="s-save">${isNew?'Salva nella collezione':'Salva recensione'}</button><button class="btn ghost wide" type="button" data-act="s-draft">Salva come “ancora da recensire”</button><p class="req">Una recensione si registra solo con tutti i campi compilati: voto, stagione, momento, durata, scia, tipologia e racconto.</p></div>
@@ -1372,7 +1390,7 @@ function settingsHTML(){
  return`<div class="sh-top"><h2>Account</h2><button class="x" type="button" data-act="close" aria-label="Chiudi">×</button></div>
  <section class="set"><h3>Account e Claude</h3>${acc}</section>
  <section class="set"><h3>Dati</h3><p>Su questo telefono: ${n} profumi in collezione, ${w} in wishlist, ${S.W.size} giorni segnati.</p><div class="acts"><label class="btn sun file">Importa da file<input type="file" id="impFile" accept=".json,application/json"></label><button class="btn ghost" type="button" data-act="s-export" ${S.P.size?'':'disabled'}>Esporta backup</button></div>${imp}<p class="note">Importa qui il file della collezione o un backup esportato in passato. Il backup è un file .json che puoi tenere in iCloud Drive.</p></section>
- ${inst?`<section class="set"><h3>Sulla schermata Home</h3><ol class="steps"><li>Apri questa pagina con Safari.</li><li>Tocca Condividi, poi “Aggiungi alla schermata Home”.</li><li>Apri La Niche dall’icona: funziona anche senza connessione.</li></ol><p class="note">L’app sulla Home ha dati separati da Safari: importa la collezione dopo averla aggiunta.</p></section>`:''}`;
+`;
 }
 function renderSettings(){if(!S.setOpen)return;const sh=$('#sheet'),y=sh.scrollTop;sh.innerHTML=settingsHTML();sh.scrollTop=y}
 function openSettings(){
