@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Nicchia</title>
+<title>La Niche</title>
 <meta name="description" content="La mia collezione di profumi di nicchia.">
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#411411">
@@ -12,7 +12,7 @@
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="Nicchia">
+<meta name="apple-mobile-web-app-title" content="La Niche">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -238,9 +238,6 @@ details.fld summary{cursor:pointer;font-weight:600;color:var(--mut);min-height:4
 .bt{color:inherit;display:block}
 .bt .o{fill:none;stroke:currentColor;stroke-width:var(--bw,1.6px);vector-effect:non-scaling-stroke}
 @media (max-width:520px){
- .hero-in{grid-template-columns:minmax(0,2fr) minmax(0,8fr);gap:16px;align-items:start}
- .hero .bt{margin-top:40px}
- .hero .btn{padding:0 13px;font-size:14px}
  .pbar{grid-template-columns:minmax(0,8em) minmax(0,1fr) 2em}
  .mrow{grid-template-columns:minmax(0,9.5em) minmax(0,1fr) 2em}
 }
@@ -319,6 +316,41 @@ input,select,textarea{border-radius:16px;background:rgba(255,255,255,.07);border
 .srow{display:grid;grid-template-columns:10px minmax(0,1fr) auto;gap:10px;align-items:center;width:100%;background:none;border:0;color:inherit;font:500 15px var(--sans);text-align:start;padding:7px 0;cursor:pointer;min-height:36px}
 .srow span:nth-child(2){white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 
+/* profumo del giorno in primo piano */
+.hero{min-height:calc(100svh - 74px - 104px - env(safe-area-inset-top,0px) - env(safe-area-inset-bottom,0px));display:flex;align-items:center;padding:12px max(18px,4vw) 34px}
+.hero-in{width:100%;grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center;gap:10px}
+.hero-txt{max-width:560px;display:flex;flex-direction:column;align-items:center}
+.hero-art{width:min(56vw,240px);aspect-ratio:1;display:grid;place-items:center;border-radius:50%;background:radial-gradient(closest-side,color-mix(in srgb,var(--c) 38%,transparent),transparent)}
+.hero .bt{width:60%;max-width:none;margin:0;justify-self:center}
+.hero .pht{width:64%;border-radius:22px}
+.hero h1{font-size:clamp(44px,12vw,68px);line-height:1}
+.hero .brand{font-size:17px;margin:10px 0 12px}
+.hero .hchips,.hero .btns{justify-content:center}
+.hero .why{margin-left:auto;margin-right:auto}
+.hero textarea{max-width:460px}
+.hero .kick{margin-bottom:8px}
+@media (min-width:760px){.hero-in{grid-template-columns:minmax(0,5fr) minmax(0,7fr);text-align:start;justify-items:stretch;align-items:center}.hero-txt{align-items:flex-start}.hero .hchips,.hero .btns{justify-content:flex-start}.hero .why{margin-left:0}.hero-art{justify-self:center}}
+.lnk.sm{font-size:inherit;min-height:0;padding:0;color:inherit}
+.ctx{color:var(--mut);margin:8px 0 0;font-size:15px}
+.read{font-family:var(--serif);font-style:italic;font-size:20px;line-height:1.3;margin:22px 0 4px}
+.pick{grid-template-columns:56px minmax(0,1fr)}
+.pick-art .bt{width:56px}
+#samples{margin-top:44px}
+
+/* recensione */
+.rev{margin-top:26px;border-top:1px solid var(--ink);padding-top:16px}
+.vote{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:4px}
+.vote button{aspect-ratio:1;min-height:30px;border-radius:999px;border:1px solid var(--line);background:var(--g-bg);color:var(--ink);font:600 15px var(--sans);cursor:pointer;padding:0;font-variant-numeric:tabular-nums}
+.vote button[aria-pressed=true]{background:color-mix(in srgb,var(--burg) 18%,transparent);border-color:color-mix(in srgb,var(--burg) 40%,transparent)}
+.vote button.cur{background:var(--burg);color:#fff;border-color:var(--burg)}
+.vnote{display:flex;align-items:baseline;gap:10px;margin:10px 0 0;flex-wrap:wrap}
+.vbig{font:400 30px/1 var(--serif);color:var(--ink)}
+.dots{align-items:center}
+.dlab{font-size:14px;color:var(--mut);margin-left:10px}
+.fchip small{font-size:12px}
+.fmore{margin-top:24px;border-top:1px solid var(--line);padding-top:6px}
+.fmore summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center;color:var(--mut)}
+
 /* filtri */
 .fsec{margin-top:20px}
 .fsec h3{font-size:20px}
@@ -337,24 +369,27 @@ input,select,textarea{border-radius:16px;background:rgba(255,255,255,.07);border
 }
 @media (prefers-reduced-motion:reduce){.lens,.btn,.fchip,.cd,.row,.tabs button{transition:none}}
 </style>
-<meta name="nicchia-build" content="2026-12-16T18:36:35.776Z 267c7575a539">
+<meta name="nicchia-build" content="2026-12-16T18:58:34.683Z c28cb31c8837">
 </head>
 <body>
-<header class="top"><div class="top-in"><span class="logo">Nicchia</span><span class="today" id="todayLbl"></span><button class="gear" id="gear" type="button" data-act="settings" aria-label="Impostazioni, account e dati"><svg viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="3.6"/><path d="M4.8 20.2c1.1-3.7 3.9-5.6 7.2-5.6s6.1 1.9 7.2 5.6"/></svg></button></div></header>
+<header class="top"><div class="top-in"><span class="logo">La Niche</span><span class="today" id="todayLbl"></span><button class="gear" id="gear" type="button" data-act="settings" aria-label="Impostazioni, account e dati"><svg viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="3.6"/><path d="M4.8 20.2c1.1-3.7 3.9-5.6 7.2-5.6s6.1 1.9 7.2 5.6"/></svg></button></div></header>
 
 <main>
 <section id="v-oggi">
  <div class="hero" id="hero"><div class="hero-in"><div></div><div><p class="kick">Apro la collezione…</p></div></div></div>
  <div class="wrap">
-  <section id="samples" hidden></section>
   <section id="askBlock">
    <h2>Cosa mi metto?</h2>
-   <p class="sub">Scegli l’occasione: Claude ti propone tre profumi della tua collezione.</p>
-   <p class="note" id="askNote" hidden>Per i consigli di Claude accedi dalle impostazioni (l’icona in alto a destra).</p>
+   <p class="ctx" id="askCtx"></p>
+   <p class="lab" style="margin-top:18px">Occasione</p>
    <div class="scroll" id="occ"></div>
-   <div class="askrow"><input id="occTxt" placeholder="Oppure scrivilo: cena fuori, fa freddo…" autocomplete="off"><button class="btn sun" id="askBtn" type="button">Consigliami</button></div>
+   <p class="lab" style="margin-top:16px">Voglia di</p>
+   <div class="scroll" id="mood"></div>
+   <div class="askrow" style="margin-top:16px"><input id="occTxt" placeholder="Altro? es. cena di lavoro, poi fuori fino a tardi" autocomplete="off"><button class="btn sun" id="askBtn" type="button">Consigliami</button></div>
+   <p class="note" id="askNote" hidden>Senza accesso scelgo io in base a voti, stagione, momento e meteo. Con l’accesso ragiona Claude, anche sul tuo racconto di ogni profumo.</p>
    <div id="askOut"></div>
   </section>
+  <section id="samples" class="block" hidden></section>
  </div>
 </section>
 
@@ -438,7 +473,13 @@ const GGF=['domenica','lunedì','martedì','mercoledì','giovedì','venerdì','s
 const fmtD=s=>{const d=pday(s);return d.getDate()+' '+MESI[d.getMonth()]};
 const SEAS=['inverno','inverno','primavera','primavera','primavera','estate','estate','estate','autunno','autunno','autunno','inverno'];
 const OPP={inverno:'estate',estate:'inverno',primavera:'autunno',autunno:'primavera'};
-const STL={flacone:'Flacone',decant:'Decant',campione:'Campione',finito:'Finito',wishlist:'Wishlist'};
+const STL={finito:'Finito',wishlist:'Wishlist'};
+const FMT={campione:'Campioncino',decant:'Decant',travel:'Travel',ml30:'30 ml',ml50:'50 ml',ml75:'75 ml',ml100:'100 ml',ml125:'125 ml e oltre',flacone:'Altro flacone'};
+const FMTN={campione:'1–2 ml',decant:'5–10 ml',travel:'10–15 ml'};
+const SEA4=['primavera','estate','autunno','inverno'];
+const SCIA=['','intima','leggera','moderata','ampia','enorme'];
+const DUR=['','meno di 2 ore','2–4 ore','4–6 ore','6–8 ore','oltre 8 ore'];
+const MOM={giorno:'Giorno',notte:'Sera e notte'};
 const fmtR=r=>{if(r==null)return'';const f=Math.floor(r),x=Math.round((r-f)*100)/100;if(!x)return String(f);if(x===.5)return f+',5';if(x===.25)return f+'+';return(f+1)+'−'};
 const rb=r=>r==null?'<span class="rb none">–</span>':`<span class="rb ${r>=9?'hi':r>=8?'good':''}">${fmtR(r)}</span>`;
 const tagL=t=>t==='cop'?'COP':t;
@@ -493,20 +534,30 @@ function bottle(p,label){
 /* stato */
 const S={P:new Map(),W:new Map(),PH:new Map(),pOk:false,slow:false,err:null,ro:false,q:'',F:null,sort:'brand',sugg:0,occ:'',ask:null,disc:null,batch:null,pick:null,ctl:null,onClose:null};
 /* filtri combinabili: tra gruppi vale "e", dentro un gruppo vale "o" */
-const FG={r:'Voto',st:'Stato',scia:'Scia',dur:'Durata',se:'Stagione',fam:'Famiglia',tag:'Tag',br:'Brand',worn:'Indossato',info:'Scheda dal web'};
-const F0=()=>({r:[],st:[],scia:[],dur:[],se:[],fam:[],tag:[],br:[],worn:[],info:[]});
-const RB=[['r9','9 e oltre',r=>r>=9],['r8','8 – 8,9',r=>r>=8&&r<9],['r7','7 – 7,9',r=>r>=7&&r<8],['r6','6 – 6,9',r=>r>=6&&r<7],['rlow','sotto il 6',r=>r!=null&&r<6],['rnone','da votare',r=>r==null]];
-const LIV=['','appena','poca','media','buona','tanta'];
+const FG={r:'Voto',se:'Stagione',mo:'Giorno o sera',dur:'Durata',scia:'Scia',br:'Brand',fmt:'Tipologia',fam:'Famiglia olfattiva',worn:'Indossato',tag:'Tag',st:'Stato',info:'Scheda dal web'};
+const FMAIN=['r','se','mo','dur','scia','br','fmt'];
+const F0=()=>Object.fromEntries(Object.keys(FG).map(k=>[k,[]]));
+const RB=[['r9','9 e oltre',r=>r>=9],['r8','8 – 8,5',r=>r>=8&&r<9],['r7','7 – 7,5',r=>r>=7&&r<8],['r6','6 – 6,5',r=>r>=6&&r<7],['rlow','sotto il 6',r=>r!=null&&r<6],['rnone','da votare',r=>r==null]];
 const WORN=[['never','mai indossati'],['30','negli ultimi 30 giorni'],['often','5 volte o più']];
 S.F=F0();
-try{const u=JSON.parse(localStorage.getItem('nicchia.ui')||'{}');if(u.sort)S.sort=u.sort;if(u.F&&typeof u.F==='object')for(const k in FG)if(Array.isArray(u.F[k]))S.F[k]=u.F[k].filter(v=>typeof v==='string').slice(0,200)}catch(e){}
+try{const u=JSON.parse(localStorage.getItem('nicchia.ui')||'{}');if(u.sort)S.sort=u.sort;if(u.F&&typeof u.F==='object')for(const k in FG)if(Array.isArray(u.F[k]))S.F[k]=u.F[k].filter(v=>typeof v==='string').slice(0,200);S.F.st=S.F.st.filter(v=>v==='uso'||v==='finito')}catch(e){}
 const remember=()=>{try{localStorage.setItem('nicchia.ui',JSON.stringify({sort:S.sort,F:S.F}))}catch(e){}};
-const seasonsOf=p=>[...new Set([...p.tags,...(p.info&&p.info.seasons||[])].filter(x=>OPP[x]))];
+function seasonsOf(p){if(p.rv||p.seasons&&p.seasons.length)return(p.seasons||[]).filter(x=>OPP[x]);const c=norm(p.comment||''),o=new Set([...p.tags,...(p.info&&p.info.seasons||[])].filter(x=>OPP[x]));if(/invern/.test(c))o.add('inverno');if(/estat|estiv/.test(c))o.add('estate');if(/primaver/.test(c))o.add('primavera');if(/autunn/.test(c))o.add('autunno');return SEA4.filter(x=>o.has(x))}
+function momentsOf(p){
+ if(p.rv||p.moments&&p.moments.length)return(p.moments||[]).filter(x=>MOM[x]);
+ const o=new Set(),w=norm(p.info&&p.info.when||'');
+ if(w.includes('entramb'))['giorno','notte'].forEach(x=>o.add(x));else{if(w.includes('giorno'))o.add('giorno');if(w.includes('sera')||w.includes('notte'))o.add('notte')}
+ const c=norm(p.comment||'');if(/\b(sera|serata|serale|notte|notturno)\b/.test(c))o.add('notte');if(/\b(giorno|giornata|diurno|ufficio|lavoro|mattina)\b/.test(c))o.add('giorno');
+ if(p.tags.some(t=>/serat|sera|notte/.test(t)))o.add('notte');if(p.tags.some(t=>/ufficio|giorno/.test(t)))o.add('giorno');
+ return['giorno','notte'].filter(x=>o.has(x));
+}
 function fVal(p,k,wm,t){
  if(k==='r'){const b=RB.find(x=>x[2](p.rating));return b?[b[0]]:[]}
- if(k==='st')return[p.status&&STL[p.status]?p.status:'none'];
+ if(k==='se'){const v=seasonsOf(p);return v.length?v:['none']}
+ if(k==='mo'){const v=momentsOf(p);return v.length?v:['none']}
  if(k==='scia'||k==='dur'){const v=k==='scia'?p.scia:p.durata;return[v?String(v):'none']}
- if(k==='se')return seasonsOf(p);
+ if(k==='fmt')return[p.fmt||'none'];
+ if(k==='st')return[p.status==='finito'?'finito':'uso'];
  if(k==='fam'){const f=fam(p);return[f?f[0]:'none']}
  if(k==='tag')return p.tags;
  if(k==='br')return[p.brand];
@@ -516,8 +567,12 @@ function fVal(p,k,wm,t){
 }
 function fLabel(k,v){
  if(k==='r')return(RB.find(x=>x[0]===v)||[0,v])[1];
- if(k==='st')return v==='none'?'senza stato':STL[v]||v;
- if(k==='scia'||k==='dur')return v==='none'?'non segnata':v+'/5 · '+LIV[+v];
+ if(k==='se')return v==='none'?'non indicata':v;
+ if(k==='mo')return v==='none'?'non indicato':MOM[v]||v;
+ if(k==='scia')return v==='none'?'non indicata':SCIA[+v];
+ if(k==='dur')return v==='none'?'non indicata':DUR[+v];
+ if(k==='fmt')return v==='none'?'non indicata':FMT[v]||v;
+ if(k==='st')return v==='finito'?'finiti':'in uso';
  if(k==='fam')return v==='none'?'non riconosciuta':(FAM.find(x=>x[0]===v)||[0,v])[1];
  if(k==='tag')return'#'+tagL(v);
  if(k==='worn')return(WORN.find(x=>x[0]===v)||[0,v])[1];
@@ -634,7 +689,7 @@ function syncNow(){
  if(syncing){syncAgain=true;return syncing}
  syncing=(async()=>{
   try{let n=0;do{syncAgain=false;await syncOnce()}while(syncAgain&&++n<4);syncErr=null}
-  catch(e){syncErr=e.code==='PGRST205'||e.code==='42P01'?'Su Supabase manca la tabella di Nicchia: esegui supabase/schema.sql.':errMsg(e)}
+  catch(e){syncErr=e.code==='PGRST205'||e.code==='42P01'?'Su Supabase manca la tabella dell’app: esegui supabase/schema.sql.':errMsg(e)}
   finally{syncing=null;if(S.setOpen)renderSettings();syncPhotos()}
  })();
  if(S.setOpen)renderSettings();
@@ -680,9 +735,10 @@ function cleanInfo(i){
  return{found:true,year:y&&y>1700&&y<2100?y:null,perfumer:str(i.perfumer,120),concentration:str(i.concentration,40),top:arr(i.top,12),heart:arr(i.heart,12),base:arr(i.base,12),accords:arr(i.accords,8),seasons:arr(i.seasons,4).map(norm).filter(x=>OPP[x]),when:str(i.when,20),description:str(i.description,700),url:okURL(i.url)?i.url.slice(0,300):'',sources:Array.isArray(i.sources)?i.sources.filter(x=>x&&okURL(x.url)).slice(0,5).map(x=>({url:x.url.slice(0,300),title:str(x.title,120)})):[],updated:str(i.updated,10)||today()};
 }
 function clean(d,id){
- return{id,brand:str(d.brand,120)||'Senza brand',name:str(d.name,160)||'Senza nome',rating:num(d.rating),comment:typeof d.comment==='string'?d.comment.slice(0,5000):'',tags:arr(d.tags,20).map(norm),status:str(d.status,20),qty:num(d.qty),scia:num(d.scia),durata:num(d.durata),added:str(d.added,10),ord:num(d.ord)??0,photo:str(d.photo,40),info:cleanInfo(d.info)};
+ let st=str(d.status,20),fm=str(d.fmt,20);if(!fm&&FMT[st]){fm=st;st=''}if(!STL[st])st='';if(!FMT[fm])fm='';
+ return{id,brand:str(d.brand,120)||'Senza brand',name:str(d.name,160)||'Senza nome',rating:num(d.rating),comment:typeof d.comment==='string'?d.comment.slice(0,5000):'',tags:arr(d.tags,20).map(norm),status:st,fmt:fm,seasons:arr(d.seasons,4).map(norm).filter(x=>OPP[x]),moments:arr(d.moments,2).filter(x=>MOM[x]),rv:d.rv===true,qty:num(d.qty),scia:num(d.scia),durata:num(d.durata),added:str(d.added,10),ord:num(d.ord)??0,photo:str(d.photo,40),info:cleanInfo(d.info)};
 }
-const strip=d=>({brand:d.brand,name:d.name,rating:d.rating??null,comment:d.comment||'',tags:d.tags||[],status:d.status||'',qty:d.qty??null,scia:d.scia??null,durata:d.durata??null,added:d.added||today(),ord:d.ord??0,photo:d.photo||'',info:d.info||null});
+const strip=d=>({brand:d.brand,name:d.name,rating:d.rating??null,comment:d.comment||'',tags:d.tags||[],status:d.status||'',fmt:d.fmt||'',seasons:d.seasons||[],moments:d.moments||[],rv:!!d.rv,qty:d.qty??null,scia:d.scia??null,durata:d.durata??null,added:d.added||today(),ord:d.ord??0,photo:d.photo||'',info:d.info||null});
 
 /* scritture: sul telefono subito, online poco dopo */
 function errMsg(e){const c=e&&e.code;return({offline:'Non c’è connessione. Riprova quando sei online.',no_session:'Accedi dalle impostazioni per usare Claude.',not_allowed:'Questo account non è abilitato alle funzioni di Claude.',not_configured:'La funzione di Claude su Supabase non è ancora pronta.',rate_limited:'Troppe richieste a Claude, riprova tra qualche minuto.',overloaded:'Claude è molto richiesto in questo momento. Riprova tra poco.',bad_json:'Claude ha risposto in un formato inatteso. Riprova.',refusal:'Claude non ha potuto rispondere a questa richiesta.',paused:'La ricerca è durata troppo. Riprova.',bad_remote:'L’archivio online non è leggibile.'})[c]||'Qualcosa non ha funzionato'+(c?' ('+c+')':'')+'.'}
@@ -745,58 +801,98 @@ function toast(msg,label,fn){
 const coll=()=>[...S.P.values()].filter(p=>p.status!=='wishlist');
 const wearable=()=>coll().filter(p=>p.status!=='finito');
 function wearMap(){const m=new Map();for(const[day,w]of S.W)for(const id of w.ids){const e=m.get(id)||{n:0,last:''};e.n++;if(day>e.last)e.last=day;m.set(id,e)}return m}
-function ranked(){
- const t=today(),se=SEAS[new Date().getMonth()],wm=wearMap(),now=pday(t);
- return wearable().map(p=>{
-  let s=p.rating??6.5;const ss=[...p.tags,...(p.info&&p.info.seasons||[])];
-  if(ss.includes(se))s+=1.5;if(ss.includes(OPP[se]))s-=1.5;if(p.tags.includes('cop'))s+=.5;
-  const w=wm.get(p.id);if(w){const ago=(now-pday(w.last))/864e5;if(ago<7)s-=3;else if(ago<14)s-=1}
-  s+=(hash(p.id+t)%100)/90;return[s,p];
- }).sort((a,b)=>b[0]-a[0]).map(x=>x[1]);
+/* contesto del momento: ora, stagione, meteo (se attivo) */
+const FRESH=['marino','agrumato','fico','muschiato'],WARM=['ambrato','gourmand','speziato','legnoso'];
+function wxWord(c){return c==null?'':c===0?'sereno':c<=2?'poco nuvoloso':c===3?'coperto':c<=48?'nebbia':c<=57?'pioviggine':c<=67?'pioggia':c<=77?'neve':c<=82?'rovesci':'temporale'}
+const wxNow=()=>{const w=LS.get('wx',null);return w&&Date.now()-w.at<3*3600e3?w:null};
+function ctxNow(){
+ const d=new Date(),h=d.getHours();
+ return{date:d,season:SEAS[d.getMonth()],moment:h>=5&&h<17?'giorno':'notte',part:h<5?'notte':h<12?'mattina':h<17?'pomeriggio':h<21?'sera':'notte',wx:wxNow(),occ:S.occ,moods:S.moods||[],extra:''};
 }
-const hay=p=>norm([p.brand,p.name,p.comment,p.tags.join(' '),p.status,p.info?[...p.info.accords,...p.info.top,...p.info.heart,...p.info.base,p.info.perfumer].join(' '):''].join(' '));
+function ctxLine(c){return[GGF[c.date.getDay()]+' '+c.part,c.wx?Math.round(c.wx.temp)+'° '+wxWord(c.wx.code):'',c.season].filter(Boolean).join(' · ')}
+async function getWeather(ask){
+ const g=LS.get('geo',null);if(!ask&&!g)return null;
+ const old=LS.get('wx',null);if(!ask&&old&&Date.now()-old.at<3600e3)return old;
+ let lat,lon;
+ if(ask||!g){const pos=await new Promise((ok,ko)=>{if(!navigator.geolocation)return ko(new Error('geo'));navigator.geolocation.getCurrentPosition(ok,ko,{maximumAge:3600e3,timeout:10000,enableHighAccuracy:false})});lat=+pos.coords.latitude.toFixed(2);lon=+pos.coords.longitude.toFixed(2);LS.set('geo',{lat,lon})}else{lat=g.lat;lon=g.lon}
+ const r=await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,relative_humidity_2m,weather_code&daily=temperature_2m_max,temperature_2m_min&timezone=auto&forecast_days=1`);
+ if(!r.ok)throw new Error('wx');const j=await r.json();
+ const w={at:Date.now(),temp:j.current.temperature_2m,hum:j.current.relative_humidity_2m,code:j.current.weather_code,max:j.daily.temperature_2m_max[0],min:j.daily.temperature_2m_min[0]};
+ LS.set('wx',w);return w;
+}
+function score(p,c,wm,now){
+ let s=p.rating??6.5;const why=[],f=fam(p),fk=f?f[0]:'',se=seasonsOf(p),mo=momentsOf(p);
+ if(se.includes(c.season)){s+=1.5;why.push('è un profumo da '+c.season)}else if(se.includes(OPP[c.season]))s-=1.5;
+ if(mo.includes(c.moment)){s+=1;if(mo.length===1)why.push(c.moment==='giorno'?'lo senti tuo di giorno':'è da sera')}else if(mo.length)s-=1;
+ if(c.wx){const t=c.wx.max??c.wx.temp;
+  if(t>=24){if(FRESH.includes(fk)){s+=1.2;why.push('fresco per i '+Math.round(t)+'°')}if(WARM.includes(fk))s-=1.4}
+  else if(t<=11){if(WARM.includes(fk)){s+=1;why.push('avvolgente con '+Math.round(c.wx.temp)+'°')}if(FRESH.includes(fk))s-=.7}
+  if(c.wx.code>=51&&c.wx.code<=82&&(fk==='legnoso'||fk==='muschiato'||fk==='ambrato'))s+=.3}
+ const sc=p.scia||0,du=p.durata||0,o=c.occ;
+ if(o==='Ufficio'){if(sc>=4)s-=1.5;else if(sc&&sc<=3){s+=.6;why.push('scia '+SCIA[sc]+', giusta in ufficio')}}
+ if(o==='Cena'||o==='Appuntamento'){if(mo.includes('notte'))s+=.8;if(sc>=3)s+=.4}
+ if(o==='Appuntamento'&&(fk==='ambrato'||fk==='gourmand'||fk==='floreale'))s+=.6;
+ if(o==='Evento elegante'&&(p.rating||0)>=8.5){s+=.8;why.push('tra i tuoi migliori')}
+ if(o==='Tempo libero'&&FRESH.includes(fk))s+=.6;
+ if(o==='Viaggio'&&du>=4){s+=.8;why.push('dura '+DUR[du])}
+ if(o==='Sport'){if(FRESH.includes(fk))s+=1;if(sc>=3)s-=1}
+ for(const m of c.moods){
+  if(m==='Fresco'&&FRESH.includes(fk))s+=1;if(m==='Avvolgente'&&WARM.includes(fk))s+=1;if(m==='Pulito'&&fk==='muschiato')s+=1.5;
+  if(m==='Discreto'){if(sc&&sc<=2)s+=1;if(sc>=4)s-=1}if(m==='Audace'&&(sc>=4||fk==='ambrato'||fk==='speziato'))s+=1;
+  if(m==='Sensuale'&&(fk==='ambrato'||fk==='gourmand'||mo.includes('notte')))s+=1;
+ }
+ if(p.tags.includes(NO))s-=5;
+ const w=wm.get(p.id);if(w){const ago=(now-pday(w.last))/864e5;if(ago<5)s-=3;else if(ago<10)s-=1}else if(p.rating>=7.5){s+=.3}
+ s+=(hash(p.id+today())%100)/160;
+ return[s,why];
+}
+function ranked(c){c=c||ctxNow();const wm=wearMap(),now=pday(today());return wearable().map(p=>{const[s,why]=score(p,c,wm,now);p._why=why;return[s,p]}).sort((a,b)=>b[0]-a[0]).map(x=>x[1])}
+const hay=p=>norm([p.brand,p.name,p.comment,p.tags.join(' '),STL[p.status]||'',FMT[p.fmt]||'',seasonsOf(p).join(' '),p.info?[...p.info.accords,...p.info.top,...p.info.heart,...p.info.base,p.info.perfumer].join(' '):''].join(' '));
 
 /* ---------- OGGI ---------- */
-const OCC=['Ufficio','Serata','Appuntamento','Tempo libero','Evento elegante','Viaggio'];
+const OCC=['Ufficio','Cena','Appuntamento','Tempo libero','Evento elegante','Viaggio','Sport'];
+const MOODS=['Fresco','Avvolgente','Pulito','Discreto','Audace','Sensuale'];
+function profileLine(p){const b=[];const m=momentsOf(p);if(m.length)b.push(m.length===2?'giorno e sera':MOM[m[0]].toLowerCase());if(p.scia)b.push('scia '+SCIA[p.scia]);if(p.durata)b.push('dura '+DUR[p.durata]);if(p.fmt)b.push(FMT[p.fmt].toLowerCase());return b.join(' · ')}
+function heroChips(p){return rb(p.rating)+seasonsOf(p).map(x=>`<span class="tag">${esc(x)}</span>`).join('')}
 function renderHero(){
  const el=$('#hero');
  if(document.activeElement&&document.activeElement.id==='dayNote')return;
- const d=new Date(),t=today(),se=SEAS[d.getMonth()];
- const dateL=`${GGF[d.getDay()]} ${d.getDate()} ${MESIF[d.getMonth()]} · ${se}`;
- const ph={brand:'Nicchia',name:'',tags:[],comment:''};
- const frame=(p,body)=>`<div class="hero-in"><div>${bottle(p,!!p.name)}</div><div><p class="kick">${esc(dateL)}</p>${body}</div></div>`;
- if(S.err&&!S.P.size){el.innerHTML=frame(ph,`<h1>La collezione non si apre</h1><p class="why msg">Questo browser non lascia salvare dati (forse sei in navigazione privata). Apri Nicchia dall’icona sulla schermata Home.</p>`);return}
+ const c=ctxNow(),t=today();
+ const ph={brand:'La Niche',name:'',tags:[],comment:''};
+ const frame=(p,body)=>`<div class="hero-in"><div class="hero-art" style="--c:${p.name?famColor(p):'#ffffff'}">${bottle(p,!!p.name)}</div><div class="hero-txt"><p class="kick">${esc(ctxLine(c))}${c.wx?'':` · <button class="lnk sm" type="button" data-act="wx">attiva il meteo</button>`}</p>${body}</div></div>`;
+ if(S.err&&!S.P.size){el.innerHTML=frame(ph,`<h1>La collezione non si apre</h1><p class="why msg">Questo browser non lascia salvare dati (forse sei in navigazione privata). Apri La Niche dall’icona sulla schermata Home.</p>`);return}
  if(!S.pOk&&!S.P.size){el.innerHTML=frame(ph,`<h1>Un attimo…</h1><p class="why msg">${S.slow?'L’archivio non risponde ancora. Controlla la connessione: continuo a riprovare da solo.':'Apro la tua collezione.'}</p>`);return}
  if(!S.P.size){el.innerHTML=frame(ph,`<h1>La collezione è vuota</h1><p class="why msg">Importa la tua collezione dal file, oppure aggiungi il primo profumo a mano.</p><div class="btns"><button class="btn sun" type="button" data-act="settings">Importa la collezione</button><button class="btn ghost" type="button" data-act="new">+ Aggiungi profumo</button></div>`);return}
- const w=S.W.get(t),ids=(w?w.ids:[]).filter(id=>S.P.has(id)),f=p=>fam(p);
+ const w=S.W.get(t),ids=(w?w.ids:[]).filter(id=>S.P.has(id));
  if(ids.length){
-  const p=S.P.get(ids[0]),others=ids.slice(1).map(id=>S.P.get(id));
-  el.innerHTML=frame(p,`<p class="lab">Oggi indossi</p><h1>${esc(p.name)}</h1><p class="brand">${esc(p.brand)}${f(p)?' · '+esc(f(p)[1]):''}</p><div class="hchips">${rb(p.rating)}${p.tags.map(x=>`<span class="tag">${esc(tagL(x))}</span>`).join('')}</div>${others.length?`<p class="why">In layering con ${others.map(o=>`<button class="lnk" type="button" data-act="open" data-id="${esc(o.id)}">${esc(o.name)}</button>`).join(', ')}</p>`:''}<label class="nl" for="dayNote">Com’è andata oggi?</label><textarea id="dayNote" data-note="${t}" rows="2" placeholder="Complimenti ricevuti, durata, sensazioni…">${esc(w.note||'')}</textarea><div class="btns"><button class="btn sun" type="button" data-act="open" data-id="${esc(p.id)}">Scheda</button><button class="btn ghost" type="button" data-act="pick" data-mode="replace">Cambia</button><button class="btn ghost" type="button" data-act="pick" data-mode="add">+ Layering</button></div>`);
+  const p=S.P.get(ids[0]),others=ids.slice(1).map(id=>S.P.get(id)),pl=profileLine(p);
+  el.innerHTML=frame(p,`<p class="lab">Il profumo di oggi</p><h1>${esc(p.name)}</h1><p class="brand">${esc(p.brand)}</p><div class="hchips">${heroChips(p)}</div>${pl?`<p class="why">${esc(pl)}</p>`:''}${others.length?`<p class="why">In layering con ${others.map(o=>`<button class="lnk" type="button" data-act="open" data-id="${esc(o.id)}">${esc(o.name)}</button>`).join(', ')}</p>`:''}<label class="nl" for="dayNote">Com’è andata oggi?</label><textarea id="dayNote" data-note="${t}" rows="2" placeholder="Complimenti ricevuti, durata, sensazioni…">${esc(w.note||'')}</textarea><div class="btns"><button class="btn sun" type="button" data-act="open" data-id="${esc(p.id)}">Scheda</button><button class="btn ghost" type="button" data-act="pick" data-mode="replace">Cambia</button><button class="btn ghost" type="button" data-act="pick" data-mode="add">+ Layering</button></div>`);
   return;
  }
- const L=ranked();if(!L.length){el.innerHTML=frame(ph,`<h1>Niente da indossare</h1><p class="why msg">Tutti i profumi risultano finiti o in wishlist.</p>`);return}
- const p=L[S.sugg%L.length],wm=wearMap().get(p.id),bits=[];
- if(p.rating!=null)bits.push('voto '+fmtR(p.rating));
- if([...p.tags,...(p.info&&p.info.seasons||[])].includes(se))bits.push('adatto '+({inverno:'all’inverno',primavera:'alla primavera',estate:'all’estate',autunno:'all’autunno'})[se]);
+ const L=ranked(c);if(!L.length){el.innerHTML=frame(ph,`<h1>Niente da indossare</h1><p class="why msg">Tutti i profumi risultano finiti o in wishlist.</p>`);return}
+ const p=L[S.sugg%Math.min(L.length,12)],wm=wearMap().get(p.id),bits=[...(p._why||[])].slice(0,2);
  bits.push(wm?'l’ultima volta il '+fmtD(wm.last):'mai segnato finora');
  const cm=(p.comment||'').split('\n')[0];
- el.innerHTML=frame(p,`<p class="lab">Proposta per oggi</p><h1>${esc(p.name)}</h1><p class="brand">${esc(p.brand)}${f(p)?' · '+esc(f(p)[1]):''}</p><div class="hchips">${rb(p.rating)}${p.tags.map(x=>`<span class="tag">${esc(tagL(x))}</span>`).join('')}</div><p class="why">${esc(bits.join(' · '))}</p>${cm?`<p class="why quote">«${esc(cm.length>140?cm.slice(0,139)+'…':cm)}»</p>`:''}<div class="btns"><button class="btn sun" type="button" data-act="wear" data-id="${esc(p.id)}">Lo indosso</button><button class="btn ghost" type="button" data-act="next">Un’altra proposta</button><button class="btn ghost" type="button" data-act="pick" data-mode="add">Scelgo io</button></div>`);
+ el.innerHTML=frame(p,`<p class="lab">Il profumo del giorno</p><h1>${esc(p.name)}</h1><p class="brand">${esc(p.brand)}</p><div class="hchips">${heroChips(p)}</div><p class="why">${esc(bits.join(' · '))}</p>${cm?`<p class="why quote">«${esc(cm.length>160?cm.slice(0,159)+'…':cm)}»</p>`:''}<div class="btns"><button class="btn sun" type="button" data-act="wear" data-id="${esc(p.id)}">Lo indosso</button><button class="btn ghost" type="button" data-act="next">Un altro</button><button class="btn ghost" type="button" data-act="pick" data-mode="add">Scelgo io</button></div>`);
 }
 /* campioni provati abbastanza: è ora di decidere */
 const BUY='da comprare',NO='bocciato';
 function renderSamples(){
- const wm=wearMap(),L=coll().filter(p=>p.status==='campione'&&(wm.get(p.id)||{n:0}).n>=3&&!p.tags.includes(BUY)&&!p.tags.includes(NO)).sort((a,b)=>wm.get(b.id).n-wm.get(a.id).n).slice(0,2);
+ const wm=wearMap(),L=coll().filter(p=>p.fmt==='campione'&&(wm.get(p.id)||{n:0}).n>=3&&!p.tags.includes(BUY)&&!p.tags.includes(NO)).sort((a,b)=>wm.get(b.id).n-wm.get(a.id).n).slice(0,2);
  const el=$('#samples');el.hidden=!L.length;if(!L.length){el.innerHTML='';return}
  el.innerHTML=`<p class="lab">Campioni da decidere</p>`+L.map(p=>{const n=wm.get(p.id).n;return`<div class="samp glass">${bottle(p)}<div><h3>${esc(p.name)}</h3><p class="note">${esc(p.brand)} · provato ${n} volte${p.rating!=null?' · voto '+fmtR(p.rating):''}</p><p class="why" style="margin-top:6px">${p.rating==null?'Dagli un voto e decidi: lo vuoi il flacone?':'Lo vuoi il flacone?'}</p><div class="btns" style="margin-top:12px">${p.rating==null?`<button class="btn sun" type="button" data-act="open" data-id="${esc(p.id)}">Dai il voto</button>`:''}<button class="btn${p.rating==null?'':' sun'}" type="button" data-act="verdict" data-v="buy" data-id="${esc(p.id)}">Lo compro</button><button class="btn" type="button" data-act="verdict" data-v="no" data-id="${esc(p.id)}">Non fa per me</button></div></div></div>`}).join('');
 }
 function renderAsk(){
+ const c=ctxNow();
+ $('#askCtx').innerHTML=`${esc(ctxLine(c))}${c.wx?'':` · <button class="lnk sm" type="button" data-act="wx">aggiungi il meteo</button>`}`;
  $('#occ').innerHTML=OCC.map(o=>`<button class="fchip" type="button" data-act="occ" data-o="${esc(o)}" aria-pressed="${S.occ===o}">${esc(o)}</button>`).join('');
- $('#askNote').hidden=!!smp;$('#askBtn').disabled=!smp;
+ $('#mood').innerHTML=MOODS.map(o=>`<button class="fchip" type="button" data-act="mood" data-o="${esc(o)}" aria-pressed="${(S.moods||[]).includes(o)}">${esc(o)}</button>`).join('');
+ $('#askNote').hidden=!!smp;
  const out=$('#askOut'),a=S.ask;$('#askBtn').disabled=!!(a&&a.busy)||!S.P.size;
  if(!a){out.innerHTML='';return}
- if(a.busy){out.innerHTML='<p class="busy"><i></i>Claude sta sfogliando la tua collezione…</p>';return}
- if(a.err){out.innerHTML=`<p class="err">${esc(a.err)}</p>`;return}
- out.innerHTML=`<div class="picks">${a.res.map(r=>{const p=S.P.get(r.id);if(!p)return'';return`<div class="pick">${bottle(p)}<div><h3>${esc(p.name)}</h3><small>${esc(p.brand)} · ${p.rating!=null?'voto '+fmtR(p.rating):'senza voto'}</small><p>${esc(r.why)}</p><div class="chips"><button class="btn sun" type="button" data-act="wear" data-id="${esc(p.id)}">Lo indosso</button><button class="btn ghost" type="button" data-act="open" data-id="${esc(p.id)}">Scheda</button></div></div></div>`}).join('')}</div>`;
+ if(a.busy){out.innerHTML=`<p class="busy"><i></i>${smp?'Claude sta pensando alla tua giornata e sfogliando la collezione…':'Cerco nella collezione…'}</p>`;return}
+ if(a.err&&!a.res){out.innerHTML=`<p class="err">${esc(a.err)}</p>`;return}
+ out.innerHTML=`${a.read?`<p class="read">${esc(a.read)}</p>`:''}${a.err?`<p class="note">${esc(a.err)}</p>`:''}<div class="picks">${a.res.map(r=>{const p=S.P.get(r.id);if(!p)return'';const lay=r.layer&&S.P.get(r.layer);return`<div class="pick"><div class="pick-art">${bottle(p)}</div><div>${r.role?`<p class="lab" style="margin:0 0 4px">${esc(r.role)}</p>`:''}<h3>${esc(p.name)}</h3><small>${esc(p.brand)}${p.rating!=null?' · voto '+fmtR(p.rating):''}</small><p>${esc(r.why)}</p>${r.how?`<p class="note">${esc(r.how)}</p>`:''}${lay?`<p class="note">In layering con <button class="lnk sm" type="button" data-act="open" data-id="${esc(lay.id)}">${esc(lay.name)}</button></p>`:''}<div class="chips" style="margin-top:10px"><button class="btn sun" type="button" data-act="wear" data-id="${esc(p.id)}">Lo indosso</button><button class="btn ghost" type="button" data-act="open" data-id="${esc(p.id)}">Scheda</button></div></div></div>`}).join('')}</div>${a.avoid?`<p class="note" style="margin-top:12px">${esc(a.avoid)}</p>`:''}<p style="margin-top:14px"><button class="lnk" type="button" data-act="askmore">Altre tre proposte</button></p>`;
 }
 /* ---------- CALENDARIO ---------- */
 function calMonth(){const t=pday(today());if(!S.calM)S.calM=[t.getFullYear(),t.getMonth()];return S.calM}
@@ -857,7 +953,7 @@ function renderColl(){
  $('#profile').innerHTML=`<summary><h3>Il tuo naso</h3></summary><p>Le famiglie dei ${loved.length} profumi con voto 8 o più. Tocca per filtrare.</p>`+FL.map(([k,n])=>{const f=FAM.find(x=>x[0]===k);return`<button class="pbar" type="button" data-act="ffam" data-v="${k}" aria-pressed="${S.F.fam.includes(k)}" style="--c:${f[2]}"><span>${f[1]}</span><i style="width:${n/mx*100}%"></i><b>${n}</b></button>`}).join('');
  // filtri: pulsante, filtri attivi rimovibili, scorciatoie
  const n=fCount(),act=[];for(const k in FG)for(const v of S.F[k])act.push([k,v]);
- const quick=[['r','r9','Voto 9+'],['tag','cop','COP'],['r','rnone','Da votare'],['st','campione','Campioni'],['worn','never','Mai indossati']];
+ const quick=[['r','r9','Voto 9+'],['tag','cop','COP'],['r','rnone','Da votare'],['fmt','campione','Campioncini'],['worn','never','Mai indossati']];
  $('#filters').innerHTML=`<button class="fchip fbtn" type="button" data-act="filters" aria-pressed="${n>0}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4"/></svg>Filtri${n?' · '+n:''}</button>`+(act.length?act.map(([k,v])=>`<button class="fchip" type="button" data-act="funset" data-k="${k}" data-v="${esc(v)}" aria-pressed="true" aria-label="${esc('Togli il filtro '+FG[k]+': '+fLabel(k,v))}">${esc(fLabel(k,v))} ×</button>`).join('')+(act.length>1?'<button class="lnk" type="button" data-act="freset">Azzera</button>':''):quick.map(([k,v,l])=>`<button class="fchip" type="button" data-act="fquick" data-k="${k}" data-v="${esc(v)}">${esc(l)}</button>`).join(''));
  $('#sort').value=S.sort;
  renderList();
@@ -868,7 +964,7 @@ function filtered(){
  return L;
 }
 function rowHTML(p,withBrand,wm){
- const meta=[withBrand?p.brand:'',STL[p.status]||'',p.qty>1?'×'+p.qty:'',...p.tags.map(tagL),wm&&wm.get(p.id)?'indossato '+wm.get(p.id).n+'×':''].filter(Boolean).join(' · ');
+ const meta=[withBrand?p.brand:'',FMT[p.fmt]||'',STL[p.status]||'',p.qty>1?'×'+p.qty:'',...p.tags.map(tagL),wm&&wm.get(p.id)?'indossato '+wm.get(p.id).n+'×':''].filter(Boolean).join(' · ');
  const cm=(p.comment||'').split('\n')[0];
  return`<button class="row" type="button" data-act="open" data-id="${esc(p.id)}"><span class="dot" style="--c:${famColor(p)}"></span><span class="rt"><b>${esc(p.name)}</b>${meta?`<small>${esc(meta)}</small>`:''}${cm?`<em>${esc(cm)}</em>`:''}</span>${rb(p.rating)}</button>`;
 }
@@ -978,7 +1074,7 @@ function filtersHTML(){
   for(const p of C)for(const v of fVal(p,k,wm,t))all.set(v,0);
   for(const p of base)for(const v of fVal(p,k,wm,t))cnt.set(v,(cnt.get(v)||0)+1);
   let keys=[...all.keys()];
-  const order={r:RB.map(x=>x[0]),st:['flacone','decant','campione','finito','none'],scia:['5','4','3','2','1','none'],dur:['5','4','3','2','1','none'],se:['primavera','estate','autunno','inverno'],worn:WORN.map(x=>x[0]),info:['yes','no'],fam:[...FAM.map(x=>x[0]),'none']}[k];
+  const order={r:RB.map(x=>x[0]),st:['uso','finito'],scia:['1','2','3','4','5','none'],dur:['1','2','3','4','5','none'],se:[...SEA4,'none'],mo:['giorno','notte','none'],fmt:[...Object.keys(FMT),'none'],worn:WORN.map(x=>x[0]),info:['yes','no'],fam:[...FAM.map(x=>x[0]),'none']}[k];
   if(order)keys=order.filter(x=>all.has(x));
   else keys.sort((a,b)=>(cnt.get(b)||0)-(cnt.get(a)||0)||a.localeCompare(b,'it'));
   if(k==='br'&&bq)keys=keys.filter(x=>norm(x).includes(bq));
@@ -988,7 +1084,8 @@ function filtersHTML(){
  };
  const sec=k=>`<section class="fsec"><div class="fsh"><h3>${FG[k]}</h3>${S.F[k].length?`<button class="lnk" type="button" data-act="s-fclr" data-k="${k}">Togli</button>`:''}</div>${k==='br'?`<input id="fbq" type="search" placeholder="Cerca un brand" value="${esc(S.fbq||'')}" autocomplete="off" aria-label="Cerca un brand">`:''}<div class="chips" id="fs-${k}">${opts(k)}</div></section>`;
  const n=applyF(C).length;
- return`<div class="sh-top"><h2>Filtri</h2><button class="x" type="button" data-act="close" aria-label="Chiudi">×</button></div>${Object.keys(FG).map(sec).join('')}<div class="fbar"><button class="lnk" type="button" data-act="s-freset" ${fCount()?'':'disabled'}>Azzera</button><button class="btn sun" type="button" data-act="close">Mostra ${n} ${n===1?'profumo':'profumi'}</button></div>`;
+ const extra=Object.keys(FG).filter(k=>!FMAIN.includes(k));
+ return`<div class="sh-top"><h2>Filtri</h2><button class="x" type="button" data-act="close" aria-label="Chiudi">×</button></div>${FMAIN.map(sec).join('')}<details class="fmore" ${extra.some(k=>S.F[k].length)?'open':''}><summary>Altri filtri</summary>${extra.map(sec).join('')}</details><div class="fbar"><button class="lnk" type="button" data-act="s-freset" ${fCount()?'':'disabled'}>Azzera</button><button class="btn sun" type="button" data-act="close">Mostra ${n} ${n===1?'profumo':'profumi'}</button></div>`;
 }
 function renderFilters(){const sh=$('#sheet'),y=sh.scrollTop,f=document.activeElement&&document.activeElement.id==='fbq';sh.innerHTML=filtersHTML();sh.scrollTop=y;if(f){const i=$('#fbq');i.focus();i.setSelectionRange(i.value.length,i.value.length)}renderColl()}
 function openFilters(){
@@ -1035,9 +1132,13 @@ function openDetail(id,seed){
   famMemo.delete(d);const wm=d.id?wearMap().get(d.id):null,f=fam(d);
   return`<div class="sh-head"><div>${bottle(d,true)}</div><div><h2>${esc(d.name||'Nuovo profumo')}</h2><p>${esc(d.brand||'')}${f?' · '+esc(f[1]):''}</p>${d.id?`<p class="note">${wm?`Indossato ${wm.n} ${wm.n===1?'volta':'volte'} · ultima il ${fmtD(wm.last)}`:'Mai segnato come indossato'}</p>`:''}</div><button class="x" type="button" data-act="close" aria-label="Chiudi">×</button></div>`;
  };
- const rating=()=>`<button class="sq" type="button" data-act="s-r" data-v="-1" aria-label="Abbassa voto">−</button><output>${d.rating==null?'–':fmtR(d.rating)}</output><button class="sq" type="button" data-act="s-r" data-v="1" aria-label="Alza voto">+</button>${d.rating!=null?'<button class="lnk" type="button" data-act="s-r" data-v="0">Togli voto</button>':''}`;
- const seg=()=>['flacone','decant','campione','finito','wishlist'].map(s=>`<button class="fchip" type="button" data-act="s-st" data-v="${s}" aria-pressed="${d.status===s}">${STL[s]}</button>`).join('');
- const dots=k=>[1,2,3,4,5].map(n=>`<button type="button" data-act="s-dot" data-k="${k}" data-v="${n}" class="${(d[k]||0)>=n?'on':''}" aria-label="${k} ${n} su 5"><i></i></button>`).join('');
+ const rating=()=>{const r=d.rating,fl=r==null?null:Math.floor(r);return`<div class="vote">${[1,2,3,4,5,6,7,8,9,10].map(n=>`<button type="button" data-act="s-vote" data-v="${n}" aria-pressed="${fl!=null&&n<=fl}" class="${fl===n?'cur':''}" aria-label="Voto ${n}">${n}</button>`).join('')}</div><p class="note vnote"><b class="vbig">${r==null?'–':fmtR(r)}</b>${r==null?'Tocca un numero':r<10?'Tocca di nuovo lo stesso numero per il mezzo voto':''}${r!=null?' · <button class="lnk sm" type="button" data-act="s-vote" data-v="0">togli</button>':''}</p>`};
+ const ensureRv=()=>{if(!d.rv){d.seasons=seasonsOf(d);d.moments=momentsOf(d);d.rv=true}};
+ const seasH=()=>SEA4.map(x=>`<button class="fchip" type="button" data-act="s-sea" data-v="${x}" aria-pressed="${seasonsOf(d).includes(x)}">${x[0].toUpperCase()+x.slice(1)}</button>`).join('');
+ const momH=()=>Object.entries(MOM).map(([k,l])=>`<button class="fchip" type="button" data-act="s-mom" data-v="${k}" aria-pressed="${momentsOf(d).includes(k)}">${l}</button>`).join('');
+ const fmtH=()=>Object.entries(FMT).map(([k,l])=>`<button class="fchip" type="button" data-act="s-fmt" data-v="${k}" aria-pressed="${d.fmt===k}">${l}${FMTN[k]?`<small>${FMTN[k]}</small>`:''}</button>`).join('');
+ const seg=()=>Object.entries(STL).map(([s,l])=>`<button class="fchip" type="button" data-act="s-st" data-v="${s}" aria-pressed="${d.status===s}">${l}</button>`).join('');
+ const dots=k=>[1,2,3,4,5].map(n=>`<button type="button" data-act="s-dot" data-k="${k}" data-v="${n}" class="${(d[k]||0)>=n?'on':''}" aria-label="${k} ${n} su 5: ${(k==='scia'?SCIA:DUR)[n]}"><i></i></button>`).join('')+`<span class="dlab">${d[k]?(k==='scia'?SCIA:DUR)[d[k]]:'non indicata'}</span>`;
  const tags=()=>d.tags.length?d.tags.map(t=>`<span class="tagx">${esc(tagL(t))}<button type="button" data-act="s-untag" data-v="${esc(t)}" aria-label="Togli ${esc(t)}">×</button></span>`).join(''):'<span class="note">Nessun tag</span>';
  const info=()=>{
   const i=d.info;
@@ -1051,24 +1152,36 @@ function openDetail(id,seed){
  const dangerH=()=>d.id?(confirmDel?`<span>Eliminare ${esc(d.name)}?</span><button class="btn del" type="button" data-act="s-del2">Elimina</button><button class="lnk" type="button" data-act="s-del0">Annulla</button>`:`<button class="lnk red" type="button" data-act="s-del">Elimina dalla collezione</button>`):'';
  const phH=()=>`<label class="btn file">${d.photo?'Cambia foto':'Scatta o scegli una foto'}<input type="file" id="phFile" accept="image/*"></label>${d.photo?'<button class="lnk" type="button" data-act="s-phdel">Togli la foto</button>':''}`;
  S.phSet=async file=>{let src;try{src=await shrink(file)}catch(e){toast('Questa immagine non si apre.');return}flush();const v=await setPhoto(d.id,src);if(v){d.photo=v;orig.photo=v;$('#sh-ph').innerHTML=phH();upHead()}};
- const names=`<div class="two"><div><label class="lbl" for="br">Brand</label><input id="br" list="brl" value="${esc(d.brand)}" autocomplete="off"><datalist id="brl">${brands().map(b=>`<option value="${esc(b)}">`).join('')}</datalist></div><div><label class="lbl" for="nm">Nome</label><input id="nm" value="${esc(d.name)}" autocomplete="off"></div></div>`;
+ const brNote=()=>{const v=($('#br')||{}).value;const t=(v==null?d.brand:v).trim();return t&&!brands().some(b=>norm(b)===norm(t))?`Nuovo brand: «${esc(t)}» verrà creato.`:''};
+ const names=`<div class="two"><div><label class="lbl" for="br">Brand</label><input id="br" list="brl" value="${esc(d.brand)}" autocomplete="off" placeholder="Scegli o scrivi un brand nuovo"><datalist id="brl">${brands().map(b=>`<option value="${esc(b)}">`).join('')}</datalist><p class="note" id="brN" style="margin:6px 0 0"></p></div><div><label class="lbl" for="nm">Nome</label><input id="nm" value="${esc(d.name)}" autocomplete="off"></div></div>`;
  showSheet(`<div id="sh-h">${head()}</div>
  ${isNew?`<div class="fld">${names}<p class="req">Brand e nome sono obbligatori. Il resto puoi completarlo dopo.</p><div class="acts"><button class="btn sun" type="button" data-act="s-create">Salva nella collezione</button></div></div>`:`<div class="acts"><button class="btn sun" type="button" data-act="s-wear">Indosso oggi</button><a class="btn ghost" id="fragL" href="${esc(fragURL(d))}" target="_blank" rel="noopener">Fragrantica ↗</a></div>`}
+ <section class="rev"><h3>La mia recensione</h3>
+ <div class="fld"><span class="lbl">Voto</span><div id="sh-r">${rating()}</div></div>
+ <div class="fld"><span class="lbl">Stagione</span><div class="chips" id="sh-se">${seasH()}</div></div>
+ <div class="fld"><span class="lbl">Giorno o sera</span><div class="chips" id="sh-mo">${momH()}</div></div>
+ <div class="fld"><span class="lbl">Durata</span><div class="dots" id="sh-durata">${dots('durata')}</div></div>
+ <div class="fld"><span class="lbl">Scia</span><div class="dots" id="sh-scia">${dots('scia')}</div></div>
+ <div class="fld"><span class="lbl">Tipologia</span><div class="chips" id="sh-f">${fmtH()}</div></div>
+ <div class="fld"><label for="cm">Il mio racconto</label><textarea id="cm" rows="6" placeholder="Com’è: l’apertura, come evolve sulla pelle, a cosa ti fa pensare, quando lo metti, i complimenti ricevuti…">${esc(d.comment)}</textarea></div>
+ ${isNew?'':`<div class="fld"><span class="lbl">Brand e nome</span>${names}</div>`}
+ </section>
  ${isNew?'':`<div class="fld"><span class="lbl">La tua boccetta</span><div class="acts" id="sh-ph" style="margin-top:0">${phH()}</div></div>`}
- <div class="fld"><span class="lbl">Voto</span><div class="step" id="sh-r">${rating()}</div></div>
- <div class="fld"><span class="lbl">Stato</span><div class="chips" id="sh-s">${seg()}</div></div>
- <div class="fld two"><div><span class="lbl">Scia</span><div class="dots" id="sh-scia">${dots('scia')}</div></div><div><span class="lbl">Durata</span><div class="dots" id="sh-durata">${dots('durata')}</div></div></div>
- <div class="fld"><label for="cm">Le tue note</label><textarea id="cm" rows="4" placeholder="Apertura, evoluzione, scia, durata, quando lo metti…">${esc(d.comment)}</textarea></div>
- <div class="fld"><span class="lbl">Tag</span><div class="chips" id="sh-t">${tags()}</div><div class="askrow"><input id="tagIn" list="tgl" placeholder="es. fico, estate, ufficio, cop" autocomplete="off" aria-label="Nuovo tag"><button class="btn ghost" type="button" data-act="s-tag">Aggiungi</button></div><datalist id="tgl">${allTags().map(t=>`<option value="${esc(t)}">`).join('')}</datalist></div>
- ${isNew?'':`<div class="info" id="sh-i">${info()}</div><details class="fld"><summary>Correggi brand e nome</summary>${names}</details><div class="danger" id="sh-d">${dangerH()}</div>`}`);
+ <div class="fld"><span class="lbl">Stato</span><div class="chips" id="sh-s">${seg()}</div><p class="note" style="margin:6px 0 0">Nessuno dei due: è in collezione e lo usi.</p></div>
+ <div class="fld"><span class="lbl">Tag</span><div class="chips" id="sh-t">${tags()}</div><div class="askrow"><input id="tagIn" list="tgl" placeholder="es. cop, regalo, preferito" autocomplete="off" aria-label="Nuovo tag"><button class="btn ghost" type="button" data-act="s-tag">Aggiungi</button></div><datalist id="tgl">${allTags().map(t=>`<option value="${esc(t)}">`).join('')}</datalist></div>
+ ${isNew?'':`<div class="info" id="sh-i">${info()}</div><div class="danger" id="sh-d">${dangerH()}</div>`}`);
  const upHead=()=>{$('#sh-h').innerHTML=head();const l=$('#fragL');if(l)l.href=fragURL(d)};
  $('#cm').addEventListener('input',e=>{d.comment=e.target.value;persist()});
  $('#nm').addEventListener('input',e=>{d.name=e.target.value.trim();persist();upHead()});
- $('#br').addEventListener('input',e=>{d.brand=e.target.value.trim();persist();upHead()});
+ $('#br').addEventListener('input',e=>{d.brand=e.target.value.trim();persist();upHead();$('#brN').textContent=brNote().replace(/&laquo;|&raquo;/g,'')});
+ $('#brN').textContent=brNote();
  const addTag=()=>{const v=norm($('#tagIn').value).replace(/#/g,'').trim();if(!v)return;if(!d.tags.includes(v)){d.tags.push(v);persist();$('#sh-t').innerHTML=tags();upHead()}$('#tagIn').value=''};
  $('#tagIn').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();addTag()}});
  S.ctl=async(a,b)=>{
-  if(a==='s-r'){const v=+b.dataset.v;d.rating=v===0?null:d.rating==null?7:Math.min(10,Math.max(0,d.rating+v*.25));$('#sh-r').innerHTML=rating();persist();upHead()}
+  if(a==='s-vote'){const n=+b.dataset.v;d.rating=n===0?null:d.rating===n&&n<10?n+.5:d.rating===n+.5?n:n;$('#sh-r').innerHTML=rating();persist();upHead()}
+  else if(a==='s-sea'){ensureRv();const v=b.dataset.v;d.seasons=d.seasons.includes(v)?d.seasons.filter(x=>x!==v):SEA4.filter(x=>x===v||d.seasons.includes(x));$('#sh-se').innerHTML=seasH();persist();upHead()}
+  else if(a==='s-mom'){ensureRv();const v=b.dataset.v;d.moments=d.moments.includes(v)?d.moments.filter(x=>x!==v):['giorno','notte'].filter(x=>x===v||d.moments.includes(x));$('#sh-mo').innerHTML=momH();persist()}
+  else if(a==='s-fmt'){d.fmt=d.fmt===b.dataset.v?'':b.dataset.v;$('#sh-f').innerHTML=fmtH();persist()}
   else if(a==='s-st'){d.status=d.status===b.dataset.v?'':b.dataset.v;$('#sh-s').innerHTML=seg();persist()}
   else if(a==='s-dot'){const k=b.dataset.k,v=+b.dataset.v;d[k]=d[k]===v?null:v;$('#sh-'+k).innerHTML=dots(k);persist()}
   else if(a==='s-tag')addTag();
@@ -1079,9 +1192,9 @@ function openDetail(id,seed){
   else if(a==='s-del0'){confirmDel=false;$('#sh-d').innerHTML=dangerH()}
   else if(a==='s-del2'){clearTimeout(tm);tm=null;changed=false;const path='perfumes/'+d.id,back=strip(orig);closeSheet();if(await delDoc(path))toast('Eliminato '+orig.name,'Annulla',()=>saveDoc(path,back))}
   else if(a==='s-create'){
-   const nm=$('#nm').value.trim(),br=$('#br').value.trim();
+   const nm=$('#nm').value.trim(),br=$('#br').value.trim();const known=brands().find(x=>norm(x)===norm(br));
    if(!nm||!br){toast('Servono brand e nome.');return}
-   d.name=nm;d.brand=br;let nid=slug(br)+'--'+slug(nm),k=2;const b0=nid;while(S.P.has(nid))nid=b0+'-'+k++;
+   d.name=nm;d.brand=known||br;let nid=slug(br)+'--'+slug(nm),k=2;const b0=nid;while(S.P.has(nid))nid=b0+'-'+k++;
    d.id=nid;d.added=today();d.ord=Date.now();const doc=strip(d);
    S.onClose=null;closeSheet();
    if(await saveDoc('perfumes/'+nid,doc)){toast('Aggiunto '+nm,'Annulla',()=>delDoc('perfumes/'+nid));openDetail(nid,{...doc,id:nid})}
@@ -1114,7 +1227,7 @@ function settingsHTML(){
  return`<div class="sh-top"><h2>Impostazioni</h2><button class="x" type="button" data-act="close" aria-label="Chiudi">×</button></div>
  <section class="set"><h3>Account e Claude</h3>${acc}</section>
  <section class="set"><h3>Dati</h3><p>Su questo telefono: ${n} profumi in collezione, ${w} in wishlist, ${S.W.size} giorni segnati.</p><div class="acts"><label class="btn sun file">Importa da file<input type="file" id="impFile" accept=".json,application/json"></label><button class="btn ghost" type="button" data-act="s-export" ${S.P.size?'':'disabled'}>Esporta backup</button></div>${imp}<p class="note">Importa qui il file della collezione o un backup esportato in passato. Il backup è un file .json che puoi tenere in iCloud Drive.</p></section>
- ${inst?`<section class="set"><h3>Sulla schermata Home</h3><ol class="steps"><li>Apri questa pagina con Safari.</li><li>Tocca Condividi, poi “Aggiungi alla schermata Home”.</li><li>Apri Nicchia dall’icona: funziona anche senza connessione.</li></ol><p class="note">L’app sulla Home ha dati separati da Safari: importa la collezione dopo averla aggiunta.</p></section>`:''}`;
+ ${inst?`<section class="set"><h3>Sulla schermata Home</h3><ol class="steps"><li>Apri questa pagina con Safari.</li><li>Tocca Condividi, poi “Aggiungi alla schermata Home”.</li><li>Apri La Niche dall’icona: funziona anche senza connessione.</li></ol><p class="note">L’app sulla Home ha dati separati da Safari: importa la collezione dopo averla aggiunta.</p></section>`:''}`;
 }
 function renderSettings(){if(!S.setOpen)return;const sh=$('#sheet'),y=sh.scrollTop;sh.innerHTML=settingsHTML();sh.scrollTop=y}
 function openSettings(){
@@ -1146,7 +1259,7 @@ async function settingsAct(a){
 async function readImport(file){
  let data=null;try{data=JSON.parse(await file.text())}catch(e){}
  const e=entriesOf(data);
- if(!e||!e.length){toast('Questo file non è una collezione di Nicchia.');return}
+ if(!e||!e.length){toast('Questo file non è una collezione valida.');return}
  const p=e.filter(x=>x[0].startsWith('perfumes/')).length,w=e.length-p;
  if(!S.P.size&&!S.W.size){await doImport(e,true);renderSettings();return}
  S.imp={entries:e,p,w};renderSettings();
@@ -1182,19 +1295,45 @@ addEventListener('resize',moveLens);
 addEventListener('scroll',()=>{$('.top').classList.toggle('scrolled',scrollY>8)},{passive:true});
 window.addEventListener('hashchange',()=>{closeSheet();renderAll();window.scrollTo(0,0)});
 
-async function askToday(){
- if(!smp||(S.ask&&S.ask.busy))return;
- const d=new Date(),se=SEAS[d.getMonth()],extra=$('#occTxt').value.trim(),wm=wearMap(),t=today();
+function localPicks(c,exclude){
+ const L=ranked(c).filter(p=>!exclude.includes(p.id)),out=[],famUsed=new Set();
+ const first=L[0];if(!first)return[];
+ out.push({id:first.id,role:'Il più giusto',why:(first._why.length?first._why.join(', '):'alto nei tuoi voti e adatto al momento').replace(/^./,x=>x.toUpperCase())+'.'});famUsed.add(fam(first)&&fam(first)[0]);
+ const alt=L.slice(1,15).find(p=>!famUsed.has(fam(p)&&fam(p)[0]));if(alt)out.push({id:alt.id,role:'L’alternativa',why:'Un’altra strada, '+(fam(alt)?fam(alt)[1].toLowerCase():'diverso dal primo')+(alt._why.length?': '+alt._why[0]:'')+'.'});
+ const wm=wearMap(),re=L.slice(0,40).find(p=>!out.some(o=>o.id===p.id)&&(!wm.get(p.id)||p.fmt==='campione'));if(re)out.push({id:re.id,role:'Da riscoprire',why:wm.get(re.id)?'Un campione da mettere alla prova oggi.':'Non l’hai ancora mai segnato: è il giorno giusto per provarlo.'});
+ return out;
+}
+async function askToday(more){
+ if(S.ask&&S.ask.busy||!S.P.size)return;
+ const c=ctxNow();c.extra=$('#occTxt').value.trim();
+ const exclude=more&&S.ask&&S.ask.res?[...(S.ask.ex||[]),...S.ask.res.map(r=>r.id)]:[];
+ if(!smp){S.ask={res:localPicks(c,exclude),ex:exclude};renderAsk();return}
+ const wm=wearMap(),t=today(),d=c.date;
  const recent=[...wm.entries()].filter(([,e])=>(pday(t)-pday(e.last))/864e5<5).map(([id])=>id);
- const lines=wearable().map(p=>[p.id,p.brand,p.name,p.rating==null?'-':fmtR(p.rating),p.tags.join(','),fam(p)?fam(p)[1]:'',p.info&&p.info.accords?p.info.accords.slice(0,4).join(','):'',(p.comment||'').replace(/\s+/g,' ').slice(0,90)].join(' | ')).join('\n');
- const prompt=`Sei il consulente olfattivo personale di chi possiede questa collezione di profumi di nicchia. Oggi è ${GGF[d.getDay()]} ${d.getDate()} ${MESIF[d.getMonth()]}, stagione: ${se}.${S.occ?' Occasione: '+S.occ+'.':''}${extra?' Richiesta: '+extra:''}
-Scegli 3 profumi DALLA COLLEZIONE qui sotto, adatti a oggi. Tieni conto di voti (su 10), commenti personali, tag, famiglia e stagione. Evita se possibile quelli indossati negli ultimi giorni: ${recent.join(', ')||'nessuno'}.
-Collezione (id | brand | nome | voto | tag | famiglia | accordi | commento):
+ const lines=wearable().filter(p=>!exclude.includes(p.id)&&!p.tags.includes(NO)).map(p=>{const w=wm.get(p.id);return[p.id,p.brand,p.name,p.rating==null?'-':fmtR(p.rating),FMT[p.fmt]||'-',seasonsOf(p).join('/')||'-',momentsOf(p).map(x=>MOM[x]).join('/')||'-',p.durata?DUR[p.durata]:'-',p.scia?SCIA[p.scia]:'-',fam(p)?fam(p)[1]:'-',p.info&&p.info.accords?p.info.accords.slice(0,4).join(','):'-',w?w.n+'x, ultima '+w.last:'mai',(p.comment||'').replace(/\s+/g,' ').slice(0,140)].join(' | ')}).join('\n');
+ const wx=c.wx?`Meteo: ${Math.round(c.wx.temp)}°C ora (min ${Math.round(c.wx.min)}°, max ${Math.round(c.wx.max)}°), ${wxWord(c.wx.code)}, umidità ${c.wx.hum}%.`:'Meteo: non disponibile.';
+ const prompt=`Sei il consulente olfattivo personale di chi possiede questa collezione di profumeria di nicchia: competente, concreto, con gusto. Parli in italiano, gli dai del tu.
+Momento: ${GGF[d.getDay()]} ${d.getDate()} ${MESIF[d.getMonth()]}, ${c.part}, stagione ${c.season}. ${wx}
+${c.occ?'Occasione: '+c.occ+'.':''} ${c.moods.length?'Voglia di: '+c.moods.join(', ')+'.':''} ${c.extra?'Cosa mi ha scritto: "'+c.extra+'".':''}
+${taste()}
+Indossati negli ultimi 5 giorni (evitali salvo ottimi motivi): ${recent.join(', ')||'nessuno'}.
+
+Scegli 3 profumi DALLA COLLEZIONE qui sotto, ragionando come un esperto:
+1. "Il più giusto": la scelta migliore per meteo, ora, occasione e voglia.
+2. "L'alternativa": adatta anche lei, ma di famiglia o carattere diverso dalla prima.
+3. "Da riscoprire": uno che metto poco o mai, oppure un campione da testare, che oggi ha senso.
+Regole: col caldo (oltre 24°) evita ambrati, gourmand e resinosi pesanti; col freddo privilegia profumi avvolgenti; in ufficio o in luoghi chiusi scia al massimo moderata; la sera e agli appuntamenti va bene più presenza; se la durata è breve e la giornata lunga, dillo. Usa voti, stagioni, momento, durata, scia e soprattutto il mio racconto di ogni profumo: citalo quando aiuta.
+Per ognuno dai anche un consiglio pratico su come indossarlo (quante spruzzate e dove, adatte a scia e occasione) e, solo se ha davvero senso, un secondo profumo della collezione per un layering.
+Collezione (id | brand | nome | voto | tipologia | stagioni | momento | durata | scia | famiglia | accordi | indossato | il mio racconto):
 ${lines}
-Rispondi SOLO con JSON: {"picks":[{"id":"id esatto dalla lista","why":"una frase in italiano, concreta, che cita il commento o le note quando utile"}]}`;
+Rispondi SOLO con JSON valido:
+{"read":"una frase che legge la giornata (meteo, momento, occasione) e dice che tipo di profumo serve","picks":[{"id":"id esatto dalla lista","role":"Il più giusto","why":"2 frasi concrete e personali","how":"come indossarlo, 1 frase","layer":"id di un secondo profumo della lista oppure null"}],"avoid":"una frase su cosa evitare oggi e perché, oppure stringa vuota"}`;
  S.ask={busy:true};renderAsk();
- try{const v=await smp.json(prompt,{modelTier:'default'});const res=(v&&Array.isArray(v.picks)?v.picks:[]).filter(x=>x&&S.P.has(x.id)).slice(0,3).map(x=>({id:x.id,why:str(x.why,300)}));S.ask=res.length?{res}:{err:'Nessuna proposta valida, riprova.'}}
- catch(e){S.ask={err:errMsg(e)}}
+ try{
+  const v=await smp.json(prompt,{modelTier:'default'});
+  const res=(v&&Array.isArray(v.picks)?v.picks:[]).filter(x=>x&&S.P.has(x.id)).slice(0,3).map(x=>({id:x.id,role:str(x.role,40),why:str(x.why,400),how:str(x.how,200),layer:typeof x.layer==='string'&&S.P.has(x.layer)&&x.layer!==x.id?x.layer:null}));
+  S.ask=res.length?{res,ex:exclude,read:str(v.read,300),avoid:str(v.avoid,250)}:{res:localPicks(c,exclude),ex:exclude,err:'Claude non ha dato proposte valide: ecco le mie.'};
+ }catch(e){S.ask={res:localPicks(c,exclude),ex:exclude,err:errMsg(e)+' Intanto ecco una proposta basata su voti, stagione e meteo.'}}
  renderAsk();
 }
 
@@ -1207,7 +1346,7 @@ document.addEventListener('click',e=>{
  if(a==='close')closeSheet();
  else if(a==='settings'){closeSheet();openSettings()}
  else if(a==='open'){closeSheet();openDetail(id)}
- else if(a==='new'){closeSheet();openDetail(null,{id:null,brand:'',name:'',rating:null,comment:'',tags:[],status:'flacone',qty:null,scia:null,durata:null,added:today(),ord:0,info:null})}
+ else if(a==='new'){closeSheet();openDetail(null,{id:null,brand:'',name:'',rating:null,comment:'',tags:[],status:'',fmt:'',seasons:[],moments:[],rv:false,qty:null,scia:null,durata:null,added:today(),ord:0,info:null})}
  else if(a==='wear'){wear(id)}
  else if(a==='next'){S.sugg++;renderHero()}
  else if(a==='pick'){S.dayOpen=null;S.onClose=null;openPicker(b.dataset.day||today(),b.dataset.mode||'add')}
@@ -1218,6 +1357,9 @@ document.addEventListener('click',e=>{
  else if(a==='pickit'){const pk=S.pick;closeSheet();if(pk)wear(id,pk.day,pk.mode)}
  else if(a==='clearday'){const pk=S.pick;closeSheet();if(pk){const w=S.W.get(pk.day);if(w)saveDoc('wears/'+pk.day,{date:pk.day,ids:[],note:w.note||''})}}
  else if(a==='occ'){S.occ=S.occ===b.dataset.o?'':b.dataset.o;renderAsk()}
+ else if(a==='mood'){const m=S.moods||(S.moods=[]),v=b.dataset.o,i=m.indexOf(v);if(i<0)m.push(v);else m.splice(i,1);renderAsk()}
+ else if(a==='askmore')askToday(true);
+ else if(a==='wx'){getWeather(true).then(()=>{renderHero();renderAsk();toast('Meteo attivo: lo uso per i consigli')}).catch(()=>toast('Non ho la posizione: puoi attivarla in Impostazioni › Privacy › Localizzazione › Safari.'))}
  else if(a==='filters'){closeSheet();openFilters()}
  else if(a==='funset'||a==='fquick'){fToggle(b.dataset.k,b.dataset.v);renderColl()}
  else if(a==='ffam'){fToggle('fam',b.dataset.v);renderColl()}
@@ -1227,16 +1369,16 @@ document.addEventListener('click',e=>{
  else if(a==='stopdisc'){if(discAbort)discAbort.abort();S.disc=null;renderScopri()}
  else if(a==='batch')runBatch();
  else if(a==='stopbatch'){if(S.batch){S.batch.stop=true;S.batch.ab.abort()}}
- else if(a==='addres'){const r=S.disc&&S.disc.res&&S.disc.res[+b.dataset.i];if(!r)return;const ex=findOwn(r);if(ex){openDetail(ex.id);return}let nid=slug(r.brand)+'--'+slug(r.name),k=2;const b0=nid;while(S.P.has(nid))nid=b0+'-'+k++;const st=b.dataset.s;saveDoc('perfumes/'+nid,strip({brand:r.brand,name:r.name,rating:null,comment:'',tags:[],status:st,added:today(),ord:Date.now(),info:r.info})).then(ok=>{if(ok)toast(st==='wishlist'?'Aggiunto alla wishlist':'Aggiunto alla collezione','Apri',()=>openDetail(nid))})}
- else if(a==='got'){const p=S.P.get(id);if(p){saveDoc('perfumes/'+id,{...strip(p),status:'flacone',added:today()});toast(p.name+' ora è in collezione')}}
+ else if(a==='addres'){const r=S.disc&&S.disc.res&&S.disc.res[+b.dataset.i];if(!r)return;const ex=findOwn(r);if(ex){openDetail(ex.id);return}let nid=slug(r.brand)+'--'+slug(r.name),k=2;const b0=nid;while(S.P.has(nid))nid=b0+'-'+k++;const st=b.dataset.s;saveDoc('perfumes/'+nid,strip({brand:r.brand,name:r.name,rating:null,comment:'',tags:[],status:st==='wishlist'?'wishlist':'',added:today(),ord:Date.now(),info:r.info})).then(ok=>{if(ok)toast(st==='wishlist'?'Aggiunto alla wishlist':'Aggiunto alla collezione','Apri',()=>openDetail(nid))})}
+ else if(a==='got'){const p=S.P.get(id);if(p){saveDoc('perfumes/'+id,{...strip(p),status:'',added:today()});toast(p.name+' ora è in collezione')}}
 });
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeSheet();else if(e.key==='Enter'&&e.target.id==='lgEmail'){e.preventDefault();const f=$('#lgPass');if(f)f.focus()}else if(e.key==='Enter'&&e.target.id==='lgPass'){e.preventDefault();settingsAct('s-login')}});
 document.addEventListener('change',e=>{if(e.target.id==='phFile'&&e.target.files&&e.target.files[0]){const f=e.target.files[0];e.target.value='';if(S.phSet)S.phSet(f);return}if(e.target.id==='impFile'&&e.target.files&&e.target.files[0]){const f=e.target.files[0];e.target.value='';readImport(f)}});
-$('#askBtn').addEventListener('click',askToday);
+$('#askBtn').addEventListener('click',()=>askToday(false));
 let swX=null,swY=0;
 $('#cal').addEventListener('touchstart',e=>{const p=e.touches[0];swX=p.clientX;swY=p.clientY},{passive:true});
 $('#cal').addEventListener('touchend',e=>{if(swX==null)return;const p=e.changedTouches[0],dx=p.clientX-swX,dy=p.clientY-swY;swX=null;if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.5)shiftMonth(dx<0?1:-1)},{passive:true});
-$('#occTxt').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();askToday()}});
+$('#occTxt').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();askToday(false)}});
 $('#q').addEventListener('input',e=>{S.q=e.target.value;renderList()});
 document.addEventListener('input',e=>{if(e.target.id!=='fbq')return;S.fbq=e.target.value;const el=$('#fs-br');if(el){const h=filtersHTML(),m=h.match(/<div class="chips" id="fs-br">([\s\S]*?)<\/div><\/section>/);if(m)el.innerHTML=m[1]}});
 $('#sort').addEventListener('change',e=>{S.sort=e.target.value;remember();renderList()});
@@ -1252,6 +1394,7 @@ setAI();renderAll();
  try{loadEntries(await idb.all())}catch(e){S.err='idb'}
  S.pOk=true;renderAll();
  if(session)syncNow();
+ getWeather(false).then(w=>{if(w){renderHero();if(tab()==='oggi')renderAsk()}}).catch(()=>{});
 })();
 document.addEventListener('visibilitychange',()=>{if(!session)return;if(document.visibilityState==='visible')syncNow();else if(syncSt().dirty){clearTimeout(syncT);syncNow()}});
 if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
