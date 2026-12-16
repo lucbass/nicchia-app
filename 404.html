@@ -6,7 +6,7 @@
 <title>Nicchia</title>
 <meta name="description" content="La mia collezione di profumi di nicchia.">
 <meta name="color-scheme" content="dark">
-<meta name="theme-color" content="#5c0a24">
+<meta name="theme-color" content="#4a0a1f">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
@@ -244,8 +244,87 @@ details.fld summary{cursor:pointer;font-weight:600;color:var(--mut);min-height:4
  .pbar{grid-template-columns:minmax(0,8em) minmax(0,1fr) 2em}
  .mrow{grid-template-columns:minmax(0,9.5em) minmax(0,1fr) 2em}
 }
+/* ===== liquid glass: superfici traslucide sopra un burgundy profondo ===== */
+:root{--g-bg:rgba(255,255,255,.09);--g-bd:rgba(255,255,255,.2);--g-blur:blur(22px) saturate(180%);
+ --g-hl:inset 0 1px 0 rgba(255,255,255,.38),inset 0 -1px 0 rgba(255,255,255,.06);--g-lift:0 10px 30px rgba(20,0,8,.28);
+ --spring:cubic-bezier(.3,1.45,.5,1)}
+html{background:#3e0618}
+body{background:
+ radial-gradient(90% 55% at 12% 0%,#8a1838 0%,transparent 62%),
+ radial-gradient(80% 50% at 100% 38%,#6e0f2e 0%,transparent 60%),
+ radial-gradient(90% 60% at 0% 100%,#4d0820 0%,transparent 65%),
+ #4a0a1f;background-attachment:fixed;padding-bottom:calc(104px + env(safe-area-inset-bottom,0px))}
+.glass,.top.scrolled,.tabs,.btn,.fchip,.gear,.nav,input,select,textarea,.toast,.cd.has,.rb.good,.tag,.x,.step button.sq{
+ -webkit-backdrop-filter:var(--g-blur);backdrop-filter:var(--g-blur)}
+
+/* testata che diventa vetro scorrendo */
+.top{position:sticky;top:0;z-index:15;border-bottom:1px solid transparent;transition:background .3s,border-color .3s}
+.top.scrolled{background:rgba(74,10,31,.42);border-bottom-color:var(--g-bd)}
+
+/* controlli a capsula */
+.btn{border-radius:999px;border-color:var(--g-bd);background:var(--g-bg);box-shadow:var(--g-hl);transition:transform .35s var(--spring),background .2s}
+.btn.sun{background:rgba(255,255,255,.94);color:#0b0b0b;border-color:rgba(255,255,255,.9);box-shadow:var(--g-hl),0 6px 18px rgba(20,0,8,.22)}
+.fchip{background:var(--g-bg);border-color:var(--g-bd);box-shadow:var(--g-hl);transition:transform .35s var(--spring),background .2s}
+.fchip[aria-pressed=true]{background:rgba(255,255,255,.94);color:#0b0b0b;border-color:#fff}
+.fchip:disabled{opacity:.35}
+.fbtn{display:inline-flex;align-items:center;gap:6px}
+.fbtn svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+.gear,.nav,.x{background:var(--g-bg);border-color:var(--g-bd);box-shadow:var(--g-hl);transition:transform .35s var(--spring)}
+.gear[data-on=true]{background:rgba(255,255,255,.94);color:var(--burg)}
+input,select,textarea{border-radius:16px;background:rgba(255,255,255,.07);border-color:var(--g-bd);box-shadow:inset 0 1px 2px rgba(0,0,0,.12)}
+.tag{background:var(--g-bg);border-color:var(--g-bd)}
+.rb{border-radius:999px}
+.rb.good{background:var(--g-bg);border-color:var(--g-bd);box-shadow:var(--g-hl)}
+.btn:active,.fchip:active,.gear:active,.nav:active,.x:active,.cd:active,.row:active,.tabs button:active{transform:scale(.95)}
+.row{transition:transform .35s var(--spring)}
+
+/* barra delle sezioni: capsula sospesa con lente che scivola */
+.tabs{left:50%;right:auto;bottom:calc(10px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);width:min(calc(100% - 24px),460px);padding:6px;border-radius:999px;
+ background:rgba(74,10,31,.38);border:1px solid var(--g-bd);box-shadow:var(--g-hl),var(--g-lift)}
+.tabs button{position:relative;z-index:1;min-height:54px;max-width:none;border-radius:999px;transition:transform .35s var(--spring),color .2s}
+.lens{position:absolute;z-index:0;top:6px;bottom:6px;left:0;width:0;border-radius:999px;background:rgba(255,255,255,.16);
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.5),inset 0 -1px 0 rgba(255,255,255,.1),inset 0 0 12px rgba(255,255,255,.08);
+ transition:transform .55s var(--spring),width .55s var(--spring)}
+
+/* fogli: vetro chiaro, testo nero, sospesi */
+.scrim{background:rgba(20,0,8,.32);-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px)}
+.sheet{--g-bg:rgba(255,255,255,.55);--g-bd:rgba(0,0,0,.1);--g-hl:inset 0 1px 0 rgba(255,255,255,.9);
+ background:rgba(255,255,255,.9);-webkit-backdrop-filter:blur(44px) saturate(190%);backdrop-filter:blur(44px) saturate(190%);
+ border:1px solid rgba(255,255,255,.7);box-shadow:inset 0 1px 0 #fff,0 -10px 40px rgba(20,0,8,.25);
+ margin:0 8px calc(8px + env(safe-area-inset-bottom,0px));width:calc(100% - 16px);border-radius:30px;padding-bottom:28px;max-height:calc(100% - 60px)}
+.sheet .btn.sun{background:var(--burg);color:#fff;border-color:var(--burg)}
+.sheet .fchip[aria-pressed=true]{background:#0b0b0b;color:#fff;border-color:#0b0b0b}
+.sheet input,.sheet select,.sheet textarea{background:rgba(255,255,255,.6);border-color:rgba(0,0,0,.12)}
+.sheet .gear[data-on=true]{background:#0b0b0b}
+@media (min-width:760px){.sheet{margin:0;width:100%;border-radius:30px}}
+
+/* calendario a piastrelle */
+.cal{gap:5px;border:0}
+.cal .wd{border:0;padding:4px 0 6px}
+.cd{border:0;border-radius:14px;background:rgba(255,255,255,.04);transition:transform .35s var(--spring)}
+.cd.has{background:var(--g-bg);box-shadow:var(--g-hl)}
+.cd.on{background:rgba(255,255,255,.95);color:var(--burg);box-shadow:var(--g-hl),0 6px 18px rgba(20,0,8,.25)}
+.cd.pad{background:none}
+
+/* filtri */
+.fsec{margin-top:20px}
+.fsec h3{font-size:22px}
+.fsh{display:flex;justify-content:space-between;align-items:center;min-height:36px;margin-bottom:8px}
+.fsec input{margin-bottom:10px}
+.fbar{position:sticky;bottom:-28px;margin:24px calc(-1*max(18px,3vw)) -28px;padding:12px max(18px,3vw) calc(14px + env(safe-area-inset-bottom,0px));display:flex;justify-content:space-between;align-items:center;gap:10px;
+ background:rgba(255,255,255,.72);-webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);border-top:1px solid rgba(0,0,0,.08)}
+
+.toast{border-radius:999px;background:rgba(15,2,6,.72);border:1px solid rgba(255,255,255,.18);box-shadow:var(--g-hl),var(--g-lift);bottom:calc(92px + env(safe-area-inset-bottom,0px))}
+.pick,.dcard{border-bottom-color:var(--line)}
+
+/* chi preferisce meno trasparenza o più movimento ridotto */
+@media (prefers-reduced-transparency:reduce){
+ .top.scrolled,.tabs{background:#4a0a1f}
+ .sheet{background:#fff}
+}
+@media (prefers-reduced-motion:reduce){.lens,.btn,.fchip,.cd,.row,.tabs button{transition:none}}
 </style>
-<meta name="nicchia-build" content="2026-12-16T15:26:11.658Z b69b63bd6539">
+<meta name="nicchia-build" content="2026-12-16T15:59:10.618Z f1bf0d498669">
 </head>
 <body>
 <header class="top"><div class="top-in"><span class="logo">Nicchia</span><span class="today" id="todayLbl"></span><button class="gear" id="gear" type="button" data-act="settings" aria-label="Impostazioni, account e dati"><svg viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="3.6"/><path d="M4.8 20.2c1.1-3.7 3.9-5.6 7.2-5.6s6.1 1.9 7.2 5.6"/></svg></button></div></header>
@@ -317,6 +396,7 @@ details.fld summary{cursor:pointer;font-weight:600;color:var(--mut);min-height:4
 </main>
 
 <nav class="tabs" aria-label="Sezioni">
+ <span class="lens" aria-hidden="true"></span>
  <button type="button" data-tab="oggi"><svg viewBox="0 0 24 24"><path d="M12 3c3.2 4.2 6 7.6 6 11.2a6 6 0 0 1-12 0C6 10.6 8.8 7.2 12 3z"/></svg>Oggi</button>
  <button type="button" data-tab="calendario"><svg viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="1.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/></svg>Calendario</button>
  <button type="button" data-tab="collezione"><svg viewBox="0 0 24 24"><rect x="9" y="2.5" width="6" height="4" rx="1"/><path d="M10.5 6.5v2M13.5 6.5v2"/><rect x="5" y="8.5" width="14" height="13" rx="2"/></svg>Collezione</button>
@@ -395,9 +475,46 @@ function bottle(p,label){
 }
 
 /* stato */
-const S={P:new Map(),W:new Map(),pOk:false,slow:false,err:null,ro:false,q:'',filt:'all',sort:'brand',sugg:0,occ:'',ask:null,disc:null,batch:null,pick:null,ctl:null,onClose:null};
-try{const u=JSON.parse(localStorage.getItem('nicchia.ui')||'{}');if(u.sort)S.sort=u.sort;if(u.filt)S.filt=u.filt}catch(e){}
-const remember=()=>{try{localStorage.setItem('nicchia.ui',JSON.stringify({sort:S.sort,filt:S.filt}))}catch(e){}};
+const S={P:new Map(),W:new Map(),pOk:false,slow:false,err:null,ro:false,q:'',F:null,sort:'brand',sugg:0,occ:'',ask:null,disc:null,batch:null,pick:null,ctl:null,onClose:null};
+/* filtri combinabili: tra gruppi vale "e", dentro un gruppo vale "o" */
+const FG={r:'Voto',st:'Stato',scia:'Scia',dur:'Durata',se:'Stagione',fam:'Famiglia',tag:'Tag',br:'Brand',worn:'Indossato',info:'Scheda dal web'};
+const F0=()=>({r:[],st:[],scia:[],dur:[],se:[],fam:[],tag:[],br:[],worn:[],info:[]});
+const RB=[['r9','9 e oltre',r=>r>=9],['r8','8 – 8,9',r=>r>=8&&r<9],['r7','7 – 7,9',r=>r>=7&&r<8],['r6','6 – 6,9',r=>r>=6&&r<7],['rlow','sotto il 6',r=>r!=null&&r<6],['rnone','da votare',r=>r==null]];
+const LIV=['','appena','poca','media','buona','tanta'];
+const WORN=[['never','mai indossati'],['30','negli ultimi 30 giorni'],['often','5 volte o più']];
+S.F=F0();
+try{const u=JSON.parse(localStorage.getItem('nicchia.ui')||'{}');if(u.sort)S.sort=u.sort;if(u.F&&typeof u.F==='object')for(const k in FG)if(Array.isArray(u.F[k]))S.F[k]=u.F[k].filter(v=>typeof v==='string').slice(0,200)}catch(e){}
+const remember=()=>{try{localStorage.setItem('nicchia.ui',JSON.stringify({sort:S.sort,F:S.F}))}catch(e){}};
+const seasonsOf=p=>[...new Set([...p.tags,...(p.info&&p.info.seasons||[])].filter(x=>OPP[x]))];
+function fVal(p,k,wm,t){
+ if(k==='r'){const b=RB.find(x=>x[2](p.rating));return b?[b[0]]:[]}
+ if(k==='st')return[p.status&&STL[p.status]?p.status:'none'];
+ if(k==='scia'||k==='dur'){const v=k==='scia'?p.scia:p.durata;return[v?String(v):'none']}
+ if(k==='se')return seasonsOf(p);
+ if(k==='fam'){const f=fam(p);return[f?f[0]:'none']}
+ if(k==='tag')return p.tags;
+ if(k==='br')return[p.brand];
+ if(k==='worn'){const w=wm.get(p.id),o=[];if(!w)o.push('never');else{if((t-pday(w.last))/864e5<=30)o.push('30');if(w.n>=5)o.push('often')}return o}
+ if(k==='info')return[p.info&&p.info.found?'yes':'no'];
+ return[];
+}
+function fLabel(k,v){
+ if(k==='r')return(RB.find(x=>x[0]===v)||[0,v])[1];
+ if(k==='st')return v==='none'?'senza stato':STL[v]||v;
+ if(k==='scia'||k==='dur')return v==='none'?'non segnata':v+'/5 · '+LIV[+v];
+ if(k==='fam')return v==='none'?'non riconosciuta':(FAM.find(x=>x[0]===v)||[0,v])[1];
+ if(k==='tag')return'#'+tagL(v);
+ if(k==='worn')return(WORN.find(x=>x[0]===v)||[0,v])[1];
+ if(k==='info')return v==='yes'?'con scheda':'senza scheda';
+ return v;
+}
+const fCount=()=>Object.values(S.F).reduce((n,a)=>n+a.length,0);
+function applyF(L,skip){
+ const wm=wearMap(),t=pday(today()),act=Object.keys(FG).filter(k=>k!==skip&&S.F[k].length);
+ if(!act.length)return L;
+ return L.filter(p=>act.every(k=>{const v=fVal(p,k,wm,t);return S.F[k].some(x=>v.includes(x))}));
+}
+function fToggle(k,v){const a=S.F[k],i=a.indexOf(v);if(i<0)a.push(v);else a.splice(i,1);remember()}
 let smp=null,canWeb=false;
 
 /* ---------- archivio sul telefono (IndexedDB) ---------- */
@@ -664,24 +781,16 @@ function renderColl(){
  const loved=C.filter(p=>p.rating>=8),fc=new Map();for(const p of loved){const f=fam(p);if(f)fc.set(f[0],(fc.get(f[0])||0)+1)}
  const FL=[...fc.entries()].sort((a,b)=>b[1]-a[1]).slice(0,6),mx=FL.length?FL[0][1]:1;
  $('#profile').hidden=!FL.length;
- $('#profile').innerHTML=`<summary><h3>Il tuo naso</h3></summary><p>Le famiglie dei ${loved.length} profumi con voto 8 o più. Tocca per filtrare.</p>`+FL.map(([k,n])=>{const f=FAM.find(x=>x[0]===k);return`<button class="pbar" type="button" data-act="filt" data-f="fam:${k}" aria-pressed="${S.filt==='fam:'+k}" style="--c:${f[2]}"><span>${f[1]}</span><i style="width:${n/mx*100}%"></i><b>${n}</b></button>`}).join('');
- // filtri
- const tc=new Map();for(const p of C)for(const t of p.tags)if(t!=='cop')tc.set(t,(tc.get(t)||0)+1);
- const F=[['all','Tutti',C.length],['cop','COP',C.filter(p=>p.tags.includes('cop')).length],['top','Voto 9+',C.filter(p=>p.rating>=9).length],['unrated','Da votare',C.length-rated.length],...['flacone','decant','campione','finito'].map(s=>[s,STL[s],C.filter(p=>p.status===s).length]),['noinfo','Senza scheda',C.filter(p=>!p.info).length],...[...tc.entries()].sort((a,b)=>b[1]-a[1]).map(([t,n])=>['tag:'+t,'#'+t,n])].filter(x=>x[0]==='all'||x[2]>0);
- if(S.filt.startsWith('fam:'))F.splice(1,0,[S.filt,FAM.find(x=>'fam:'+x[0]===S.filt)?.[1]||'Famiglia',C.filter(p=>fam(p)&&'fam:'+fam(p)[0]===S.filt).length]);
- $('#filters').innerHTML=F.map(([k,l,n])=>`<button class="fchip" type="button" data-act="filt" data-f="${esc(k)}" aria-pressed="${S.filt===k}">${esc(l)}<small>${n}</small></button>`).join('');
+ $('#profile').innerHTML=`<summary><h3>Il tuo naso</h3></summary><p>Le famiglie dei ${loved.length} profumi con voto 8 o più. Tocca per filtrare.</p>`+FL.map(([k,n])=>{const f=FAM.find(x=>x[0]===k);return`<button class="pbar" type="button" data-act="ffam" data-v="${k}" aria-pressed="${S.F.fam.includes(k)}" style="--c:${f[2]}"><span>${f[1]}</span><i style="width:${n/mx*100}%"></i><b>${n}</b></button>`}).join('');
+ // filtri: pulsante, filtri attivi rimovibili, scorciatoie
+ const n=fCount(),act=[];for(const k in FG)for(const v of S.F[k])act.push([k,v]);
+ const quick=[['r','r9','Voto 9+'],['tag','cop','COP'],['r','rnone','Da votare'],['st','campione','Campioni'],['worn','never','Mai indossati']];
+ $('#filters').innerHTML=`<button class="fchip fbtn" type="button" data-act="filters" aria-pressed="${n>0}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4"/></svg>Filtri${n?' · '+n:''}</button>`+(act.length?act.map(([k,v])=>`<button class="fchip" type="button" data-act="funset" data-k="${k}" data-v="${esc(v)}" aria-pressed="true" aria-label="${esc('Togli il filtro '+FG[k]+': '+fLabel(k,v))}">${esc(fLabel(k,v))} ×</button>`).join('')+(act.length>1?'<button class="lnk" type="button" data-act="freset">Azzera</button>':''):quick.map(([k,v,l])=>`<button class="fchip" type="button" data-act="fquick" data-k="${k}" data-v="${esc(v)}">${esc(l)}</button>`).join(''));
  $('#sort').value=S.sort;
  renderList();
 }
 function filtered(){
- let L=coll();const f=S.filt;
- if(f==='cop')L=L.filter(p=>p.tags.includes('cop'));
- else if(f==='top')L=L.filter(p=>p.rating>=9);
- else if(f==='unrated')L=L.filter(p=>p.rating==null);
- else if(f==='noinfo')L=L.filter(p=>!p.info);
- else if(STL[f])L=L.filter(p=>p.status===f);
- else if(f.startsWith('tag:'))L=L.filter(p=>p.tags.includes(f.slice(4)));
- else if(f.startsWith('fam:'))L=L.filter(p=>{const x=fam(p);return x&&x[0]===f.slice(4)});
+ let L=applyF(coll());
  const q=norm(S.q).trim();if(q){const T=q.split(/\s+/);L=L.filter(p=>{const h=hay(p);return T.every(t=>h.includes(t))})}
  return L;
 }
@@ -786,6 +895,38 @@ async function runBatch(){
   if(S.batch)S.batch.i++;
  }
  S.batch=null;renderScopri();
+}
+
+/* ---------- FOGLIO DEI FILTRI ---------- */
+function filtersHTML(){
+ const C=coll(),wm=wearMap(),t=pday(today()),bq=norm(S.fbq||'').trim();
+ const opts=k=>{
+  const base=applyF(C,k),cnt=new Map(),all=new Map();
+  for(const p of C)for(const v of fVal(p,k,wm,t))all.set(v,0);
+  for(const p of base)for(const v of fVal(p,k,wm,t))cnt.set(v,(cnt.get(v)||0)+1);
+  let keys=[...all.keys()];
+  const order={r:RB.map(x=>x[0]),st:['flacone','decant','campione','finito','none'],scia:['5','4','3','2','1','none'],dur:['5','4','3','2','1','none'],se:['primavera','estate','autunno','inverno'],worn:WORN.map(x=>x[0]),info:['yes','no'],fam:[...FAM.map(x=>x[0]),'none']}[k];
+  if(order)keys=order.filter(x=>all.has(x));
+  else keys.sort((a,b)=>(cnt.get(b)||0)-(cnt.get(a)||0)||a.localeCompare(b,'it'));
+  if(k==='br'&&bq)keys=keys.filter(x=>norm(x).includes(bq));
+  const more=k==='br'&&!bq&&!S.fbAll&&keys.length>24;
+  if(more)keys=keys.filter((x,i)=>i<24||S.F.br.includes(x));
+  return keys.map(v=>{const c=cnt.get(v)||0,on=S.F[k].includes(v);return`<button class="fchip" type="button" data-act="s-f" data-k="${k}" data-v="${esc(v)}" aria-pressed="${on}" ${!c&&!on?'disabled':''}>${esc(fLabel(k,v))}<small>${c}</small></button>`}).join('')+(more?'<button class="lnk" type="button" data-act="s-fball">Tutti i brand</button>':'');
+ };
+ const sec=k=>`<section class="fsec"><div class="fsh"><h3>${FG[k]}</h3>${S.F[k].length?`<button class="lnk" type="button" data-act="s-fclr" data-k="${k}">Togli</button>`:''}</div>${k==='br'?`<input id="fbq" type="search" placeholder="Cerca un brand" value="${esc(S.fbq||'')}" autocomplete="off" aria-label="Cerca un brand">`:''}<div class="chips" id="fs-${k}">${opts(k)}</div></section>`;
+ const n=applyF(C).length;
+ return`<div class="sh-top"><h2>Filtri</h2><button class="x" type="button" data-act="close" aria-label="Chiudi">×</button></div>${Object.keys(FG).map(sec).join('')}<div class="fbar"><button class="lnk" type="button" data-act="s-freset" ${fCount()?'':'disabled'}>Azzera</button><button class="btn sun" type="button" data-act="close">Mostra ${n} ${n===1?'profumo':'profumi'}</button></div>`;
+}
+function renderFilters(){const sh=$('#sheet'),y=sh.scrollTop,f=document.activeElement&&document.activeElement.id==='fbq';sh.innerHTML=filtersHTML();sh.scrollTop=y;if(f){const i=$('#fbq');i.focus();i.setSelectionRange(i.value.length,i.value.length)}renderColl()}
+function openFilters(){
+ S.fbq='';S.fbAll=false;showSheet(filtersHTML());
+ S.ctl=(a,b)=>{
+  if(a==='s-f')fToggle(b.dataset.k,b.dataset.v);
+  else if(a==='s-fclr'){S.F[b.dataset.k]=[];remember()}
+  else if(a==='s-freset'){S.F=F0();remember()}
+  else if(a==='s-fball')S.fbAll=true;
+  renderFilters();
+ };
 }
 
 /* ---------- FOGLIO (scheda, scelta) ---------- */
@@ -953,11 +1094,15 @@ function renderAll(){
  const d=new Date();$('#todayLbl').textContent=GG[d.getDay()]+' '+d.getDate()+' '+MESI[d.getMonth()];
  const v=tab();
  for(const t of TABS){$('#v-'+t).hidden=t!==v;document.querySelector(`.tabs [data-tab="${t}"]`).setAttribute('aria-current',t===v?'page':'false')}
+ moveLens();
  if(v==='oggi'){renderHero();renderAsk()}
  else if(v==='calendario')renderCal();
  else if(v==='collezione')renderColl();
  else renderScopri();
 }
+function moveLens(){const b=document.querySelector('.tabs [aria-current=page]'),l=$('.lens');if(!b||!l)return;l.style.width=b.offsetWidth+'px';l.style.transform=`translateX(${b.offsetLeft}px)`}
+addEventListener('resize',moveLens);
+addEventListener('scroll',()=>{$('.top').classList.toggle('scrolled',scrollY>8)},{passive:true});
 window.addEventListener('hashchange',()=>{closeSheet();renderAll();window.scrollTo(0,0)});
 
 async function askToday(){
@@ -996,7 +1141,10 @@ document.addEventListener('click',e=>{
  else if(a==='pickit'){const pk=S.pick;closeSheet();if(pk)wear(id,pk.day,pk.mode)}
  else if(a==='clearday'){const pk=S.pick;closeSheet();if(pk){const w=S.W.get(pk.day);if(w)saveDoc('wears/'+pk.day,{date:pk.day,ids:[],note:w.note||''})}}
  else if(a==='occ'){S.occ=S.occ===b.dataset.o?'':b.dataset.o;renderAsk()}
- else if(a==='filt'){S.filt=S.filt===b.dataset.f&&b.dataset.f!=='all'?'all':b.dataset.f;remember();renderColl()}
+ else if(a==='filters'){closeSheet();openFilters()}
+ else if(a==='funset'||a==='fquick'){fToggle(b.dataset.k,b.dataset.v);renderColl()}
+ else if(a==='ffam'){fToggle('fam',b.dataset.v);renderColl()}
+ else if(a==='freset'){S.F=F0();remember();renderColl()}
  else if(a==='disc')discover(b.dataset.k);
  else if(a==='stopdisc'){if(discAbort)discAbort.abort();S.disc=null;renderScopri()}
  else if(a==='batch')runBatch();
@@ -1012,6 +1160,7 @@ $('#cal').addEventListener('touchstart',e=>{const p=e.touches[0];swX=p.clientX;s
 $('#cal').addEventListener('touchend',e=>{if(swX==null)return;const p=e.changedTouches[0],dx=p.clientX-swX,dy=p.clientY-swY;swX=null;if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.5)shiftMonth(dx<0?1:-1)},{passive:true});
 $('#occTxt').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();askToday()}});
 $('#q').addEventListener('input',e=>{S.q=e.target.value;renderList()});
+document.addEventListener('input',e=>{if(e.target.id!=='fbq')return;S.fbq=e.target.value;const el=$('#fs-br');if(el){const h=filtersHTML(),m=h.match(/<div class="chips" id="fs-br">([\s\S]*?)<\/div><\/section>/);if(m)el.innerHTML=m[1]}});
 $('#sort').addEventListener('change',e=>{S.sort=e.target.value;remember();renderList()});
 $('#sq').addEventListener('input',e=>{const v=e.target.value.trim();$('#fragA').href=v?'https://www.fragrantica.com/search/?query='+encodeURIComponent(v):'https://www.fragrantica.com/';$('#fragA').textContent=v?'Cerca “'+v+'” su Fragrantica ↗':'Apri la ricerca su Fragrantica ↗'});
 $('#sform').addEventListener('submit',e=>{e.preventDefault();const v=$('#sq').value.trim();if(v)discover('search',v)});
