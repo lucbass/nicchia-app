@@ -16,20 +16,20 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:dark;
 --burg:#411411;--bg:var(--burg);--ink:#ffffff;--mut:rgba(255,255,255,.7);--line:rgba(255,255,255,.2);--soft:rgba(255,255,255,.1);
 --pri:#ffffff;--prif:#0b0b0b;--acc:#ffffff;
---serif:'Instrument Serif','Times New Roman',serif;--sans:'Inter Tight',system-ui,-apple-system,sans-serif}
+--serif:'Inter Tight',system-ui,-apple-system,sans-serif;--sans:'Inter Tight',system-ui,-apple-system,sans-serif}
 *{box-sizing:border-box;min-width:0}
 [hidden]{display:none!important}
 html{-webkit-text-size-adjust:100%;scroll-padding-top:72px;background:var(--burg)}
 body{margin:0;background:var(--burg);color:var(--ink);font:16px/1.5 var(--sans);overflow-x:clip;padding-bottom:calc(76px + env(safe-area-inset-bottom,0px))}
-h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1;margin:0;letter-spacing:-.005em}
-h1{font-size:clamp(40px,8vw,56px)}
-h2{font-size:clamp(30px,5.4vw,38px)}
-h3{font-size:26px}
+h1,h2,h3{font-family:var(--sans);font-weight:700;line-height:1.08;margin:0;letter-spacing:-.025em}
+h1{font-size:clamp(30px,6.4vw,40px)}
+h2{font-size:clamp(22px,4.6vw,28px)}
+h3{font-size:19px;letter-spacing:-.015em}
 a{color:var(--ink);text-underline-offset:3px}
 button{font-family:inherit;-webkit-tap-highlight-color:transparent}
 :focus-visible{outline:2px solid var(--ink);outline-offset:2px}
@@ -43,7 +43,7 @@ select option{color:#0b0b0b}
 /* testata */
 .top{padding:calc(12px + env(safe-area-inset-top,0px)) max(18px,4vw,env(safe-area-inset-right,0px)) 12px max(18px,4vw,env(safe-area-inset-left,0px));border-bottom:1px solid var(--line)}
 .top-in{max-width:1000px;margin:auto;display:flex;align-items:center;gap:14px}
-.logo{font:400 30px/1 var(--serif)}
+.logo{font:800 19px/1 var(--sans);letter-spacing:-.01em;text-transform:uppercase}
 .today{color:var(--mut);font-size:13px;margin-inline-start:auto}
 .gear{width:40px;height:40px;border-radius:50%;border:1px solid var(--line);background:transparent;color:var(--ink);display:grid;place-items:center;cursor:pointer;flex:none}
 .gear svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.6}
@@ -59,11 +59,11 @@ select option{color:#0b0b0b}
 .hero{padding:22px max(18px,4vw) 30px;border-bottom:1px solid var(--line)}
 .hero-in{max-width:1000px;margin:auto;display:grid;grid-template-columns:minmax(0,3fr) minmax(0,7fr);gap:clamp(18px,4vw,48px);align-items:center}
 .hero .bt{--bw:2.2px;width:100%;max-width:200px;justify-self:center;display:block}
-.hero h1{font-size:clamp(42px,9vw,64px)}
+.hero h1{font-size:clamp(30px,7vw,44px)}
 .brand{font-size:16px;margin:8px 0 12px;font-weight:500}
 .hchips{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
 .why{max-width:54ch;margin:12px 0 0;font-size:15px;color:var(--mut)}
-.quote{font-family:var(--serif);font-style:italic;font-size:20px;line-height:1.25;color:var(--ink)}
+.quote{font-size:16px;line-height:1.4;color:var(--ink)}
 .btns{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
 .nl{display:block;font-size:13px;font-weight:600;color:var(--mut);margin:18px 0 6px}
 .calink{margin-top:28px}
@@ -111,7 +111,7 @@ select option{color:#0b0b0b}
 .count{color:var(--mut);font-size:14px;margin:8px 0 0}
 #list{columns:2 400px;column-gap:40px}
 .grp{break-inside:avoid;padding-top:26px}
-.grp h3{font-size:24px;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;padding-bottom:8px;border-bottom:1px solid var(--ink)}
+.grp h3{font-size:18px;display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;padding-bottom:8px;border-bottom:1px solid var(--ink)}
 .grp h3 small{font:400 13px var(--sans);color:var(--mut)}
 .row{display:grid;grid-template-columns:10px minmax(0,1fr) auto;gap:12px;align-items:center;width:100%;text-align:start;background:none;border:0;border-bottom:1px solid var(--line);padding:11px 0;color:inherit;font:inherit;cursor:pointer;min-height:56px;break-inside:avoid}
 .dot{width:10px;height:10px;border-radius:50%;background:var(--c)}
@@ -152,7 +152,7 @@ select option{color:#0b0b0b}
 .picks{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:0 24px;margin-top:10px}
 .pick{display:grid;grid-template-columns:48px minmax(0,1fr);gap:14px;padding:16px 0;border-bottom:1px solid var(--line);align-items:start}
 .pick .bt{width:48px}
-.pick h3{font-size:26px}
+.pick h3{font-size:19px}
 .pick p{margin:6px 0 10px;font-size:15px}
 .pick small{color:var(--mut)}
 .note{font-size:14px;color:var(--mut)}
@@ -166,7 +166,7 @@ select option{color:#0b0b0b}
 .dgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:0 24px;margin-top:10px}
 .dcard{border-bottom:1px solid var(--line);padding:18px 0;display:grid;grid-template-columns:52px minmax(0,1fr);gap:14px;align-items:start}
 .dcard .bt{width:52px}
-.dcard h3{font-size:28px}
+.dcard h3{font-size:20px}
 .dcard .meta{color:var(--mut);font-size:14px;margin:4px 0 8px}
 .dcard p{margin:8px 0;font-size:15px}
 .dcard .btns{margin-top:12px}
@@ -196,7 +196,7 @@ select option{color:#0b0b0b}
 .sh-top{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px}
 .sh-head{display:grid;grid-template-columns:72px minmax(0,1fr) 44px;gap:16px;align-items:center}
 .sh-head .bt{--bw:1.8px;width:72px;color:var(--burg)}
-.sh-head h2{font-size:clamp(34px,7vw,44px)}
+.sh-head h2{font-size:clamp(24px,5.6vw,30px)}
 .sh-head p{margin:4px 0 0;color:var(--mut)}
 .x{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:none;color:var(--ink);font-size:24px;line-height:1;cursor:pointer;flex:none;align-self:start}
 .acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
@@ -204,7 +204,7 @@ select option{color:#0b0b0b}
 .lbl,.fld>label{display:block;font-weight:600;font-size:13px;margin-bottom:8px;color:var(--mut)}
 .step{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .step button.sq{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:none;color:var(--ink);font-size:22px;cursor:pointer}
-.step output{font:400 42px/1 var(--serif);min-width:2em;text-align:center}
+.step output{font:700 32px/1 var(--sans);font-variant-numeric:tabular-nums;min-width:2em;text-align:center}
 .two{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px}
 .dots{display:flex;gap:2px}
 .dots button{width:38px;height:44px;border:0;background:none;padding:0;cursor:pointer;display:grid;place-items:center}
@@ -321,7 +321,7 @@ input,select,textarea{border-radius:16px;background:rgba(255,255,255,.07);border
 
 /* filtri */
 .fsec{margin-top:20px}
-.fsec h3{font-size:22px}
+.fsec h3{font-size:17px}
 .fsh{display:flex;justify-content:space-between;align-items:center;min-height:36px;margin-bottom:8px}
 .fsec input{margin-bottom:10px}
 .fbar{position:sticky;bottom:-28px;margin:24px calc(-1*max(18px,3vw)) -28px;padding:12px max(18px,3vw) calc(14px + env(safe-area-inset-bottom,0px));display:flex;justify-content:space-between;align-items:center;gap:10px;
@@ -337,7 +337,7 @@ input,select,textarea{border-radius:16px;background:rgba(255,255,255,.07);border
 }
 @media (prefers-reduced-motion:reduce){.lens,.btn,.fchip,.cd,.row,.tabs button{transition:none}}
 </style>
-<meta name="nicchia-build" content="2026-12-16T18:28:12.609Z e7dea591d0d7">
+<meta name="nicchia-build" content="2026-12-16T18:32:18.241Z fe3d78d80988">
 </head>
 <body>
 <header class="top"><div class="top-in"><span class="logo">Nicchia</span><span class="today" id="todayLbl"></span><button class="gear" id="gear" type="button" data-act="settings" aria-label="Impostazioni, account e dati"><svg viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="3.6"/><path d="M4.8 20.2c1.1-3.7 3.9-5.6 7.2-5.6s6.1 1.9 7.2 5.6"/></svg></button></div></header>
@@ -485,7 +485,7 @@ function bottle(p,label){
  let lab='';
  if(label){
   const nm=String(p.name||'');const t=nm.length>15?nm.slice(0,14)+'…':nm;const ly=y1+h*.44;
-  lab=`<rect x="27" y="${ly}" width="66" height="34" fill="#fff"/><rect class="o" x="27" y="${ly}" width="66" height="34"/><text x="60" y="${ly+12}" text-anchor="middle" font-family="Inter Tight,sans-serif" font-size="6" font-weight="700" letter-spacing=".4" fill="#0b0b0b">${esc(String(p.brand||'').slice(0,20).toUpperCase())}</text><text x="60" y="${ly+27}" text-anchor="middle" font-family="Instrument Serif,serif" font-size="${t.length>11?11:13}" fill="#0b0b0b">${esc(t)}</text>`;
+  lab=`<rect x="27" y="${ly}" width="66" height="34" fill="#fff"/><rect class="o" x="27" y="${ly}" width="66" height="34"/><text x="60" y="${ly+12}" text-anchor="middle" font-family="Inter Tight,sans-serif" font-size="6" font-weight="700" letter-spacing=".4" fill="#0b0b0b">${esc(String(p.brand||'').slice(0,20).toUpperCase())}</text><text x="60" y="${ly+27}" text-anchor="middle" font-family="Inter Tight,sans-serif" font-weight="700" font-size="${t.length>11?8.5:10}" fill="#0b0b0b">${esc(t)}</text>`;
  }
  return `<svg class="bt" viewBox="0 0 120 160" role="img" aria-label="${esc('Flacone di '+(p.name||''))}"><defs><clipPath id="k${n}"><path d="${s.b}"/></clipPath></defs><path d="${s.neck}" fill="currentColor"/><g fill="currentColor">${s.cap}</g><rect x="0" y="${lv}" width="120" height="140" fill="${c}" clip-path="url(#k${n})"/><path class="o" d="${s.b}"/>${lab}</svg>`;
 }
