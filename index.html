@@ -6,7 +6,7 @@
 <title>Nicchia</title>
 <meta name="description" content="La mia collezione di profumi di nicchia.">
 <meta name="color-scheme" content="dark">
-<meta name="theme-color" content="#4a0a1f">
+<meta name="theme-color" content="#520b14">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
@@ -19,7 +19,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:dark;
---burg:#5c0a24;--bg:var(--burg);--ink:#ffffff;--mut:rgba(255,255,255,.7);--line:rgba(255,255,255,.2);--soft:rgba(255,255,255,.1);
+--burg:#5e0c16;--bg:var(--burg);--ink:#ffffff;--mut:rgba(255,255,255,.7);--line:rgba(255,255,255,.2);--soft:rgba(255,255,255,.1);
 --pri:#ffffff;--prif:#0b0b0b;--acc:#ffffff;
 --serif:'Instrument Serif','Times New Roman',serif;--sans:'Inter Tight',system-ui,-apple-system,sans-serif}
 *{box-sizing:border-box;min-width:0}
@@ -246,24 +246,24 @@ details.fld summary{cursor:pointer;font-weight:600;color:var(--mut);min-height:4
 }
 /* ===== liquid glass: superfici traslucide sopra un burgundy profondo ===== */
 :root{--g-bg:rgba(255,255,255,.09);--g-bd:rgba(255,255,255,.2);--g-blur:blur(22px) saturate(180%);
- --g-hl:inset 0 1px 0 rgba(255,255,255,.38),inset 0 -1px 0 rgba(255,255,255,.06);--g-lift:0 10px 30px rgba(20,0,8,.28);
+ --g-hl:inset 0 1px 0 rgba(255,255,255,.38),inset 0 -1px 0 rgba(255,255,255,.06);--g-lift:0 10px 30px rgba(24,2,4,.28);
  --spring:cubic-bezier(.3,1.45,.5,1)}
-html{background:#3e0618}
+html{background:#3d070e}
 body{background:
- radial-gradient(90% 55% at 12% 0%,#8a1838 0%,transparent 62%),
- radial-gradient(80% 50% at 100% 38%,#6e0f2e 0%,transparent 60%),
- radial-gradient(90% 60% at 0% 100%,#4d0820 0%,transparent 65%),
- #4a0a1f;background-attachment:fixed;padding-bottom:calc(104px + env(safe-area-inset-bottom,0px))}
+ radial-gradient(90% 55% at 12% 0%,#8c1a24 0%,transparent 62%),
+ radial-gradient(80% 50% at 100% 38%,#70111a 0%,transparent 60%),
+ radial-gradient(90% 60% at 0% 100%,#4a0a10 0%,transparent 65%),
+ #520b14;background-attachment:fixed;padding-bottom:calc(104px + env(safe-area-inset-bottom,0px))}
 .glass,.top.scrolled,.tabs,.btn,.fchip,.gear,.nav,input,select,textarea,.toast,.cd.has,.rb.good,.tag,.x,.step button.sq{
  -webkit-backdrop-filter:var(--g-blur);backdrop-filter:var(--g-blur)}
 
 /* testata che diventa vetro scorrendo */
 .top{position:sticky;top:0;z-index:15;border-bottom:1px solid transparent;transition:background .3s,border-color .3s}
-.top.scrolled{background:rgba(74,10,31,.42);border-bottom-color:var(--g-bd)}
+.top.scrolled{background:rgba(82,11,20,.42);border-bottom-color:var(--g-bd)}
 
 /* controlli a capsula */
 .btn{border-radius:999px;border-color:var(--g-bd);background:var(--g-bg);box-shadow:var(--g-hl);transition:transform .35s var(--spring),background .2s}
-.btn.sun{background:rgba(255,255,255,.94);color:#0b0b0b;border-color:rgba(255,255,255,.9);box-shadow:var(--g-hl),0 6px 18px rgba(20,0,8,.22)}
+.btn.sun{background:rgba(255,255,255,.94);color:#0b0b0b;border-color:rgba(255,255,255,.9);box-shadow:var(--g-hl),0 6px 18px rgba(24,2,4,.22)}
 .fchip{background:var(--g-bg);border-color:var(--g-bd);box-shadow:var(--g-hl);transition:transform .35s var(--spring),background .2s}
 .fchip[aria-pressed=true]{background:rgba(255,255,255,.94);color:#0b0b0b;border-color:#fff}
 .fchip:disabled{opacity:.35}
@@ -280,17 +280,17 @@ input,select,textarea{border-radius:16px;background:rgba(255,255,255,.07);border
 
 /* barra delle sezioni: capsula sospesa con lente che scivola */
 .tabs{left:50%;right:auto;bottom:calc(10px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);width:min(calc(100% - 24px),460px);padding:6px;border-radius:999px;
- background:rgba(74,10,31,.38);border:1px solid var(--g-bd);box-shadow:var(--g-hl),var(--g-lift)}
+ background:rgba(82,11,20,.38);border:1px solid var(--g-bd);box-shadow:var(--g-hl),var(--g-lift)}
 .tabs button{position:relative;z-index:1;min-height:54px;max-width:none;border-radius:999px;transition:transform .35s var(--spring),color .2s}
 .lens{position:absolute;z-index:0;top:6px;bottom:6px;left:0;width:0;border-radius:999px;background:rgba(255,255,255,.16);
  box-shadow:inset 0 1px 0 rgba(255,255,255,.5),inset 0 -1px 0 rgba(255,255,255,.1),inset 0 0 12px rgba(255,255,255,.08);
  transition:transform .55s var(--spring),width .55s var(--spring)}
 
 /* fogli: vetro chiaro, testo nero, sospesi */
-.scrim{background:rgba(20,0,8,.32);-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px)}
+.scrim{background:rgba(24,2,4,.32);-webkit-backdrop-filter:blur(2px);backdrop-filter:blur(2px)}
 .sheet{--g-bg:rgba(255,255,255,.55);--g-bd:rgba(0,0,0,.1);--g-hl:inset 0 1px 0 rgba(255,255,255,.9);
  background:rgba(255,255,255,.9);-webkit-backdrop-filter:blur(44px) saturate(190%);backdrop-filter:blur(44px) saturate(190%);
- border:1px solid rgba(255,255,255,.7);box-shadow:inset 0 1px 0 #fff,0 -10px 40px rgba(20,0,8,.25);
+ border:1px solid rgba(255,255,255,.7);box-shadow:inset 0 1px 0 #fff,0 -10px 40px rgba(24,2,4,.25);
  margin:0 8px calc(8px + env(safe-area-inset-bottom,0px));width:calc(100% - 16px);border-radius:30px;padding-bottom:28px;max-height:calc(100% - 60px)}
 .sheet .btn.sun{background:var(--burg);color:#fff;border-color:var(--burg)}
 .sheet .fchip[aria-pressed=true]{background:#0b0b0b;color:#fff;border-color:#0b0b0b}
@@ -303,8 +303,21 @@ input,select,textarea{border-radius:16px;background:rgba(255,255,255,.07);border
 .cal .wd{border:0;padding:4px 0 6px}
 .cd{border:0;border-radius:14px;background:rgba(255,255,255,.04);transition:transform .35s var(--spring)}
 .cd.has{background:var(--g-bg);box-shadow:var(--g-hl)}
-.cd.on{background:rgba(255,255,255,.95);color:var(--burg);box-shadow:var(--g-hl),0 6px 18px rgba(20,0,8,.25)}
+.cd.on{background:rgba(255,255,255,.95);color:var(--burg);box-shadow:var(--g-hl),0 6px 18px rgba(24,2,4,.25)}
 .cd.pad{background:none}
+
+/* foto, campioni, stagioni */
+.pht{aspect-ratio:3/4;object-fit:cover;border-radius:12px;display:block;height:auto}
+.cd .pht{border-radius:6px;width:56%;max-width:36px}
+.sh-head .pht{border-radius:16px}
+.samp{display:grid;grid-template-columns:56px minmax(0,1fr);gap:14px;padding:16px;border-radius:24px;background:var(--g-bg);border:1px solid var(--g-bd);box-shadow:var(--g-hl);margin-bottom:12px}
+.samp .bt{width:56px}
+#samples{margin-bottom:40px}
+.seas{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:10px;margin-top:6px}
+.sea{padding:14px 16px;border-radius:22px;background:var(--g-bg);border:1px solid var(--g-bd);box-shadow:var(--g-hl)}
+.seah{display:flex;justify-content:space-between;align-items:baseline;gap:8px}
+.srow{display:grid;grid-template-columns:10px minmax(0,1fr) auto;gap:10px;align-items:center;width:100%;background:none;border:0;color:inherit;font:500 15px var(--sans);text-align:start;padding:7px 0;cursor:pointer;min-height:36px}
+.srow span:nth-child(2){white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 
 /* filtri */
 .fsec{margin-top:20px}
@@ -319,12 +332,12 @@ input,select,textarea{border-radius:16px;background:rgba(255,255,255,.07);border
 
 /* chi preferisce meno trasparenza o più movimento ridotto */
 @media (prefers-reduced-transparency:reduce){
- .top.scrolled,.tabs{background:#4a0a1f}
+ .top.scrolled,.tabs{background:#520b14}
  .sheet{background:#fff}
 }
 @media (prefers-reduced-motion:reduce){.lens,.btn,.fchip,.cd,.row,.tabs button{transition:none}}
 </style>
-<meta name="nicchia-build" content="2026-12-16T15:59:10.618Z f1bf0d498669">
+<meta name="nicchia-build" content="2026-12-16T18:13:21.069Z 71be453fb858">
 </head>
 <body>
 <header class="top"><div class="top-in"><span class="logo">Nicchia</span><span class="today" id="todayLbl"></span><button class="gear" id="gear" type="button" data-act="settings" aria-label="Impostazioni, account e dati"><svg viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="3.6"/><path d="M4.8 20.2c1.1-3.7 3.9-5.6 7.2-5.6s6.1 1.9 7.2 5.6"/></svg></button></div></header>
@@ -333,6 +346,7 @@ input,select,textarea{border-radius:16px;background:rgba(255,255,255,.07);border
 <section id="v-oggi">
  <div class="hero" id="hero"><div class="hero-in"><div></div><div><p class="kick">Apro la collezione…</p></div></div></div>
  <div class="wrap">
+  <section id="samples" hidden></section>
   <section id="askBlock">
    <h2>Cosa mi metto?</h2>
    <p class="sub">Scegli l’occasione: Claude ti propone tre profumi della tua collezione.</p>
@@ -351,6 +365,7 @@ input,select,textarea{border-radius:16px;background:rgba(255,255,255,.07);border
   <div class="cal" id="cal"></div>
   <p class="note" style="margin-top:10px">Tocca un giorno per segnare o cambiare cosa avevi addosso.</p>
   <section class="block"><h2 id="calMT">Più indossati</h2><div id="calM" style="margin-top:10px"></div></section>
+  <section class="block" id="seasBlock"><h2>Per stagione</h2><p class="sub">Cosa indossi in ogni stagione, da quando segni i giorni.</p><div class="seas" id="seas"></div></section>
   <section class="block"><h2>Da sempre</h2><div id="most" style="margin-top:10px"></div></section>
  </div>
 </section>
@@ -465,6 +480,7 @@ const SH=[
  {b:'M34 44h52l20 20v76l-16 16H30l-16-16V64z',box:[14,44,106,156],neck:'M50 33h20v12H50z',cap:'<path d="M46 2h28l4 32H42z"/>'}
 ];
 function bottle(p,label){
+ const ph=p.id&&p.photo&&S.PH.get(p.id);if(ph)return`<img class="bt pht" src="${ph.src}" alt="${esc('Foto di '+(p.name||''))}">`;
  const c=famColor(p),n=++bn,s=SH[hash(p.brand||'')%3],[,y1,,y2]=s.box,h=y2-y1,lv=y1+h*.3;
  let lab='';
  if(label){
@@ -475,7 +491,7 @@ function bottle(p,label){
 }
 
 /* stato */
-const S={P:new Map(),W:new Map(),pOk:false,slow:false,err:null,ro:false,q:'',F:null,sort:'brand',sugg:0,occ:'',ask:null,disc:null,batch:null,pick:null,ctl:null,onClose:null};
+const S={P:new Map(),W:new Map(),PH:new Map(),pOk:false,slow:false,err:null,ro:false,q:'',F:null,sort:'brand',sugg:0,occ:'',ask:null,disc:null,batch:null,pick:null,ctl:null,onClose:null};
 /* filtri combinabili: tra gruppi vale "e", dentro un gruppo vale "o" */
 const FG={r:'Voto',st:'Stato',scia:'Scia',dur:'Durata',se:'Stagione',fam:'Famiglia',tag:'Tag',br:'Brand',worn:'Indossato',info:'Scheda dal web'};
 const F0=()=>({r:[],st:[],scia:[],dur:[],se:[],fam:[],tag:[],br:[],worn:[],info:[]});
@@ -527,7 +543,7 @@ const idb=(()=>{
   async all(){const s=(await open()).transaction('docs').objectStore('docs');const[k,v]=await Promise.all([rq(s.getAllKeys()),rq(s.getAll())]);return k.map((x,i)=>[x,v[i]])},
   async put(k,v){const t=(await open()).transaction('docs','readwrite');t.objectStore('docs').put(v,k);await done(t)},
   async del(k){const t=(await open()).transaction('docs','readwrite');t.objectStore('docs').delete(k);await done(t)},
-  async replace(entries,clear){const t=(await open()).transaction('docs','readwrite'),s=t.objectStore('docs');if(clear)s.clear();for(const[k,v]of entries)s.put(v,k);await done(t)}
+  async replace(entries,clear){const t=(await open()).transaction('docs','readwrite'),s=t.objectStore('docs');const put=()=>{for(const[k,v]of entries)s.put(v,k)};if(clear){const r=s.getAllKeys();r.onsuccess=()=>{for(const k of r.result)if(!String(k).startsWith('photos/'))s.delete(k);put()}}else put();await done(t)}
  };
 })();
 const LS={get:(k,d)=>{try{const v=localStorage.getItem('nicchia.'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set:(k,v)=>{try{v==null?localStorage.removeItem('nicchia.'+k):localStorage.setItem('nicchia.'+k,JSON.stringify(v))}catch(e){}}};
@@ -537,19 +553,23 @@ function applyDoc(path,data){
  const i=path.indexOf('/'),c=path.slice(0,i),id=path.slice(i+1);
  if(c==='perfumes'){if(data)S.P.set(id,clean(data,id));else S.P.delete(id)}
  else if(c==='wears'){if(data)S.W.set(id,cleanWear(data,id));else S.W.delete(id)}
+ else if(c==='photos'){if(data&&typeof data.src==='string')S.PH.set(id,data);else S.PH.delete(id)}
 }
 function loadEntries(entries){S.P=new Map();S.W=new Map();for(const[k,v]of entries)applyDoc(k,v)}
-function snapshot(){
+function snapshot(withPhotos){
  const perfumes={},wears={};
  for(const p of S.P.values())perfumes[p.id]=strip(p);
  for(const w of S.W.values())if(w.ids.length||w.note)wears[w.date]={date:w.date,ids:w.ids,note:w.note};
- return{app:'nicchia',version:1,saved:new Date().toISOString(),perfumes,wears};
+ const o={app:'nicchia',version:1,saved:new Date().toISOString(),perfumes,wears};
+ if(withPhotos){o.photos={};for(const[id,ph]of S.PH)if(S.P.has(id))o.photos[id]=ph}
+ return o;
 }
 /* da un backup, dal file di importazione o dall'archivio online: null se non è un file di Nicchia */
 function entriesOf(data){
  if(!data||typeof data!=='object'||!data.perfumes||typeof data.perfumes!=='object')return null;
  const out=[];
  for(const[id,d]of Object.entries(data.perfumes))if(ID_RX.test(id)&&d&&typeof d==='object')out.push(['perfumes/'+id,strip(clean(d,id))]);
+ if(data.photos&&typeof data.photos==='object')for(const[id,ph]of Object.entries(data.photos))if(ID_RX.test(id)&&ph&&typeof ph.src==='string'&&/^data:image\/jpeg;base64,/.test(ph.src)&&ph.src.length<600000)out.push(['photos/'+id,{v:str(ph.v,40)||'1',src:ph.src}]);
  if(data.wears&&typeof data.wears==='object')for(const[id,w]of Object.entries(data.wears))if(DAY_RX.test(id)&&w&&typeof w==='object')out.push(['wears/'+id,cleanWear(w,id)]);
  return out;
 }
@@ -615,7 +635,7 @@ function syncNow(){
  syncing=(async()=>{
   try{let n=0;do{syncAgain=false;await syncOnce()}while(syncAgain&&++n<4);syncErr=null}
   catch(e){syncErr=e.code==='PGRST205'||e.code==='42P01'?'Su Supabase manca la tabella di Nicchia: esegui supabase/schema.sql.':errMsg(e)}
-  finally{syncing=null;if(S.setOpen)renderSettings()}
+  finally{syncing=null;if(S.setOpen)renderSettings();syncPhotos()}
  })();
  if(S.setOpen)renderSettings();
  return syncing;
@@ -660,9 +680,9 @@ function cleanInfo(i){
  return{found:true,year:y&&y>1700&&y<2100?y:null,perfumer:str(i.perfumer,120),concentration:str(i.concentration,40),top:arr(i.top,12),heart:arr(i.heart,12),base:arr(i.base,12),accords:arr(i.accords,8),seasons:arr(i.seasons,4).map(norm).filter(x=>OPP[x]),when:str(i.when,20),description:str(i.description,700),url:okURL(i.url)?i.url.slice(0,300):'',sources:Array.isArray(i.sources)?i.sources.filter(x=>x&&okURL(x.url)).slice(0,5).map(x=>({url:x.url.slice(0,300),title:str(x.title,120)})):[],updated:str(i.updated,10)||today()};
 }
 function clean(d,id){
- return{id,brand:str(d.brand,120)||'Senza brand',name:str(d.name,160)||'Senza nome',rating:num(d.rating),comment:typeof d.comment==='string'?d.comment.slice(0,5000):'',tags:arr(d.tags,20).map(norm),status:str(d.status,20),qty:num(d.qty),scia:num(d.scia),durata:num(d.durata),added:str(d.added,10),ord:num(d.ord)??0,info:cleanInfo(d.info)};
+ return{id,brand:str(d.brand,120)||'Senza brand',name:str(d.name,160)||'Senza nome',rating:num(d.rating),comment:typeof d.comment==='string'?d.comment.slice(0,5000):'',tags:arr(d.tags,20).map(norm),status:str(d.status,20),qty:num(d.qty),scia:num(d.scia),durata:num(d.durata),added:str(d.added,10),ord:num(d.ord)??0,photo:str(d.photo,40),info:cleanInfo(d.info)};
 }
-const strip=d=>({brand:d.brand,name:d.name,rating:d.rating??null,comment:d.comment||'',tags:d.tags||[],status:d.status||'',qty:d.qty??null,scia:d.scia??null,durata:d.durata??null,added:d.added||today(),ord:d.ord??0,info:d.info||null});
+const strip=d=>({brand:d.brand,name:d.name,rating:d.rating??null,comment:d.comment||'',tags:d.tags||[],status:d.status||'',qty:d.qty??null,scia:d.scia??null,durata:d.durata??null,added:d.added||today(),ord:d.ord??0,photo:d.photo||'',info:d.info||null});
 
 /* scritture: sul telefono subito, online poco dopo */
 function errMsg(e){const c=e&&e.code;return({offline:'Non c’è connessione. Riprova quando sei online.',no_session:'Accedi dalle impostazioni per usare Claude.',not_allowed:'Questo account non è abilitato alle funzioni di Claude.',not_configured:'La funzione di Claude su Supabase non è ancora pronta.',rate_limited:'Troppe richieste a Claude, riprova tra qualche minuto.',overloaded:'Claude è molto richiesto in questo momento. Riprova tra poco.',bad_json:'Claude ha risposto in un formato inatteso. Riprova.',refusal:'Claude non ha potuto rispondere a questa richiesta.',paused:'La ricerca è durata troppo. Riprova.',bad_remote:'L’archivio online non è leggibile.'})[c]||'Qualcosa non ha funzionato'+(c?' ('+c+')':'')+'.'}
@@ -671,8 +691,46 @@ async function saveDoc(path,data){
  applyDoc(path,data);changed();renderAll();return true;
 }
 async function delDoc(path){
+ if(path.startsWith('perfumes/')){const id=path.slice(9);if(S.PH.has(id))setPhoto(id,null,true)}
  try{await idb.del(path)}catch(e){toast('Non riesco a eliminare. Riprova.');return false}
  applyDoc(path,null);changed();renderAll();return true;
+}
+
+/* ---------- foto della boccetta: sul telefono, nel backup e online (Supabase Storage) ---------- */
+const BUCKET='nicchia-photos';
+function shrink(file){return new Promise((res,rej)=>{const u=URL.createObjectURL(file),im=new Image();im.onload=()=>{const m=900,k=Math.min(1,m/Math.max(im.width,im.height)),c=document.createElement('canvas');c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);c.getContext('2d').drawImage(im,0,0,c.width,c.height);URL.revokeObjectURL(u);res(c.toDataURL('image/jpeg',.8))};im.onerror=()=>{URL.revokeObjectURL(u);rej(new Error('img'))};im.src=u})}
+const phQ=()=>LS.get('photoq',{});
+function queuePhoto(id,op){const q=phQ();q[id]=op;LS.set('photoq',q)}
+async function setPhoto(id,src,noDoc){
+ const key='photos/'+id;
+ try{if(src){const v=Date.now().toString(36);await idb.put(key,{v,src});S.PH.set(id,{v,src});queuePhoto(id,'up');if(!noDoc){const p=S.P.get(id);if(p)await saveDoc('perfumes/'+id,{...strip(p),photo:v})}return v}
+ await idb.del(key);S.PH.delete(id);queuePhoto(id,'del');if(!noDoc){const p=S.P.get(id);if(p)await saveDoc('perfumes/'+id,{...strip(p),photo:''})}}
+ catch(e){toast('Non riesco a salvare la foto sul telefono.');return null}
+ if(session)syncPhotos();return '';
+}
+const b64=d=>Uint8Array.from(atob(d.split(',')[1]),c=>c.charCodeAt(0));
+let phBusy=false,phErr=null;
+async function syncPhotos(){
+ if(!session||phBusy)return;phBusy=true;
+ try{
+  const s=await fresh(),base=`${SB}/storage/v1/object`,h={apikey:SBK,Authorization:'Bearer '+s.accessToken};
+  for(const[id,op]of Object.entries(phQ())){
+   const path=`${BUCKET}/${s.userId}/${id}.jpg`;let r;
+   if(op==='up'){const ph=S.PH.get(id);if(!ph){const q=phQ();delete q[id];LS.set('photoq',q);continue}r=await fetch(`${base}/${path}`,{method:'POST',headers:{...h,'Content-Type':'image/jpeg','x-upsert':'true','cache-control':'31536000'},body:b64(ph.src)})}
+   else r=await fetch(`${base}/${path}`,{method:'DELETE',headers:h});
+   if(!r.ok&&!(op==='del'&&(r.status===404||r.status===400)))throw fail('photo_'+r.status,r.status);
+   const q=phQ();if(q[id]===op){delete q[id];LS.set('photoq',q)}
+  }
+  // foto presenti online ma non su questo telefono
+  for(const p of S.P.values()){
+   if(!p.photo||phQ()[p.id])continue;const have=S.PH.get(p.id);if(have&&have.v===p.photo)continue;
+   const r=await fetch(`${base}/authenticated/${BUCKET}/${s.userId}/${p.id}.jpg`,{headers:h});if(!r.ok)continue;
+   const blob=await r.blob(),src=await new Promise(ok=>{const f=new FileReader();f.onload=()=>ok(f.result);f.readAsDataURL(blob)});
+   if(/^data:image\/jpeg;base64,/.test(src)){await idb.put('photos/'+p.id,{v:p.photo,src});S.PH.set(p.id,{v:p.photo,src});renderAll()}
+  }
+  phErr=null;
+ }catch(e){phErr=e.status===400||e.status===404?'Su Supabase manca lo spazio per le foto (bucket nicchia-photos).':e.code==='offline'?null:errMsg(e)}
+ finally{phBusy=false;if(S.setOpen)renderSettings()}
 }
 
 /* toast */
@@ -724,6 +782,13 @@ function renderHero(){
  const cm=(p.comment||'').split('\n')[0];
  el.innerHTML=frame(p,`<p class="lab">Proposta per oggi</p><h1>${esc(p.name)}</h1><p class="brand">${esc(p.brand)}${f(p)?' · '+esc(f(p)[1]):''}</p><div class="hchips">${rb(p.rating)}${p.tags.map(x=>`<span class="tag">${esc(tagL(x))}</span>`).join('')}</div><p class="why">${esc(bits.join(' · '))}</p>${cm?`<p class="why quote">«${esc(cm.length>140?cm.slice(0,139)+'…':cm)}»</p>`:''}<div class="btns"><button class="btn sun" type="button" data-act="wear" data-id="${esc(p.id)}">Lo indosso</button><button class="btn ghost" type="button" data-act="next">Un’altra proposta</button><button class="btn ghost" type="button" data-act="pick" data-mode="add">Scelgo io</button></div>`);
 }
+/* campioni provati abbastanza: è ora di decidere */
+const BUY='da comprare',NO='bocciato';
+function renderSamples(){
+ const wm=wearMap(),L=coll().filter(p=>p.status==='campione'&&(wm.get(p.id)||{n:0}).n>=3&&!p.tags.includes(BUY)&&!p.tags.includes(NO)).sort((a,b)=>wm.get(b.id).n-wm.get(a.id).n).slice(0,2);
+ const el=$('#samples');el.hidden=!L.length;if(!L.length){el.innerHTML='';return}
+ el.innerHTML=`<p class="lab">Campioni da decidere</p>`+L.map(p=>{const n=wm.get(p.id).n;return`<div class="samp glass">${bottle(p)}<div><h3>${esc(p.name)}</h3><p class="note">${esc(p.brand)} · provato ${n} volte${p.rating!=null?' · voto '+fmtR(p.rating):''}</p><p class="why" style="margin-top:6px">${p.rating==null?'Dagli un voto e decidi: lo vuoi il flacone?':'Lo vuoi il flacone?'}</p><div class="btns" style="margin-top:12px">${p.rating==null?`<button class="btn sun" type="button" data-act="open" data-id="${esc(p.id)}">Dai il voto</button>`:''}<button class="btn${p.rating==null?'':' sun'}" type="button" data-act="verdict" data-v="buy" data-id="${esc(p.id)}">Lo compro</button><button class="btn" type="button" data-act="verdict" data-v="no" data-id="${esc(p.id)}">Non fa per me</button></div></div></div>`}).join('');
+}
 function renderAsk(){
  $('#occ').innerHTML=OCC.map(o=>`<button class="fchip" type="button" data-act="occ" data-o="${esc(o)}" aria-pressed="${S.occ===o}">${esc(o)}</button>`).join('');
  $('#askNote').hidden=!!smp;$('#askBtn').disabled=!smp;
@@ -756,7 +821,15 @@ function renderCal(){
  $('#calMT').textContent='Più indossati a '+MESIF[m];
  const L=[...cnt.entries()].sort((a,b)=>b[1]-a[1]).slice(0,5),mx=L.length?L[0][1]:1;
  $('#calM').innerHTML=L.length?L.map(([id,c])=>{const p=S.P.get(id);return`<button class="mrow" type="button" data-act="open" data-id="${esc(id)}" style="--c:${famColor(p)}"><span><b style="display:block">${esc(p.name)}</b><small>${esc(p.brand)}</small></span><i style="width:${Math.max(6,c/mx*100)}%"></i><b>${c}</b></button>`}).join(''):'<p class="empty">Nessun giorno segnato in questo mese.</p>';
- renderMost();
+ renderMost();renderSeasons();
+}
+function renderSeasons(){
+ const by={};for(const se of ['primavera','estate','autunno','inverno'])by[se]={days:0,c:new Map(),f:new Map()};
+ for(const[day,w]of S.W){const ids=w.ids.filter(id=>S.P.has(id));if(!ids.length)continue;const b=by[SEAS[pday(day).getMonth()]];b.days++;for(const id of ids){b.c.set(id,(b.c.get(id)||0)+1);const f=fam(S.P.get(id));if(f)b.f.set(f[1],(b.f.get(f[1])||0)+1)}}
+ const cur=SEAS[new Date().getMonth()],order=['primavera','estate','autunno','inverno'];order.sort((a,b)=>(b===cur)-(a===cur));
+ const has=order.filter(se=>by[se].days);$('#seasBlock').hidden=!has.length;
+ $('#seas').innerHTML=has.map(se=>{const b=by[se],top=[...b.c.entries()].sort((x,y)=>y[1]-x[1]).slice(0,3),ff=[...b.f.entries()].sort((x,y)=>y[1]-x[1])[0];
+  return`<div class="sea glass"><div class="seah"><h3>${se[0].toUpperCase()+se.slice(1)}</h3><span class="note">${b.days} ${b.days===1?'giorno':'giorni'}</span></div>${ff?`<p class="note" style="margin:4px 0 8px">Soprattutto ${esc(ff[0].toLowerCase())}</p>`:''}${top.map(([id,n])=>{const p=S.P.get(id);return`<button class="srow" type="button" data-act="open" data-id="${esc(id)}"><span class="dot" style="--c:${famColor(p)}"></span><span>${esc(p.name)}</span><b>${n}</b></button>`}).join('')}</div>`}).join('');
 }
 function openDay(day){
  const w=S.W.get(day),ids=w?w.ids.filter(id=>S.P.has(id)):[];
@@ -976,9 +1049,12 @@ function openDetail(id,seed){
   return`<h3>Scheda dal web</h3>${meta?`<p class="meta">${esc(meta)}</p>`:''}${i.accords.length?`<div class="chips" style="margin-top:12px">${i.accords.map(a=>`<span class="tag">${esc(a)}</span>`).join('')}</div>`:''}<div class="pyr">${[['Testa',i.top],['Cuore',i.heart],['Fondo',i.base]].filter(x=>x[1].length).map(([l,n])=>`<div><b>${l}</b><span>${esc(n.join(', '))}</span></div>`).join('')}</div>${i.seasons.length?`<p><b>Stagioni:</b> ${esc(i.seasons.join(', '))}</p>`:''}${i.description?`<p>${esc(i.description)}</p>`:''}${i.sources.length?`<p class="src">Fonti: ${i.sources.map(s=>`<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.title||s.url)}</a>`).join(' · ')}</p>`:''}<p class="note">Aggiornata il ${fmtD(i.updated)}</p>${enrErr?`<p class="err">${esc(enrErr)}</p>`:''}<div class="chips">${btn}</div>`;
  };
  const dangerH=()=>d.id?(confirmDel?`<span>Eliminare ${esc(d.name)}?</span><button class="btn del" type="button" data-act="s-del2">Elimina</button><button class="lnk" type="button" data-act="s-del0">Annulla</button>`:`<button class="lnk red" type="button" data-act="s-del">Elimina dalla collezione</button>`):'';
+ const phH=()=>`<label class="btn file">${d.photo?'Cambia foto':'Scatta o scegli una foto'}<input type="file" id="phFile" accept="image/*"></label>${d.photo?'<button class="lnk" type="button" data-act="s-phdel">Togli la foto</button>':''}`;
+ S.phSet=async file=>{let src;try{src=await shrink(file)}catch(e){toast('Questa immagine non si apre.');return}flush();const v=await setPhoto(d.id,src);if(v){d.photo=v;orig.photo=v;$('#sh-ph').innerHTML=phH();upHead()}};
  const names=`<div class="two"><div><label class="lbl" for="br">Brand</label><input id="br" list="brl" value="${esc(d.brand)}" autocomplete="off"><datalist id="brl">${brands().map(b=>`<option value="${esc(b)}">`).join('')}</datalist></div><div><label class="lbl" for="nm">Nome</label><input id="nm" value="${esc(d.name)}" autocomplete="off"></div></div>`;
  showSheet(`<div id="sh-h">${head()}</div>
  ${isNew?`<div class="fld">${names}<p class="req">Brand e nome sono obbligatori. Il resto puoi completarlo dopo.</p><div class="acts"><button class="btn sun" type="button" data-act="s-create">Salva nella collezione</button></div></div>`:`<div class="acts"><button class="btn sun" type="button" data-act="s-wear">Indosso oggi</button><a class="btn ghost" id="fragL" href="${esc(fragURL(d))}" target="_blank" rel="noopener">Fragrantica ↗</a></div>`}
+ ${isNew?'':`<div class="fld"><span class="lbl">La tua boccetta</span><div class="acts" id="sh-ph" style="margin-top:0">${phH()}</div></div>`}
  <div class="fld"><span class="lbl">Voto</span><div class="step" id="sh-r">${rating()}</div></div>
  <div class="fld"><span class="lbl">Stato</span><div class="chips" id="sh-s">${seg()}</div></div>
  <div class="fld two"><div><span class="lbl">Scia</span><div class="dots" id="sh-scia">${dots('scia')}</div></div><div><span class="lbl">Durata</span><div class="dots" id="sh-durata">${dots('durata')}</div></div></div>
@@ -998,6 +1074,7 @@ function openDetail(id,seed){
   else if(a==='s-tag')addTag();
   else if(a==='s-untag'){d.tags=d.tags.filter(t=>t!==b.dataset.v);$('#sh-t').innerHTML=tags();persist();upHead()}
   else if(a==='s-wear'){flush();wear(d.id)}
+  else if(a==='s-phdel'){flush();await setPhoto(d.id,null);d.photo='';$('#sh-ph').innerHTML=phH();upHead()}
   else if(a==='s-del'){confirmDel=true;$('#sh-d').innerHTML=dangerH()}
   else if(a==='s-del0'){confirmDel=false;$('#sh-d').innerHTML=dangerH()}
   else if(a==='s-del2'){clearTimeout(tm);tm=null;changed=false;const path='perfumes/'+d.id,back=strip(orig);closeSheet();if(await delDoc(path))toast('Eliminato '+orig.name,'Annulla',()=>saveDoc(path,back))}
@@ -1027,7 +1104,7 @@ function settingsHTML(){
  let acc;
  if(session){
   const state=syncing?'Salvataggio online in corso…':syncErr?syncErr:st.dirty?'Ci sono modifiche ancora da salvare online.':st.at?'Salvata online '+fmtAt(st.at)+'.':'Non ancora salvata online.';
-  acc=`<p>Accesso con <span class="ok">${esc(session.email)}</span>. Claude è attivo per schede olfattive, novità e consigli; la collezione si salva anche online e la ritrovi uguale su ogni dispositivo.</p><p class="note">${esc(state)}</p><div class="acts"><button class="btn ghost" type="button" data-act="s-sync" ${syncing?'disabled':''}>Salva ora</button><button class="lnk" type="button" data-act="s-out">Esci</button></div>`;
+  acc=`<p>Accesso con <span class="ok">${esc(session.email)}</span>. Claude è attivo per schede olfattive, novità e consigli; la collezione si salva anche online e la ritrovi uguale su ogni dispositivo.</p><p class="note">${esc(state)}${Object.keys(phQ()).length?' '+Object.keys(phQ()).length+' foto da salvare online.':''}${phErr?' '+esc(phErr):''}</p><div class="acts"><button class="btn ghost" type="button" data-act="s-sync" ${syncing?'disabled':''}>Salva ora</button><button class="lnk" type="button" data-act="s-out">Esci</button></div>`;
  }else{
   acc=`<p>Accedi con email e password: la collezione si salva online a ogni modifica e la ritrovi su qualunque dispositivo. L’accesso attiva anche Claude per schede olfattive, novità e consigli. Senza accesso la collezione resta solo su questo telefono.</p><div class="fld" style="margin-top:8px"><input id="lgEmail" type="email" autocomplete="username" placeholder="Email" aria-label="Email" value="${esc(L.email||'')}"></div><div class="fld" style="margin-top:8px"><input id="lgPass" type="password" autocomplete="current-password" placeholder="Password (almeno 8 caratteri)" aria-label="Password"></div><div class="acts"><button class="btn sun" type="button" data-act="s-login" ${L.busy?'disabled':''}>${L.busy==='in'?'Entro…':'Entra'}</button><button class="btn ghost" type="button" data-act="s-signup" ${L.busy?'disabled':''}>${L.busy==='up'?'Creo l’account…':'Crea account'}</button></div><p class="note">La prima volta tocca “Crea account”; poi usa “Entra” su ogni dispositivo.</p>`;
  }
@@ -1083,7 +1160,7 @@ async function doImport(entries,all){
  toast(n?(all?'Collezione importata: ':'Aggiunti ')+n+' profumi':'Nessun profumo nuovo nel file');
 }
 async function exportBackup(){
- const name='nicchia-backup-'+today()+'.json',file=new File([JSON.stringify(snapshot(),null,1)],name,{type:'application/json'});
+ const name='nicchia-backup-'+today()+'.json',file=new File([JSON.stringify(snapshot(true))],name,{type:'application/json'});
  if(navigator.canShare&&navigator.canShare({files:[file]})){try{await navigator.share({files:[file],title:name});return}catch(e){if(e&&e.name==='AbortError')return}}
  const u=URL.createObjectURL(file),a=document.createElement('a');a.href=u;a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),5000);
 }
@@ -1095,7 +1172,7 @@ function renderAll(){
  const v=tab();
  for(const t of TABS){$('#v-'+t).hidden=t!==v;document.querySelector(`.tabs [data-tab="${t}"]`).setAttribute('aria-current',t===v?'page':'false')}
  moveLens();
- if(v==='oggi'){renderHero();renderAsk()}
+ if(v==='oggi'){renderHero();renderSamples();renderAsk()}
  else if(v==='calendario')renderCal();
  else if(v==='collezione')renderColl();
  else renderScopri();
@@ -1144,6 +1221,7 @@ document.addEventListener('click',e=>{
  else if(a==='filters'){closeSheet();openFilters()}
  else if(a==='funset'||a==='fquick'){fToggle(b.dataset.k,b.dataset.v);renderColl()}
  else if(a==='ffam'){fToggle('fam',b.dataset.v);renderColl()}
+ else if(a==='verdict'){const p=S.P.get(id);if(p){const t=b.dataset.v==='buy'?BUY:NO;saveDoc('perfumes/'+id,{...strip(p),tags:[...p.tags.filter(x=>x!==BUY&&x!==NO),t]});toast(b.dataset.v==='buy'?p.name+': segnato da comprare (trovi il filtro #da comprare)':p.name+': bocciato','Annulla',()=>saveDoc('perfumes/'+id,strip(p)))}}
  else if(a==='freset'){S.F=F0();remember();renderColl()}
  else if(a==='disc')discover(b.dataset.k);
  else if(a==='stopdisc'){if(discAbort)discAbort.abort();S.disc=null;renderScopri()}
@@ -1153,7 +1231,7 @@ document.addEventListener('click',e=>{
  else if(a==='got'){const p=S.P.get(id);if(p){saveDoc('perfumes/'+id,{...strip(p),status:'flacone',added:today()});toast(p.name+' ora è in collezione')}}
 });
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeSheet();else if(e.key==='Enter'&&e.target.id==='lgEmail'){e.preventDefault();const f=$('#lgPass');if(f)f.focus()}else if(e.key==='Enter'&&e.target.id==='lgPass'){e.preventDefault();settingsAct('s-login')}});
-document.addEventListener('change',e=>{if(e.target.id==='impFile'&&e.target.files&&e.target.files[0]){const f=e.target.files[0];e.target.value='';readImport(f)}});
+document.addEventListener('change',e=>{if(e.target.id==='phFile'&&e.target.files&&e.target.files[0]){const f=e.target.files[0];e.target.value='';if(S.phSet)S.phSet(f);return}if(e.target.id==='impFile'&&e.target.files&&e.target.files[0]){const f=e.target.files[0];e.target.value='';readImport(f)}});
 $('#askBtn').addEventListener('click',askToday);
 let swX=null,swY=0;
 $('#cal').addEventListener('touchstart',e=>{const p=e.touches[0];swX=p.clientX;swY=p.clientY},{passive:true});
