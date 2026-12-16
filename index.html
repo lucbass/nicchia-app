@@ -517,6 +517,60 @@ input:focus,select:focus,textarea:focus{border-color:#fff}
 .sh-head2 .x{margin-top:2px}
 #hProg .revp{margin-top:18px}
 
+/* v2: boccetta da riempire, card "?", griglia brand, filtri come la recensione */
+.bt.dk .body{fill:rgba(0,0,0,.42)}
+.bt.dk .o{stroke-opacity:.5}
+.bt.dk>path:first-of-type,.bt.dk>g{opacity:.55}
+.bt.dk .blab{opacity:.55}
+.bt .liq{transform-box:fill-box;transform-origin:50% 100%}
+.bt.fill .liq{animation:fillup 1.9s cubic-bezier(.35,.05,.2,1) .25s both}
+@keyframes fillup{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+.hero .pht.dk{filter:grayscale(1) brightness(.4)}
+.hero .pht.fill{animation:phfill 1.9s ease .25s both}
+@keyframes phfill{from{filter:grayscale(1) brightness(.4)}to{filter:none}}
+.hero-art.dk{background:radial-gradient(closest-side,rgba(255,255,255,.07),transparent)}
+.hero{padding-bottom:40px}
+.hero .rvbtn{min-width:200px;min-height:52px;font-size:17px;margin-top:22px}
+.hero .chg{margin-top:14px;color:var(--mut);text-decoration:none}
+.qcard{position:fixed;right:20px;bottom:calc(84px + env(safe-area-inset-bottom,0px));z-index:15;width:56px;height:70px;border:0;border-radius:12px;background:#fff;color:var(--burg);font:500 40px/1 var(--serif);display:grid;place-items:center;transform:rotate(-9deg);box-shadow:0 12px 28px rgba(0,0,0,.4),0 2px 6px rgba(0,0,0,.25);cursor:pointer;transition:transform .35s var(--spring)}
+.qcard:active{transform:rotate(-3deg) scale(.94)}
+.qcard[hidden]{display:none}
+.askhead{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.askhead h2{font-size:clamp(30px,8vw,40px)}
+#askBlock .x{background:var(--s2);border:0;color:var(--ink)}
+#askBlock{animation:askin .35s ease both}
+@keyframes askin{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.tools{grid-template-columns:minmax(0,1fr) auto;align-items:stretch}
+.fbtn2{display:inline-flex;align-items:center;gap:7px;padding:0 18px;border:0;border-radius:999px;background:#fff;color:var(--burg);font:600 15px var(--sans);cursor:pointer;white-space:nowrap}
+.fbtn2 svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
+#filters[hidden]{display:none}
+#list.bgrid{columns:auto;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:14px}
+@media (min-width:760px){#list.bgrid{grid-template-columns:repeat(auto-fill,minmax(170px,1fr))}}
+.btile{aspect-ratio:1/1.08;display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;text-align:start;padding:13px 12px 11px;border:0;border-radius:20px;background:var(--s1);color:var(--ink);cursor:pointer;min-width:0;transition:transform .3s var(--spring)}
+.btile:active{transform:scale(.96)}
+.btile b{font:500 17px/1.12 var(--serif);display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere;hyphens:auto}
+.btile .bd{display:flex;gap:4px;margin:8px 0 5px}
+.btile .bd i{width:8px;height:8px;border-radius:50%;background:var(--c)}
+.btile small{font-size:12px;color:var(--mut);line-height:1.2}
+.btile .cop{color:#fff;font-weight:700}
+.bsub{color:var(--mut);margin:-6px 0 14px}
+.blist{background:#fff;border-radius:20px;padding:0 14px;border:1px solid rgba(0,0,0,.05)}
+.blist .row:last-child{border-bottom:0}
+.sheet .row .copb{background:var(--burg);color:#fff}
+.sheet .bnew{margin-top:16px}
+.sheet .fsec,.sheet .fmore .fsec{background:none!important;border:0!important;padding:0!important;margin-top:26px;border-radius:0}
+.sheet .fsec h3{font:600 19px/1.2 var(--sans);color:var(--burg)}
+.sheet .fsh{margin-bottom:10px}
+.sheet .fsec input{border-radius:14px;background:#fff;border:1px solid rgba(0,0,0,.1)}
+.fseg button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:54px!important;padding:4px}
+.fseg button span{max-width:100%;overflow:hidden;text-overflow:ellipsis}
+.fseg button small{font-size:11px;opacity:.55;font-weight:500}
+.fseg button[aria-pressed=true] small{opacity:.8}
+.fseg button:disabled{opacity:.35;cursor:default}
+.sheet .fsec .fchip small{margin-left:6px;opacity:.55;font-size:12px}
+.sheet .fmore{margin-top:30px;padding-top:0}
+.sheet .fmore summary{font:600 19px/1.2 var(--sans);color:var(--burg);opacity:.7}
+.sheet .fmore[open] summary{opacity:1}
 /* chi preferisce meno trasparenza o più movimento ridotto */
 @media (prefers-reduced-transparency:reduce){
  .top.scrolled,.tabs{background:#101b2e}
@@ -524,7 +578,7 @@ input:focus,select:focus,textarea:focus{border-color:#fff}
 }
 @media (prefers-reduced-motion:reduce){.lens,.btn,.fchip,.cd,.row,.tabs button{transition:none}}
 </style>
-<meta name="nicchia-build" content="2026-12-16T22:43:25.423Z b7a1b9fb5565">
+<meta name="nicchia-build" content="2026-12-16T23:13:20.670Z 17ea990de8d3">
 </head>
 <body>
 <header class="top"><div class="top-in"><span class="logo">La Niche</span><span class="today" id="todayLbl"></span><button class="gear" id="gear" type="button" data-act="settings" aria-label="Impostazioni, account e dati"><svg viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="3.6"/><path d="M4.8 20.2c1.1-3.7 3.9-5.6 7.2-5.6s6.1 1.9 7.2 5.6"/></svg></button></div></header>
@@ -533,8 +587,8 @@ input:focus,select:focus,textarea:focus{border-color:#fff}
 <section id="v-oggi">
  <div class="hero" id="hero"><div class="hero-in"><div></div><div><p class="kick">Apro la collezione…</p></div></div></div>
  <div class="wrap">
-  <section id="askBlock">
-   <h2>Cosa mi metto?</h2>
+  <section id="askBlock" hidden>
+   <div class="askhead"><h2>Cosa mi metto?</h2><button class="x" type="button" data-act="askclose" aria-label="Torna al profumo del giorno">×</button></div>
    <p class="ctx" id="askCtx"></p>
    <p class="lab" style="margin-top:18px">Occasione</p>
    <div class="scroll" id="occ"></div>
@@ -546,6 +600,7 @@ input:focus,select:focus,textarea:focus{border-color:#fff}
   </section>
   <section id="samples" class="block" hidden></section>
  </div>
+ <button class="qcard" id="qcard" type="button" data-act="askopen" aria-label="Cosa mi metto? Chiedi un consiglio" hidden>?</button>
 </section>
 
 <section id="v-calendario" hidden>
@@ -567,13 +622,7 @@ input:focus,select:focus,textarea:focus{border-color:#fff}
   <details class="profile" id="profile"></details>
   <div class="tools">
    <input id="q" type="search" placeholder="Cerca nome, brand, nota…" autocomplete="off" aria-label="Cerca nella collezione">
-   <select id="sort" aria-label="Ordina">
-    <option value="brand">Brand</option>
-    <option value="rating">Voto</option>
-    <option value="name">Nome</option>
-    <option value="worn">Più usati</option>
-    <option value="recent">Recenti</option>
-   </select>
+   <button class="fbtn2" id="fbtn" type="button" data-act="filters"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4"/></svg><span>Filtri</span></button>
   </div>
   <div class="scroll" id="filters"></div>
   <p class="count" id="count"></p>
@@ -675,18 +724,20 @@ const SH=[
  {b:'M60 58a50 50 0 1 1 0 100a50 50 0 1 1 0-100z',box:[10,58,110,158],neck:'M50 44h20v16H50z',cap:'<rect x="43" y="10" width="34" height="36" rx="17"/>'},
  {b:'M34 44h52l20 20v76l-16 16H30l-16-16V64z',box:[14,44,106,156],neck:'M50 33h20v12H50z',cap:'<path d="M46 2h28l4 32H42z"/>'}
 ];
-function bottle(p,label){
- const ph=p.id&&p.photo&&S.PH.get(p.id);if(ph)return`<img class="bt pht" src="${ph.src}" alt="${esc('Foto di '+(p.name||''))}">`;
+function bottle(p,label,mode){
+ const ph=p.id&&p.photo&&S.PH.get(p.id);if(ph)return`<img class="bt pht${mode==='empty'?' dk':mode==='fill'?' fill':''}" src="${ph.src}" alt="${esc('Foto di '+(p.name||''))}">`;
  const c=famColor(p),n=++bn,s=SH[hash(p.brand||'')%3],[,y1,,y2]=s.box,h=y2-y1,lv=y1+h*.3;
  let lab='';
  if(label){
   const nm=String(p.name||'');const t=nm.length>15?nm.slice(0,14)+'…':nm;const ly=y1+h*.44;
-  lab=`<rect x="27" y="${ly}" width="66" height="34" fill="#fff"/><rect class="o" x="27" y="${ly}" width="66" height="34"/><text x="60" y="${ly+12}" text-anchor="middle" font-family="Inter Tight,sans-serif" font-size="6" font-weight="700" letter-spacing=".4" fill="#0b0b0b">${esc(String(p.brand||'').slice(0,20).toUpperCase())}</text><text x="60" y="${ly+27}" text-anchor="middle" font-family="Newsreader,serif" font-size="${t.length>11?10:12}" fill="#0b0b0b">${esc(t)}</text>`;
+  lab=`<g class="blab"><rect x="27" y="${ly}" width="66" height="34" fill="#fff"/><rect class="o" x="27" y="${ly}" width="66" height="34"/><text x="60" y="${ly+12}" text-anchor="middle" font-family="Inter Tight,sans-serif" font-size="6" font-weight="700" letter-spacing=".4" fill="#0b0b0b">${esc(String(p.brand||'').slice(0,20).toUpperCase())}</text><text x="60" y="${ly+27}" text-anchor="middle" font-family="Newsreader,serif" font-size="${t.length>11?10:12}" fill="#0b0b0b">${esc(t)}</text></g>`;
  }
- return `<svg class="bt" viewBox="0 0 120 160" role="img" aria-label="${esc('Flacone di '+(p.name||''))}"><defs><clipPath id="k${n}"><path d="${s.b}"/></clipPath></defs><path d="${s.neck}" fill="currentColor"/><g fill="currentColor">${s.cap}</g><rect x="0" y="${lv}" width="120" height="140" fill="${c}" clip-path="url(#k${n})"/><path class="o" d="${s.b}"/>${lab}</svg>`;
+ const liq=mode==='empty'?`<path class="body" d="${s.b}"/>`:`<g clip-path="url(#k${n})"><rect class="liq" x="0" y="${lv}" width="120" height="${y2-lv+1}" fill="${c}"/></g>`;
+ return `<svg class="bt${mode==='empty'?' dk':mode==='fill'?' fill':''}" viewBox="0 0 120 160" role="img" aria-label="${esc((mode==='empty'?'Flacone vuoto di ':'Flacone di ')+(p.name||''))}"><defs><clipPath id="k${n}"><path d="${s.b}"/></clipPath></defs><path d="${s.neck}" fill="currentColor"/><g fill="currentColor">${s.cap}</g>${liq}<path class="o" d="${s.b}"/>${lab}</svg>`;
 }
 
 /* stato */
+const SORTS=[['brand','Brand'],['rating','Voto'],['name','Nome'],['worn','Più usati'],['recent','Recenti']];
 const S={P:new Map(),W:new Map(),PH:new Map(),pOk:false,slow:false,err:null,ro:false,q:'',F:null,sort:'brand',sugg:0,occ:'',ask:null,disc:null,batch:null,pick:null,ctl:null,onClose:null};
 /* filtri combinabili: tra gruppi vale "e", dentro un gruppo vale "o" */
 const REVF=[['rating','Voto',p=>p.rating!=null],['seasons','Stagione',p=>!!(p.seasons&&p.seasons.length)],['moments','Momento',p=>!!(p.moments&&p.moments.length)],['durata','Durata',p=>!!p.durata],['scia','Scia',p=>!!p.scia],['fmt','Tipologia',p=>!!p.fmt],['comment','Racconto',p=>!!(p.comment||'').trim()]];
@@ -762,7 +813,7 @@ const idb=(()=>{
 })();
 const LS={get:(k,d)=>{try{const v=localStorage.getItem('nicchia.'+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set:(k,v)=>{try{v==null?localStorage.removeItem('nicchia.'+k):localStorage.setItem('nicchia.'+k,JSON.stringify(v))}catch(e){}}};
 const ID_RX=/^[a-z0-9][a-z0-9-]{0,199}$/,DAY_RX=/^\d{4}-\d{2}-\d{2}$/;
-const cleanWear=(x,id)=>({date:id,ids:Array.isArray(x&&x.ids)?x.ids.filter(v=>typeof v==='string').slice(0,6):[],note:typeof(x&&x.note)==='string'?x.note.slice(0,2000):''});
+const cleanWear=(x,id)=>{const o={date:id,ids:Array.isArray(x&&x.ids)?x.ids.filter(v=>typeof v==='string').slice(0,6):[],note:typeof(x&&x.note)==='string'?x.note.slice(0,2000):''};if(x&&x.rv===true&&o.ids.length)o.rv=true;return o};
 function applyDoc(path,data){
  const i=path.indexOf('/'),c=path.slice(0,i),id=path.slice(i+1);
  if(c==='perfumes'){if(data)S.P.set(id,clean(data,id));else S.P.delete(id)}
@@ -1018,13 +1069,18 @@ function renderHero(){
  if(document.activeElement&&document.activeElement.id==='dayNote')return;
  const c=ctxNow(),t=today();
  const ph={brand:'La Niche',name:'',tags:[],comment:''};
- const frame=(p,body)=>`<div class="hero-in"><div class="hero-art" style="--c:${p.name?famColor(p):'#ffffff'}">${bottle(p,!!p.name)}</div><div class="hero-txt"><p class="kick">${esc(ctxLine(c))}${c.wx?'':` · <button class="lnk sm" type="button" data-act="wx">attiva il meteo</button>`}</p>${body}</div></div>`;
+ const frame=(p,body,mode)=>`<div class="hero-in"><div class="hero-art${mode==='empty'?' dk':''}" style="--c:${p.name?famColor(p):'#ffffff'}">${bottle(p,!!p.name,mode)}</div><div class="hero-txt"><p class="kick">${esc(ctxLine(c))}${c.wx?'':` · <button class="lnk sm" type="button" data-act="wx">attiva il meteo</button>`}</p>${body}</div></div>`;
  if(S.err&&!S.P.size){el.innerHTML=frame(ph,`<h1>La collezione non si apre</h1><p class="why msg">Questo browser non lascia salvare dati (forse sei in navigazione privata). Apri La Niche dall’icona sulla schermata Home.</p>`);return}
  if(!S.pOk&&!S.P.size){el.innerHTML=frame(ph,`<h1>Un attimo…</h1><p class="why msg">${S.slow?'L’archivio non risponde ancora. Controlla la connessione: continuo a riprovare da solo.':'Apro la tua collezione.'}</p>`);return}
  if(!S.P.size){el.innerHTML=frame(ph,`<h1>La collezione è vuota</h1><p class="why msg">Importa la tua collezione dal file, oppure aggiungi il primo profumo a mano.</p><div class="btns"><button class="btn sun" type="button" data-act="settings">Importa la collezione</button><button class="btn ghost" type="button" data-act="new">+ Aggiungi profumo</button></div>`);return}
  const w=S.W.get(t),ids=(w?w.ids:[]).filter(id=>S.P.has(id));
  if(ids.length){
   const p=S.P.get(ids[0]),others=ids.slice(1).map(id=>S.P.get(id)),pl=profileLine(p);
+  if(!w.rv){
+   const anim=S.fillAnim===p.id;S.fillAnim=null;
+   el.innerHTML=frame(p,`<p class="lab">Il profumo di oggi</p><h1>${esc(p.name)}</h1><p class="brand">${esc(p.brand)}</p><button class="btn sun rvbtn" type="button" data-act="review" data-id="${esc(p.id)}">Recensisci</button><button class="lnk sm chg" type="button" data-act="pick" data-mode="replace">Ho cambiato idea</button>`,anim?'fill':'');
+   return;
+  }
   el.innerHTML=frame(p,`<p class="lab">Il profumo di oggi</p><h1>${esc(p.name)}</h1><p class="brand">${esc(p.brand)}</p><div class="hchips">${heroChips(p)}</div>${pl?`<p class="why">${esc(pl)}</p>`:''}${others.length?`<p class="why">In layering con ${others.map(o=>`<button class="lnk" type="button" data-act="open" data-id="${esc(o.id)}">${esc(o.name)}</button>`).join(', ')}</p>`:''}<label class="nl" for="dayNote">Com’è andata oggi?</label><textarea id="dayNote" data-note="${t}" rows="2" placeholder="Complimenti ricevuti, durata, sensazioni…">${esc(w.note||'')}</textarea><div class="btns"><button class="btn sun" type="button" data-act="open" data-id="${esc(p.id)}">${p.todo||revMissing(p).length?'Completa la recensione':'Modifica'}</button><button class="btn ghost" type="button" data-act="pick" data-mode="replace">Cambia</button><button class="btn ghost" type="button" data-act="pick" data-mode="add">+ Layering</button></div>`);
   return;
  }
@@ -1032,7 +1088,7 @@ function renderHero(){
  const p=L[S.sugg%Math.min(L.length,12)],wm=wearMap().get(p.id),bits=[...(p._why||[])].slice(0,2);
  bits.push(wm?'l’ultima volta il '+fmtD(wm.last):'mai segnato finora');
  const cm=(p.comment||'').split('\n')[0];
- el.innerHTML=frame(p,`<p class="lab">Il profumo del giorno</p><h1>${esc(p.name)}</h1><p class="brand">${esc(p.brand)}</p><div class="hchips">${heroChips(p)}</div><p class="why">${esc(bits.join(' · '))}</p>${cm?`<p class="why quote">«${esc(cm.length>160?cm.slice(0,159)+'…':cm)}»</p>`:''}<div class="btns"><button class="btn sun" type="button" data-act="wear" data-id="${esc(p.id)}">Lo indosso</button><button class="btn ghost" type="button" data-act="next">Un altro</button><button class="btn ghost" type="button" data-act="pick" data-mode="add">Scelgo io</button></div>`);
+ el.innerHTML=frame(p,`<p class="lab">Il profumo del giorno</p><h1>${esc(p.name)}</h1><p class="brand">${esc(p.brand)}</p><div class="hchips">${heroChips(p)}</div><p class="why">${esc(bits.join(' · '))}</p>${cm?`<p class="why quote">«${esc(cm.length>160?cm.slice(0,159)+'…':cm)}»</p>`:''}<div class="btns"><button class="btn sun" type="button" data-act="wear" data-id="${esc(p.id)}">Lo indosso</button><button class="btn ghost" type="button" data-act="next">Un altro</button><button class="btn ghost" type="button" data-act="pick" data-mode="add">Scelgo io</button></div>`,'empty');
 }
 /* campioni provati abbastanza: è ora di decidere */
 const BUY='da comprare',NO='bocciato';
@@ -1112,9 +1168,9 @@ function renderColl(){
  $('#profile').innerHTML=`<summary><h3>Il tuo naso</h3></summary><p>Le famiglie dei ${loved.length} profumi con voto 8 o più. Tocca per filtrare.</p>`+FL.map(([k,n])=>{const f=FAM.find(x=>x[0]===k);return`<button class="pbar" type="button" data-act="ffam" data-v="${k}" aria-pressed="${S.F.fam.includes(k)}" style="--c:${f[2]}"><span>${f[1]}</span><i style="width:${n/mx*100}%"></i><b>${n}</b></button>`}).join('');
  // filtri: pulsante, filtri attivi rimovibili, scorciatoie
  const n=fCount(),act=[];for(const k in FG)for(const v of S.F[k])act.push([k,v]);
- const quick=[['r','r9','Voto 9+'],['tag','cop','COP'],['rev','todo','Da recensire'],['fmt','campione','Campioncini'],['worn','never','Mai indossati']];
- $('#filters').innerHTML=`<button class="fchip fbtn" type="button" data-act="filters" aria-pressed="${n>0}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4"/></svg>Filtri${n?' · '+n:''}</button>`+(act.length?act.map(([k,v])=>`<button class="fchip" type="button" data-act="funset" data-k="${k}" data-v="${esc(v)}" aria-pressed="true" aria-label="${esc('Togli il filtro '+FG[k]+': '+fLabel(k,v))}">${esc(fLabel(k,v))} ×</button>`).join('')+(act.length>1?'<button class="lnk" type="button" data-act="freset">Azzera</button>':''):quick.map(([k,v,l])=>`<button class="fchip" type="button" data-act="fquick" data-k="${k}" data-v="${esc(v)}">${esc(l)}</button>`).join(''));
- $('#sort').value=S.sort;
+ $('#fbtn').querySelector('span').textContent='Filtri'+(n?' · '+n:'');
+ $('#filters').hidden=!act.length;
+ $('#filters').innerHTML=act.map(([k,v])=>`<button class="fchip" type="button" data-act="funset" data-k="${k}" data-v="${esc(v)}" aria-pressed="true" aria-label="${esc('Togli il filtro '+FG[k]+': '+fLabel(k,v))}">${esc(fLabel(k,v))} ×</button>`).join('')+(act.length>1?'<button class="lnk" type="button" data-act="freset">Azzera</button>':'');
  renderList();
 }
 function filtered(){
@@ -1127,12 +1183,45 @@ function rowHTML(p,withBrand,wm){
  const cm=(p.comment||'').split('\n')[0];
  return`<button class="row" type="button" data-act="open" data-id="${esc(p.id)}"><span class="dot" style="--c:${famColor(p)}"></span><span class="rt"><b>${esc(p.name)}${p.tags.includes('cop')?' <i class="copb">COP</i>':''}${p.todo||revMissing(p).length?' <i class="todo" title="Da recensire"></i>':''}</b>${meta?`<small>${esc(meta)}</small>`:''}${cm?`<em>${esc(cm)}</em>`:''}</span>${rb(p.rating)}</button>`;
 }
+function sortPs(L,wm){
+ const s=[...L],byName=(a,b)=>a.name.localeCompare(b.name,'it');
+ if(S.sort==='rating')s.sort((a,b)=>(b.rating??-1)-(a.rating??-1)||byName(a,b));
+ else if(S.sort==='name')s.sort(byName);
+ else if(S.sort==='worn')s.sort((a,b)=>((wm.get(b.id)||{n:0}).n-(wm.get(a.id)||{n:0}).n)||(b.rating??-1)-(a.rating??-1));
+ else if(S.sort==='recent')s.sort((a,b)=>(b.added||'').localeCompare(a.added||'')||b.ord-a.ord);
+ else s.sort((a,b)=>a.ord-b.ord);
+ return s;
+}
+const fmtAvg=v=>v.toFixed(1).replace('.',',').replace(',0','');
+const avgR=ps=>{const r=ps.filter(p=>p.rating!=null);return r.length?r.reduce((s,p)=>s+p.rating,0)/r.length:null};
+function brandGrid(){
+ const G=new Map(),wm=wearMap();for(const p of coll()){if(!G.has(p.brand))G.set(p.brand,[]);G.get(p.brand).push(p)}
+ let E=[...G.entries()];const az=(a,b)=>a[0].localeCompare(b[0],'it');
+ if(S.sort==='rating')E.sort((a,b)=>(avgR(b[1])??-1)-(avgR(a[1])??-1)||az(a,b));
+ else if(S.sort==='worn'){const w=ps=>ps.reduce((s,p)=>s+((wm.get(p.id)||{n:0}).n),0);E.sort((a,b)=>w(b[1])-w(a[1])||az(a,b))}
+ else if(S.sort==='recent'){const r=ps=>ps.reduce((m,p)=>(p.added||'')>m?p.added:m,'');E.sort((a,b)=>r(b[1]).localeCompare(r(a[1]))||az(a,b))}
+ else if(S.sort==='name')E.sort((a,b)=>b[1].length-a[1].length||az(a,b));
+ else E.sort(az);
+ return E.map(([b,ps])=>{const av=avgR(ps),fc=new Map();for(const p of ps){const c=famColor(p);fc.set(c,(fc.get(c)||0)+1)}const dots=[...fc.entries()].sort((x,y)=>y[1]-x[1]).slice(0,5).map(([c])=>`<i style="--c:${c}"></i>`).join(''),cop=ps.filter(p=>p.tags.includes('cop')).length;
+  return`<button class="btile" type="button" data-act="brand" data-v="${esc(b)}"><b>${esc(b)}</b><span><span class="bd">${dots}</span><small>${ps.length} ${ps.length===1?'profumo':'profumi'}${av!=null?' · '+fmtAvg(av):''}${cop?' · <span class="cop">COP</span>':''}</small></span></button>`}).join('');
+}
+function brandHTML(b){
+ const wm=wearMap(),ps=sortPs(coll().filter(p=>p.brand===b),wm),av=avgR(ps),cop=ps.filter(p=>p.tags.includes('cop')).length,todo=ps.filter(p=>p.todo||revMissing(p).length).length;
+ const sub=[ps.length+' '+(ps.length===1?'profumo':'profumi'),av!=null?'media '+fmtAvg(av):'',cop?cop+' COP':'',todo?todo+' da recensire':''].filter(Boolean).join(' · ');
+ return`<div class="sh-top"><h2>${esc(b)}</h2><button class="x" type="button" data-act="close" aria-label="Chiudi">×</button></div><p class="bsub">${esc(sub)}</p><div class="blist">${ps.map(p=>rowHTML(p,false,wm)).join('')}</div><button class="btn ghost wide bnew" type="button" data-act="s-bnew">+ Aggiungi un profumo ${esc(b)}</button>`;
+}
+function openBrand(b){
+ if(!coll().some(p=>p.brand===b))return;
+ showSheet(brandHTML(b));S.brandOpen=b;
+ S.ctl=a=>{if(a==='s-bnew'){closeSheet();openDetail(null,{...newPerfume(),brand:b});S.after=()=>openBrand(b)}};
+}
 function renderList(){
- const el=$('#list');
+ const el=$('#list');el.classList.remove('bgrid');
  if(!S.P.size){el.innerHTML=`<p class="empty">${S.pOk||S.err?'Nessun profumo ancora. Usa “+ Aggiungi profumo”.':'Carico la collezione…'}</p>`;$('#count').textContent='';return}
  const L=filtered(),wm=wearMap(),tot=coll().length;
  $('#count').textContent=L.length===tot?'':`Mostro ${L.length} di ${tot}`;
  if(!L.length){el.innerHTML='<p class="empty">Nessun profumo corrisponde. Prova a togliere un filtro.</p>';return}
+ if(!fCount()&&!norm(S.q).trim()){el.classList.add('bgrid');$('#count').textContent='';el.innerHTML=brandGrid();return}
  const byName=(a,b)=>a.name.localeCompare(b.name,'it');
  if(S.sort==='brand'){
   const G=new Map();for(const p of L){if(!G.has(p.brand))G.set(p.brand,[]);G.get(p.brand).push(p)}
@@ -1239,12 +1328,15 @@ function filtersHTML(){
   if(k==='br'&&bq)keys=keys.filter(x=>norm(x).includes(bq));
   const more=k==='br'&&!bq&&!S.fbAll&&keys.length>24;
   if(more)keys=keys.filter((x,i)=>i<24||S.F.br.includes(x));
-  return keys.map(v=>{const c=cnt.get(v)||0,on=S.F[k].includes(v);return`<button class="fchip" type="button" data-act="s-f" data-k="${k}" data-v="${esc(v)}" aria-pressed="${on}" ${!c&&!on?'disabled':''}>${esc(fLabel(k,v))}<small>${c}</small></button>`}).join('')+(more?'<button class="lnk" type="button" data-act="s-fball">Tutti i brand</button>':'');
+  const grid=!['br','tag'].includes(k)&&keys.length<=9;
+  const html=keys.map(v=>{const c=cnt.get(v)||0,on=S.F[k].includes(v),l=esc(fLabel(k,v));return grid?`<button type="button" data-act="s-f" data-k="${k}" data-v="${esc(v)}" aria-pressed="${on}" ${!c&&!on?'disabled':''}><span>${l}</span><small>${c}</small></button>`:`<button class="fchip" type="button" data-act="s-f" data-k="${k}" data-v="${esc(v)}" aria-pressed="${on}" ${!c&&!on?'disabled':''}>${l}<small>${c}</small></button>`}).join('')+(more?'<button class="lnk" type="button" data-act="s-fball">Tutti i brand</button>':'');
+  return{grid,n:keys.length,html};
  };
- const sec=k=>`<section class="fsec"><div class="fsh"><h3>${FG[k]}</h3>${S.F[k].length?`<button class="lnk" type="button" data-act="s-fclr" data-k="${k}">Togli</button>`:''}</div>${k==='br'?`<input id="fbq" type="search" placeholder="Cerca un brand" value="${esc(S.fbq||'')}" autocomplete="off" aria-label="Cerca un brand">`:''}<div class="chips" id="fs-${k}">${opts(k)}</div></section>`;
+ const sec=k=>{const o=opts(k);if(!o.n&&k!=='br')return'';return`<section class="fsec"><div class="fsh"><h3>${FG[k]}</h3>${S.F[k].length?`<button class="lnk" type="button" data-act="s-fclr" data-k="${k}">Togli</button>`:''}</div>${k==='br'?`<input id="fbq" type="search" placeholder="Cerca un brand" value="${esc(S.fbq||'')}" autocomplete="off" aria-label="Cerca un brand">`:''}${o.grid?`<div class="seg fseg" id="fs-${k}" style="--n:${o.n<=4?o.n:3}">${o.html}</div>`:`<div class="chips" id="fs-${k}">${o.html}</div>`}</section>`};
+ const sortSec=`<section class="fsec"><div class="fsh"><h3>Ordina per</h3></div><div class="seg fseg" style="--n:3">${SORTS.map(([v,l])=>`<button type="button" data-act="s-sort" data-v="${v}" aria-pressed="${S.sort===v}"><span>${l}</span></button>`).join('')}</div></section>`;
  const n=applyF(C).length;
  const extra=Object.keys(FG).filter(k=>!FMAIN.includes(k));
- return`<div class="sh-top"><h2>Filtri</h2><button class="x" type="button" data-act="close" aria-label="Chiudi">×</button></div>${FMAIN.map(sec).join('')}<details class="fmore" ${extra.some(k=>S.F[k].length)?'open':''}><summary>Altri filtri</summary>${extra.map(sec).join('')}</details><div class="fbar"><button class="lnk" type="button" data-act="s-freset" ${fCount()?'':'disabled'}>Azzera</button><button class="btn sun" type="button" data-act="close">Mostra ${n} ${n===1?'profumo':'profumi'}</button></div>`;
+ return`<div class="sh-top"><h2>Filtri</h2><button class="x" type="button" data-act="close" aria-label="Chiudi">×</button></div>${FMAIN.map(sec).join('')}${sortSec}<details class="fmore" ${extra.some(k=>S.F[k].length)?'open':''}><summary>Altri filtri</summary>${extra.map(sec).join('')}</details><div class="fbar"><button class="lnk" type="button" data-act="s-freset" ${fCount()?'':'disabled'}>Azzera</button><button class="btn sun" type="button" data-act="close">Mostra ${n} ${n===1?'profumo':'profumi'}</button></div>`;
 }
 function renderFilters(){const sh=$('#sheet'),y=sh.scrollTop,f=document.activeElement&&document.activeElement.id==='fbq';sh.innerHTML=filtersHTML();sh.scrollTop=y;if(f){const i=$('#fbq');i.focus();i.setSelectionRange(i.value.length,i.value.length)}renderColl()}
 function openFilters(){
@@ -1254,6 +1346,7 @@ function openFilters(){
   else if(a==='s-fclr'){S.F[b.dataset.k]=[];remember()}
   else if(a==='s-freset'){S.F=F0();remember()}
   else if(a==='s-fball')S.fbAll=true;
+  else if(a==='s-sort'){S.sort=b.dataset.v;remember()}
   renderFilters();
  };
 }
@@ -1261,7 +1354,7 @@ function openFilters(){
 /* ---------- FOGLIO (scheda, scelta) ---------- */
 let lastFocus=null;
 function showSheet(html){lastFocus=document.activeElement;$('#sheet').innerHTML=html;$('#scrim').hidden=false;document.body.style.overflow='hidden';$('#sheet').scrollTop=0;const x=$('#sheet .x');if(x)x.focus({preventScroll:true})}
-function closeSheet(){if($('#scrim').hidden)return;const f=S.onClose;S.onClose=null;S.ctl=null;S.pick=null;$('#scrim').hidden=true;document.body.style.overflow='';if(f)f();renderAll();if(lastFocus&&lastFocus.isConnected)lastFocus.focus({preventScroll:true});if(S.pendingConflict){const r=S.pendingConflict;S.pendingConflict=null;setTimeout(()=>conflict(r),300)}}
+function closeSheet(){if($('#scrim').hidden)return;const f=S.onClose,af=S.after;S.onClose=null;S.after=null;S.ctl=null;S.pick=null;S.brandOpen=null;$('#scrim').hidden=true;document.body.style.overflow='';if(f)f();renderAll();if(af){af();return}if(lastFocus&&lastFocus.isConnected)lastFocus.focus({preventScroll:true});if(S.pendingConflict){const r=S.pendingConflict;S.pendingConflict=null;setTimeout(()=>conflict(r),300)}}
 
 function openPicker(day,mode){
  const t=today(),w=S.W.get(day);
@@ -1273,11 +1366,15 @@ function openPicker(day,mode){
 }
 function wear(id,day,mode){
  day=day||today();const w=S.W.get(day);let ids=w?[...w.ids]:[];
+ const main0=ids[0];
  if(mode==='replace')ids=[id];else if(!ids.includes(id))ids.push(id);
- saveDoc('wears/'+day,{date:day,ids,note:w?w.note:''});
+ const keep=!!(w&&w.rv&&ids[0]===main0);
+ if(day===today()&&!keep&&ids[0]===id)S.fillAnim=id;
+ saveDoc('wears/'+day,{date:day,ids,note:w?w.note:'',...(keep?{rv:true}:{})});
  const p=S.P.get(id);if(p)toast((day===today()?'Oggi: ':fmtD(day)+': ')+p.name);
 }
 
+const newPerfume=()=>({id:null,brand:'',name:'',rating:null,comment:'',tags:[],status:'',fmt:'',seasons:[],moments:[],rv:false,qty:null,scia:null,durata:null,added:today(),ord:0,info:null});
 function openDetail(id,seed){
  const base=seed||S.P.get(id);if(!base)return;
  const d=JSON.parse(JSON.stringify(base)),orig=JSON.parse(JSON.stringify(base));
@@ -1369,6 +1466,7 @@ function openDetail(id,seed){
    if(!todo&&revMissing(d).length){tried=true;markMiss();const f=$('.sheet .miss');if(f)f.scrollIntoView({behavior:'smooth',block:'center'});return}
    if(isNew){let nid=slug(d.brand)+'--'+slug(d.name),k=2;const b0=nid;while(S.P.has(nid))nid=b0+'-'+k++;d.id=nid;d.added=today();d.ord=Date.now()}
    ensureRv();d.todo=todo;dirty=false;const doc=strip(d),id=d.id;S.onClose=null;closeSheet();
+   if(!todo){const t=today(),w=S.W.get(t);if(w&&w.ids[0]===id&&!w.rv)saveDoc('wears/'+t,{date:t,ids:w.ids,note:w.note||'',rv:true})}
    if(await saveDoc('perfumes/'+id,doc)){if(isNew)toast((todo?'Aggiunto, da recensire: ':'Aggiunto ')+d.name,'Annulla',()=>delDoc('perfumes/'+id));else toast(todo?'Salvato tra i da recensire':'Recensione registrata','Annulla',()=>saveDoc('perfumes/'+orig.id,strip(orig)))}
   }
   else if(a==='s-sea'){ensureRv();const v=b.dataset.v;d.seasons=d.seasons.includes(v)?d.seasons.filter(x=>x!==v):SEA4.filter(x=>x===v||d.seasons.includes(x));$('#sh-se').innerHTML=seasH();persist();upHead()}
@@ -1498,7 +1596,7 @@ function renderAll(){
  const v=tab();
  for(const t of TABS){$('#v-'+t).hidden=t!==v;document.querySelector(`.tabs [data-tab="${t}"]`).setAttribute('aria-current',t===v?'page':'false')}
  moveLens();
- if(v==='oggi'){renderHero();renderSamples();renderAsk()}
+ if(v==='oggi'){renderHero();renderSamples();renderAsk();const am=!!S.askMode;$('#hero').hidden=am;$('#askBlock').hidden=!am;if(am)$('#samples').hidden=true;$('#qcard').hidden=am||!S.P.size}
  else if(v==='calendario')renderCal();
  else if(v==='collezione')renderColl();
  else renderScopri();
@@ -1558,15 +1656,19 @@ document.addEventListener('click',e=>{
  if(a.startsWith('s-')){if(S.ctl)S.ctl(a,b);return}
  if(a==='close')closeSheet();
  else if(a==='settings'){closeSheet();openSettings()}
- else if(a==='open'){closeSheet();openDetail(id)}
- else if(a==='new'){closeSheet();openDetail(null,{id:null,brand:'',name:'',rating:null,comment:'',tags:[],status:'',fmt:'',seasons:[],moments:[],rv:false,qty:null,scia:null,durata:null,added:today(),ord:0,info:null})}
- else if(a==='wear'){wear(id)}
+ else if(a==='open'){const back=S.brandOpen;closeSheet();openDetail(id);if(back&&!$('#scrim').hidden)S.after=()=>openBrand(back)}
+ else if(a==='review'){closeSheet();openDetail(id)}
+ else if(a==='new'){closeSheet();openDetail(null,newPerfume())}
+ else if(a==='brand'){closeSheet();openBrand(b.dataset.v)}
+ else if(a==='askopen'){S.askMode=true;window.scrollTo(0,0);renderAll()}
+ else if(a==='askclose'){S.askMode=false;window.scrollTo(0,0);renderAll()}
+ else if(a==='wear'){const was=S.askMode;S.askMode=false;wear(id);if(was){window.scrollTo(0,0);renderAll()}}
  else if(a==='next'){S.sugg++;renderHero()}
  else if(a==='pick'){S.dayOpen=null;S.onClose=null;openPicker(b.dataset.day||today(),b.dataset.mode||'add')}
  else if(a==='cday')openDay(b.dataset.day);
  else if(a==='calp')shiftMonth(-1);
  else if(a==='caln')shiftMonth(1);
- else if(a==='unwear'){const day=b.dataset.day,w=S.W.get(day);if(w)saveDoc('wears/'+day,{date:day,ids:w.ids.filter(x=>x!==id),note:w.note||''}).then(()=>{if(S.dayOpen===day){const r=S.W.get(day);if(r&&r.ids.some(x=>S.P.has(x)))openDay(day);else closeSheet()}})}
+ else if(a==='unwear'){const day=b.dataset.day,w=S.W.get(day);if(w)saveDoc('wears/'+day,{date:day,ids:w.ids.filter(x=>x!==id),note:w.note||'',...(w.rv&&w.ids[0]!==id?{rv:true}:{})}).then(()=>{if(S.dayOpen===day){const r=S.W.get(day);if(r&&r.ids.some(x=>S.P.has(x)))openDay(day);else closeSheet()}})}
  else if(a==='pickit'){const pk=S.pick;closeSheet();if(pk)wear(id,pk.day,pk.mode)}
  else if(a==='clearday'){const pk=S.pick;closeSheet();if(pk){const w=S.W.get(pk.day);if(w)saveDoc('wears/'+pk.day,{date:pk.day,ids:[],note:w.note||''})}}
  else if(a==='occ'){S.occ=S.occ===b.dataset.o?'':b.dataset.o;renderAsk()}
@@ -1594,11 +1696,10 @@ $('#cal').addEventListener('touchend',e=>{if(swX==null)return;const p=e.changedT
 $('#occTxt').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();askToday(false)}});
 $('#q').addEventListener('input',e=>{S.q=e.target.value;renderList()});
 document.addEventListener('input',e=>{if(e.target.id!=='fbq')return;S.fbq=e.target.value;const el=$('#fs-br');if(el){const h=filtersHTML(),m=h.match(/<div class="chips" id="fs-br">([\s\S]*?)<\/div><\/section>/);if(m)el.innerHTML=m[1]}});
-$('#sort').addEventListener('change',e=>{S.sort=e.target.value;remember();renderList()});
 $('#sq').addEventListener('input',e=>{const v=e.target.value.trim();$('#fragA').href=v?'https://www.fragrantica.com/search/?query='+encodeURIComponent(v):'https://www.fragrantica.com/';$('#fragA').textContent=v?'Cerca “'+v+'” su Fragrantica ↗':'Apri la ricerca su Fragrantica ↗'});
 $('#sform').addEventListener('submit',e=>{e.preventDefault();const v=$('#sq').value.trim();if(v)discover('search',v)});
 let noteT=null;
-document.addEventListener('input',e=>{const t=e.target.dataset&&e.target.dataset.note;if(!t||!DAY_RX.test(t))return;const v=e.target.value;clearTimeout(noteT);noteT=setTimeout(()=>{const w=S.W.get(t);if(w)saveDoc('wears/'+t,{date:t,ids:w.ids,note:v})},800)});
+document.addEventListener('input',e=>{const t=e.target.dataset&&e.target.dataset.note;if(!t||!DAY_RX.test(t))return;const v=e.target.value;clearTimeout(noteT);noteT=setTimeout(()=>{const w=S.W.get(t);if(w)saveDoc('wears/'+t,{date:t,ids:w.ids,note:v,...(w.rv?{rv:true}:{})})},800)});
 document.addEventListener('focusout',e=>{if(e.target.id==='dayNote')setTimeout(()=>{if(document.activeElement&&document.activeElement.id==='dayNote')return;renderHero()},900)});
 
 setAI();renderAll();
