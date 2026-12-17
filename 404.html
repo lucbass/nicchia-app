@@ -815,6 +815,10 @@ main{padding-bottom:calc(var(--tabb) + 100px)!important}
 .colo-by{font:400 14px/1.4 var(--sans);color:var(--mut);margin:16px 0 0}
 .colo-by b{font-weight:700;color:var(--ink)}
 .hero .hero-txt .hlab{margin:0 0 8px!important;padding:0!important;text-align:left!important}
+/* più respiro in home: boccetta e testi staccati dal box del giorno e dai box delle info */
+.hero .hrow{margin-top:var(--g1,34px)!important}
+.hero .hrow+.ibox,.hero .btns+.ibox,.hero .alt+.ibox{margin-top:var(--g2,42px)!important}
+.hero.t1 .hrow{margin-top:12px!important}
 .hero.t1 .hrow+.ibox,.hero.t1 .btns+.ibox,.hero.t1 .alt+.ibox{margin-top:12px!important}
 .hero.t1 .btns{margin-top:12px!important}.hero.t1 .alt{margin-top:6px!important}.hero.t1 .ibox{gap:5px!important;margin-top:10px!important}
 .hero.t1 .hero-txt .story{margin-top:8px!important}
@@ -827,7 +831,7 @@ main{padding-bottom:calc(var(--tabb) + 100px)!important}
 }
 @media (prefers-reduced-motion:reduce){.lens,.btn,.fchip,.cd,.row,.tabs button{transition:none}}
 </style>
-<meta name="nicchia-build" content="2026-12-17T14:38:00.679Z 8d0286a14e85">
+<meta name="nicchia-build" content="2026-12-17T14:50:58.378Z 60376b21b6cd">
 </head>
 <body>
 <header class="top"><div class="top-in"><span class="logo">La Niche</span><span class="today" id="todayLbl"></span><button class="gear" id="gear" type="button" data-act="settings" aria-label="Impostazioni, account e dati"><svg viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="3.6"/><path d="M4.8 20.2c1.1-3.7 3.9-5.6 7.2-5.6s6.1 1.9 7.2 5.6"/></svg></button></div></header>
@@ -1341,7 +1345,8 @@ function fitHero(){
  h.classList.remove('t1','t2');h.style.paddingBottom='';
  const low=()=>{const b=[...h.querySelectorAll('.ibox,.btns,.alt')].map(x=>x.getBoundingClientRect().bottom+window.scrollY);return b.length?Math.max(...b):0};
  const top=()=>c.getBoundingClientRect().top+window.scrollY-10;
- if(low()<=top())return;h.classList.add('t1');fitName();
+ for(const [a,b] of [[34,42],[30,36],[26,30],[22,26],[18,22]]){h.style.setProperty('--g1',a+'px');h.style.setProperty('--g2',b+'px');if(low()<=top())return}
+ h.classList.add('t1');fitName();
  if(low()<=top())return;h.classList.add('t2');fitName();
  if(low()>top())h.style.paddingBottom=Math.ceil(window.innerHeight-c.getBoundingClientRect().top+16)+'px';
 }
