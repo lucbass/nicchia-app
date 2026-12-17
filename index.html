@@ -774,6 +774,40 @@ main{padding-bottom:calc(var(--tabb) + 100px)!important}
 .brow{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0}
 .brow span{font-weight:600}
 #enrich .wrow .btn,#discOut .wrow .btn{white-space:nowrap}
+/* benvenuto e guida */
+.wel{position:fixed;inset:0;z-index:60;background:var(--burg);color:#fff;display:flex;flex-direction:column;padding:calc(env(safe-area-inset-top,0px) + 30px) 0 calc(env(safe-area-inset-bottom,0px) + 22px);animation:welin .45s ease both}
+.wel[hidden]{display:none}
+@keyframes welin{from{opacity:0}to{opacity:1}}
+.wel-top{display:flex;justify-content:space-between;align-items:center;padding:0 24px;min-height:44px}
+.wel-brand{font:400 22px/1 var(--serif);letter-spacing:-.01em}
+.wel-skip{background:none;border:0;color:rgba(255,255,255,.72);font:500 15px var(--sans);padding:10px 0;cursor:pointer}
+.wel-track{flex:1;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
+.wel-track::-webkit-scrollbar{display:none}
+.wel-pg{flex:0 0 100%;scroll-snap-align:center;display:flex;flex-direction:column;justify-content:center;padding:0 30px;box-sizing:border-box;min-width:0}
+.wel-art{height:min(36vh,280px);display:grid;place-items:center;margin-bottom:min(5vh,40px)}
+.wel-card{width:118px;height:148px;border-radius:18px;background:#fff;color:var(--burg);display:grid;place-items:center;transform:rotate(-8deg);box-shadow:0 18px 40px rgba(0,0,0,.35)}
+.wel-pg:nth-child(odd) .wel-card{transform:rotate(7deg)}
+.wel-card svg{width:58px;height:58px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.wel-art .bt{height:100%;width:auto;color:#fff}
+.wel-k{font:600 12px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.66);margin:0 0 14px}
+.wel-h{font:400 clamp(32px,9vw,40px)/1.06 var(--serif);letter-spacing:-.015em;margin:0 0 16px;text-wrap:balance}
+.wel-h i{font-style:italic}
+.wel-p{font:400 16.5px/1.5 var(--sans);color:rgba(255,255,255,.8);margin:0;max-width:34em}
+.wel-acts{display:grid;gap:10px;margin-top:26px}
+.wel-acts .btn{min-height:52px;font-size:16px;width:100%}
+.wel-acts .btn.sun{background:#fff!important;color:var(--burg)!important;border-color:#fff!important}
+.wel-acts .btn.ghost{border:1.5px solid #fff!important;background:transparent!important;color:#fff!important}
+.wel-note{font:400 14px/1.45 var(--sans);color:rgba(255,255,255,.62);margin:18px 0 0}
+.wel-foot{display:flex;align-items:center;justify-content:space-between;padding:18px 24px 0;gap:16px}
+.wel-dots{display:flex;gap:8px}
+.wel-dots i{width:7px;height:7px;border-radius:99px;background:rgba(255,255,255,.3);transition:width .3s,background .3s}
+.wel-dots i.on{width:22px;background:#fff}
+.wel-next{min-width:132px;min-height:50px;font-size:16px;background:#fff!important;color:var(--burg)!important;border-color:#fff!important}
+.wel-next[hidden]{display:inline-flex;visibility:hidden}
+.wel-next:focus:not(:focus-visible){outline:none}
+@media (max-height:700px){.wel-art{height:min(28vh,200px);margin-bottom:22px}.wel-card{width:96px;height:120px}.wel-h{font-size:30px}.wel-p{font-size:15.5px}.wel-acts .btn{min-height:46px}}
+.pwbox{margin-top:16px;padding-top:14px;border-top:1px solid var(--line)}
+.pwbox .fld{margin-top:8px}
 /* chi preferisce meno trasparenza o più movimento ridotto */
 @media (prefers-reduced-transparency:reduce){
  .top.scrolled,.tabs{background:#101b2e}
@@ -781,7 +815,7 @@ main{padding-bottom:calc(var(--tabb) + 100px)!important}
 }
 @media (prefers-reduced-motion:reduce){.lens,.btn,.fchip,.cd,.row,.tabs button{transition:none}}
 </style>
-<meta name="nicchia-build" content="2026-12-17T13:10:37.980Z 64bd2c84d292">
+<meta name="nicchia-build" content="2026-12-17T13:14:54.510Z 5cbf7c6a195d">
 </head>
 <body>
 <header class="top"><div class="top-in"><span class="logo">La Niche</span><span class="today" id="todayLbl"></span><button class="gear" id="gear" type="button" data-act="settings" aria-label="Impostazioni, account e dati"><svg viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="3.6"/><path d="M4.8 20.2c1.1-3.7 3.9-5.6 7.2-5.6s6.1 1.9 7.2 5.6"/></svg></button></div></header>
@@ -863,6 +897,7 @@ main{padding-bottom:calc(var(--tabb) + 100px)!important}
 
 <div class="scrim" id="scrim" hidden><div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-label="Scheda"></div></div>
 <div class="toast" id="toast" role="status" hidden></div>
+<div class="wel" id="wel" role="dialog" aria-modal="true" aria-label="Benvenuto in La Niche" hidden></div>
 
 <script>
 {
@@ -1763,7 +1798,7 @@ function settingsHTML(){
  let acc;
  if(session){
   const state=syncing?'Salvataggio online in corso…':syncErr?syncErr:st.dirty?'Ci sono modifiche ancora da salvare online.':st.at?'Salvata online '+fmtAt(st.at)+'.':'Non ancora salvata online.';
-  acc=`<div class="acchead"><span class="avatar">${esc((session.email||'?')[0].toUpperCase())}</span><div><b>${esc(session.email)}</b><small>${syncErr?'Problema col salvataggio online':'Account attivo'}</small></div></div><p>${AI_ON?'Claude è attivo per schede olfattive, novità e consigli; l':'L'}a collezione si salva anche online e la ritrovi uguale su ogni dispositivo.</p><p class="note">${esc(state)}${Object.keys(phQ()).length?' '+Object.keys(phQ()).length+' foto da salvare online.':''}${phErr?' '+esc(phErr):''}</p><div class="acts"><button class="btn ghost" type="button" data-act="s-sync" ${syncing?'disabled':''}>Salva ora</button><button class="lnk" type="button" data-act="s-out">Esci</button></div>`;
+  acc=`<div class="acchead"><span class="avatar">${esc((session.email||'?')[0].toUpperCase())}</span><div><b>${esc(session.email)}</b><small>${syncErr?'Problema col salvataggio online':'Account attivo'}</small></div></div><p>${AI_ON?'Claude è attivo per schede olfattive, novità e consigli; l':'L'}a collezione si salva anche online e la ritrovi uguale su ogni dispositivo.</p><p class="note">${esc(state)}${Object.keys(phQ()).length?' '+Object.keys(phQ()).length+' foto da salvare online.':''}${phErr?' '+esc(phErr):''}</p><div class="acts"><button class="btn ghost" type="button" data-act="s-sync" ${syncing?'disabled':''}>Salva ora</button><button class="lnk" type="button" data-act="s-out">Esci</button></div>${pwHTML()}`;
  }else{
   acc=`<p>Accedi con email e password: la collezione si salva online a ogni modifica e la ritrovi su qualunque dispositivo.${AI_ON?' L’accesso attiva anche Claude per schede olfattive, novità e consigli.':''} Senza accesso la collezione resta solo su questo telefono.</p><div class="fld" style="margin-top:8px"><input id="lgEmail" type="email" autocomplete="username" placeholder="Email" aria-label="Email" value="${esc(L.email||'')}"></div><div class="fld" style="margin-top:8px"><input id="lgPass" type="password" autocomplete="current-password" placeholder="Password (almeno 8 caratteri)" aria-label="Password"></div><div class="acts"><button class="btn sun" type="button" data-act="s-login" ${L.busy?'disabled':''}>${L.busy==='in'?'Entro…':'Entra'}</button><button class="btn ghost" type="button" data-act="s-signup" ${L.busy?'disabled':''}>${L.busy==='up'?'Creo l’account…':'Crea account'}</button></div><p class="note">La prima volta tocca “Crea account”; poi usa “Entra” su ogni dispositivo.</p>`;
  }
@@ -1772,13 +1807,19 @@ function settingsHTML(){
  const inst=!(navigator.standalone||matchMedia('(display-mode: standalone)').matches);
  return`<div class="sh-top"><h2>Account</h2><button class="x" type="button" data-act="close" aria-label="Chiudi">×</button></div>
  <section class="set"><h3>${AI_ON?'Account e Claude':'Account'}</h3>${acc}</section>
+ <section class="set"><h3>Guida</h3><p>Come funziona La Niche, in un minuto.</p><div class="acts"><button class="btn ghost" type="button" data-act="s-guide">Rivedi la guida</button></div></section>
  <section class="set"><h3>Dati</h3><p>Su questo telefono: ${n} profumi in collezione, ${w} in wishlist, ${S.W.size} giorni segnati.</p><div class="acts"><label class="btn sun file">Importa da file<input type="file" id="impFile" accept=".json,application/json"></label><button class="btn ghost" type="button" data-act="s-export" ${S.P.size?'':'disabled'}>Esporta backup</button></div>${imp}<p class="note">Importa qui il file della collezione o un backup esportato in passato. Il backup è un file .json che puoi tenere in iCloud Drive.</p></section>
 `;
 }
+function pwHTML(){
+ const w=S.pw;
+ if(!w)return`<div class="pwbox"><p>La password l’hai ricevuta da qualcun altro, o vuoi cambiarla?</p><div class="acts"><button class="btn ghost" type="button" data-act="s-pw">Cambia password</button></div></div>`;
+ return`<div class="pwbox"><h3 style="margin:0">Nuova password</h3><div class="fld"><input id="pw1" type="password" autocomplete="new-password" placeholder="Nuova password (almeno 8 caratteri)" aria-label="Nuova password"></div><div class="fld"><input id="pw2" type="password" autocomplete="new-password" placeholder="Ripeti la nuova password" aria-label="Ripeti la nuova password"></div>${w.err?`<p class="err">${esc(w.err)}</p>`:''}<div class="acts"><button class="btn sun" type="button" data-act="s-pw-ok" ${w.busy?'disabled':''}>${w.busy?'Salvo…':'Salva la password'}</button><button class="lnk" type="button" data-act="s-pw-no">Annulla</button></div></div>`;
+}
 function renderSettings(){if(!S.setOpen)return;const sh=$('#sheet'),y=sh.scrollTop;sh.innerHTML=settingsHTML();sh.scrollTop=y}
 function openSettings(){
- S.login={email:(S.login&&S.login.email)||LS.get('email','')};S.imp=null;
- showSheet(settingsHTML());S.setOpen=true;S.onClose=()=>{S.setOpen=false;S.imp=null};S.ctl=settingsAct;
+ S.login={email:(S.login&&S.login.email)||LS.get('email','')};S.imp=null;S.pw=null;
+ showSheet(settingsHTML());S.setOpen=true;S.onClose=()=>{S.setOpen=false;S.imp=null;S.pw=null};S.ctl=settingsAct;
 }
 async function settingsAct(a){
  if(a==='s-login'||a==='s-signup'){
@@ -1792,11 +1833,22 @@ async function settingsAct(a){
    session=toSession(b);LS.set('session',session);LS.set('email',email);S.login=null;setAI();renderAll();renderSettings();toast(up?'Account creato':'Accesso fatto');syncNow();
   }catch(e){
    const c=e.code;
-   S.login={email,err:c==='offline'?errMsg(e):c==='invalid_credentials'?'Email o password non corretti.':c==='user_already_exists'||c==='email_exists'?'Questa email ha già un account: tocca “Entra”.':c==='weak_password'?'Password troppo debole: usane una più lunga.':c==='signup_disabled'?'Le nuove registrazioni sono chiuse su questo progetto.':c==='email_not_confirmed'||c==='confirm_needed'?'Il progetto chiede di confermare l’email: su Supabase disattiva “Confirm email” e riprova.':e.status===429?'Troppi tentativi ravvicinati. Aspetta un minuto e riprova.':(e.detail||errMsg(e))};
+   S.login={email,err:c==='offline'?errMsg(e):c==='invalid_credentials'?'Email o password non corretti.':c==='user_already_exists'||c==='email_exists'?'Questa email ha già un account: tocca “Entra”.':c==='weak_password'?'Password troppo debole: usane una più lunga.':c==='signup_disabled'?'Le nuove registrazioni sono chiuse: chiedi a chi ti ha dato l’app di crearti un account.':c==='email_not_confirmed'||c==='confirm_needed'?'Il progetto chiede di confermare l’email: su Supabase disattiva “Confirm email” e riprova.':e.status===429?'Troppi tentativi ravvicinati. Aspetta un minuto e riprova.':(e.detail||errMsg(e))};
    renderSettings();
   }
  }
- else if(a==='s-out'){signOut(false);toast('Sei uscito: la collezione resta su questo telefono')}
+ else if(a==='s-guide'){closeSheet();openWelcome()}
+ else if(a==='s-pw'){S.pw={};renderSettings();setTimeout(()=>{const f=$('#pw1');if(f)f.focus()},60)}
+ else if(a==='s-pw-no'){S.pw=null;renderSettings()}
+ else if(a==='s-pw-ok'){
+  const p1=($('#pw1')||{}).value||'',p2=($('#pw2')||{}).value||'';
+  if(p1.length<8){S.pw={err:'La password deve avere almeno 8 caratteri.'};renderSettings();return}
+  if(p1!==p2){S.pw={err:'Le due password non coincidono.'};renderSettings();return}
+  S.pw={busy:true};renderSettings();
+  try{const t=await fresh();await sb('/auth/v1/user',{method:'PUT',token:t.accessToken,body:{password:p1}});S.pw=null;renderSettings();toast('Password cambiata')}
+  catch(e){const c=e.code;S.pw={err:c==='same_password'?'È uguale a quella attuale: scegline una diversa.':c==='weak_password'?'Password troppo debole: usane una più lunga.':c==='reauthentication_needed'?'Per sicurezza esci, rientra e riprova.':c==='no_session'?'La sessione è scaduta: rientra e riprova.':(e.detail||errMsg(e))};renderSettings()}
+ }
+ else if(a==='s-out'){S.pw=null;signOut(false);toast('Sei uscito: la collezione resta su questo telefono')}
  else if(a==='s-sync'){syncNow()}
  else if(a==='s-export'){exportBackup()}
  else if(a==='s-imp-merge'||a==='s-imp-all'){const e=S.imp&&S.imp.entries;S.imp=null;if(e)await doImport(e,a==='s-imp-all');renderSettings()}
@@ -1962,11 +2014,53 @@ let noteT=null;
 document.addEventListener('input',e=>{const t=e.target.dataset&&e.target.dataset.note;if(!t||!DAY_RX.test(t))return;const v=e.target.value;clearTimeout(noteT);noteT=setTimeout(()=>{const w=S.W.get(t);if(w)saveDoc('wears/'+t,{date:t,ids:w.ids,note:v,...(w.rv?{rv:true}:{})})},800)});
 document.addEventListener('focusout',e=>{if(e.target.id==='dayNote')setTimeout(()=>{if(document.activeElement&&document.activeElement.id==='dayNote')return;renderHero()},900)});
 
+/* ---------- BENVENUTO E GUIDA ---------- */
+const WI={
+ oggi:'<path d="M12 3c3.2 4.2 6 7.6 6 11.2a6 6 0 0 1-12 0C6 10.6 8.8 7.2 12 3z"/>',
+ cal:'<rect x="3.5" y="5" width="17" height="15.5" rx="1.5"/><path d="M3.5 10h17M8 3v4M16 3v4M8 14h2M14 14h2M8 17h2"/>',
+ coll:'<rect x="9" y="2.5" width="6" height="4" rx="1"/><path d="M10.5 6.5v2M13.5 6.5v2"/><rect x="5" y="8.5" width="14" height="13" rx="2"/><path d="M8.5 14h7"/>',
+ scopri:'<circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/>',
+ dati:'<path d="M7 18.5h10.5a4 4 0 0 0 .6-7.95A6 6 0 0 0 6.6 9.1 4.7 4.7 0 0 0 7 18.5z"/><path d="m9.5 13.5 2 2 3.5-4"/>'
+};
+const WP=[
+ {k:'Benvenuto',h:'Il diario della tua <i>collezione</i>.',p:'La Niche tiene insieme i tuoi profumi, quello che indossi ogni giorno e quello che ne pensi. Ecco come funziona, in un minuto.'},
+ {ico:'oggi',k:'Oggi',h:'Ogni mattina, una boccetta.',p:'Scegli cosa indossi e la boccetta si riempie. Con la matita lasci voto e racconto. Se non sai cosa mettere, tocca la carta “?”: ti propone tre profumi in base a stagione, momento della giornata e meteo.'},
+ {ico:'cal',k:'Calendario',h:'Ogni giorno resta scritto.',p:'I giorni in cui hai indossato qualcosa si accendono di bianco. Tocca un giorno per rivedere cosa avevi addosso e le tue note.'},
+ {ico:'coll',k:'Collezione',h:'Tutti i tuoi profumi, per brand.',p:'Ogni profumo ha la sua scheda: voto, stagione, giorno o sera, durata, scia, tipologia e il tuo racconto. Con i filtri ritrovi quello che cerchi in un attimo.'},
+ {ico:'scopri',k:'Scopri',h:'Quello che ancora non hai.',p:'Cerca su Fragrantica e salva nella wishlist i profumi da provare. Quando ne prendi uno, tocca “Preso!” e passa in collezione.'},
+ {ico:'dati',k:'I tuoi dati',h:'Restano tuoi.',p:'La collezione vive su questo telefono. Con un account si salva anche online a ogni modifica e la ritrovi su ogni dispositivo. Da Account puoi esportare un backup quando vuoi.'},
+ {k:'Si comincia',h:'Da dove parti?',start:true}
+];
+function welHTML(){
+ const empty=!S.P.size,inst=!(navigator.standalone||matchMedia('(display-mode: standalone)').matches);
+ const pg=WP.map((w,i)=>{
+  const art=i===0?bottle({brand:'La Niche',name:'La Niche',tags:[]},false,'fill'):`<div class="wel-card"><svg viewBox="0 0 24 24" aria-hidden="true">${WI[w.ico||'oggi']}</svg></div>`;
+  const acts=w.start?(empty?`<div class="wel-acts"><button class="btn sun" type="button" data-wel="new">Aggiungi il primo profumo</button>${session?'':'<button class="btn ghost" type="button" data-wel="login">Ho già un account</button>'}<button class="btn ghost" type="button" data-wel="import">Importa un file</button></div>`:`<div class="wel-acts"><button class="btn sun" type="button" data-wel="done">Torna alla collezione</button></div>`)+(inst?'<p class="wel-note">Per averla come un’app: in Safari tocca Condividi e poi “Aggiungi alla schermata Home”.</p>':''):'';
+  const p=w.start?(empty?'Aggiungi a mano i tuoi profumi, oppure entra con l’account che ti hanno dato: la tua collezione arriva da sola.':'Puoi riaprire questa guida quando vuoi da Account.'):w.p;
+  return`<section class="wel-pg" aria-label="${i+1} di ${WP.length}"><div class="wel-art" aria-hidden="true">${w.start?`<div class="wel-card"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>`:art}</div><p class="wel-k">${esc(w.k)}</p><h2 class="wel-h">${w.h}</h2><p class="wel-p">${esc(p)}</p>${acts}</section>`}).join('');
+ return`<div class="wel-top"><span class="wel-brand">La Niche</span><button class="wel-skip" type="button" data-wel="skip">${empty?'Salta':'Chiudi'}</button></div><div class="wel-track" id="welT">${pg}</div><div class="wel-foot"><div class="wel-dots">${WP.map((_,i)=>`<i${i?'':' class="on"'}></i>`).join('')}</div><button class="btn sun wel-next" type="button" data-wel="next">Avanti</button></div>`;
+}
+function welPage(){const t=$('#welT');return t?Math.round(t.scrollLeft/Math.max(1,t.clientWidth)):0}
+function welSync(){const i=welPage();document.querySelectorAll('.wel-dots i').forEach((d,j)=>d.classList.toggle('on',j===i));const n=$('.wel-next');if(n)n.hidden=i===WP.length-1}
+function openWelcome(){
+ const w=$('#wel');w.innerHTML=welHTML();w.hidden=false;document.body.classList.add('welon');
+ $('#welT').addEventListener('scroll',()=>{cancelAnimationFrame(welSync.r);welSync.r=requestAnimationFrame(welSync)},{passive:true});
+}
+function closeWelcome(){LS.set('welcomed',true);const w=$('#wel');w.hidden=true;w.innerHTML='';document.body.classList.remove('welon')}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-wel]');if(!b)return;const a=b.dataset.wel;
+ if(a==='next'){const t=$('#welT');t.scrollTo({left:(welPage()+1)*t.clientWidth,behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});return}
+ closeWelcome();
+ if(a==='new'){location.hash='collezione';openDetail(null,newPerfume())}
+ else if(a==='login'||a==='import'){openSettings();setTimeout(()=>{const f=a==='login'?$('#lgEmail'):null;if(f)f.focus()},350)}
+});
+document.addEventListener('keydown',e=>{if($('#wel').hidden)return;if(e.key==='Escape')closeWelcome();else if(e.key==='ArrowRight'){const t=$('#welT');t.scrollTo({left:(welPage()+1)*t.clientWidth,behavior:'smooth'})}else if(e.key==='ArrowLeft'){const t=$('#welT');t.scrollTo({left:Math.max(0,welPage()-1)*t.clientWidth,behavior:'smooth'})}});
+
 setAI();renderAll();
 (async()=>{
  try{if(navigator.storage&&navigator.storage.persist)navigator.storage.persist().catch(()=>{})}catch(e){}
  try{loadEntries(await idb.all())}catch(e){S.err='idb'}
  S.pOk=true;renderAll();
+ if(!LS.get('welcomed',false)){if(S.P.size||S.W.size||session)LS.set('welcomed',true);else openWelcome()}
  if(session)syncNow();
  ['gesturestart','gesturechange'].forEach(t=>document.addEventListener(t,e=>e.preventDefault(),{passive:false}));
  getWeather(false).then(w=>{if(w){renderHero();if(tab()==='oggi')renderAsk()}}).catch(()=>{});
