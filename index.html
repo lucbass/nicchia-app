@@ -698,6 +698,21 @@ main{padding-bottom:calc(var(--tabb) + 100px)!important}
 #askBlock .note{font-size:13px;margin-top:8px}
 /* fogli: partono più in basso, sotto l'ora e la batteria */
 .scrim{padding-top:calc(env(safe-area-inset-top,0px) + 46px)!important}
+/* v6: tasti a icona sotto la boccetta, foglio più stretto e più in basso */
+.hcol{display:flex;flex-direction:column;align-items:center;gap:12px;min-width:0}
+.hcol .hero-art{width:100%}
+.ibtns{display:flex;gap:14px;justify-content:center}
+.ibtn{width:50px;height:50px;border-radius:50%;display:grid;place-items:center;border:1.5px solid #fff;background:transparent;color:#fff;cursor:pointer;padding:0;transition:transform .3s var(--spring)}
+.ibtn:active{transform:scale(.92)}
+.ibtn.sun{background:#fff;color:var(--burg)}
+.ibtn svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.ibtn.pulse{animation:ipulse 2.2s ease-in-out infinite}
+@keyframes ipulse{0%,100%{box-shadow:0 0 0 0 rgba(255,255,255,.45)}60%{box-shadow:0 0 0 10px rgba(255,255,255,0)}}
+.hero .hrow+.ibox{margin-top:18px!important}
+.scrim{padding-top:calc(env(safe-area-inset-top,0px) + 80px)!important}
+.sheet{box-shadow:none!important;margin-left:14px!important;margin-right:14px!important;width:calc(100% - 28px)!important}
+@media (min-width:760px){.sheet{width:100%!important;margin:0!important}}
+.sheet .fragbtn{margin-top:28px}
 /* chi preferisce meno trasparenza o più movimento ridotto */
 @media (prefers-reduced-transparency:reduce){
  .top.scrolled,.tabs{background:#101b2e}
@@ -705,7 +720,7 @@ main{padding-bottom:calc(var(--tabb) + 100px)!important}
 }
 @media (prefers-reduced-motion:reduce){.lens,.btn,.fchip,.cd,.row,.tabs button{transition:none}}
 </style>
-<meta name="nicchia-build" content="2026-12-17T09:30:16.788Z 2837e9f12b39">
+<meta name="nicchia-build" content="2026-12-17T09:42:02.539Z a3cd83b3389c">
 </head>
 <body>
 <header class="top"><div class="top-in"><span class="logo">La Niche</span><span class="today" id="todayLbl"></span><button class="gear" id="gear" type="button" data-act="settings" aria-label="Impostazioni, account e dati"><svg viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="3.6"/><path d="M4.8 20.2c1.1-3.7 3.9-5.6 7.2-5.6s6.1 1.9 7.2 5.6"/></svg></button></div></header>
@@ -815,7 +830,7 @@ const rb=r=>r==null?'<span class="rb none">–</span>':`<span class="rb ${r>=9?'
 const tagL=t=>t==='cop'?'COP':t;
 const hash=s=>{let h=7;for(const c of String(s))h=(h*31+c.charCodeAt(0))|0;return Math.abs(h)};
 const mix=(h,t,a)=>{const p=x=>[1,3,5].map(i=>parseInt(x.slice(i,i+2),16)),A=p(h),B=p(t);return'#'+A.map((v,i)=>Math.round(v+(B[i]-v)*a).toString(16).padStart(2,'0')).join('')};
-const fragURL=p=>{const u=p.info&&p.info.url;return(u&&/^https:\/\/(www\.)?fragrantica\.[a-z.]+\//.test(u))?u:'https://www.fragrantica.com/search/?query='+encodeURIComponent((p.brand||'')+' '+(p.name||''))};
+const fragURL=p=>{const u=p.info&&p.info.url;return(u&&/^https:\/\/(www\.)?fragrantica\.[a-z.]+\//.test(u))?u:'https://duckduckgo.com/?q='+encodeURIComponent('\\ '+(p.brand||'')+' '+(p.name||'')+' site:fragrantica.com')};
 const okURL=u=>typeof u==='string'&&/^https:\/\//.test(u);
 
 /* famiglie olfattive stimate da tag, accordi, nome e commento */
@@ -1198,7 +1213,7 @@ function _renderHero(){
  const c=ctxNow(),t=today();
  const ph={brand:'La Niche',name:'',tags:[],comment:''};
  const kick=`<p class="kick">${esc(ctxLine(c))}${c.wx?'':` · <button class="lnk sm" type="button" data-act="wx">attiva il meteo</button>`}</p>`;
- const frame=(p,lab,head,more,acts,mode,alt)=>`<div class="hero-in">${kick}${lab?`<p class="lab">${lab}</p>`:''}<div class="hrow"><div class="hero-art${mode==='empty'?' dk':''}" style="--c:${p.name?famColor(p):'#ffffff'}">${bottle(p,!!p.name,mode)}</div><div class="hero-txt">${head}</div></div>${acts?`<div class="btns">${acts}</div>`:''}${alt||''}${more||''}</div>`;
+ const frame=(p,lab,head,more,acts,mode,alt,under)=>`<div class="hero-in">${kick}${lab?`<p class="lab">${lab}</p>`:''}<div class="hrow"><div class="hcol"><div class="hero-art${mode==='empty'?' dk':''}" style="--c:${p.name?famColor(p):'#ffffff'}">${bottle(p,!!p.name,mode)}</div>${under?`<div class="ibtns">${under}</div>`:''}</div><div class="hero-txt">${head}</div></div>${acts?`<div class="btns">${acts}</div>`:''}${alt||''}${more||''}</div>`;
  const head=p=>{const cm=(p.comment||'').trim();return`<h1>${esc(p.name)}</h1><p class="brand">${esc(p.brand)}</p>${cm?`<p class="story">${esc(cm)}</p>`:''}`};
  const more=(p,extra)=>{
   const wm=wearMap().get(p.id),se=seasonsOf(p),mo=momentsOf(p),f=fam(p),B=[];
@@ -1218,16 +1233,17 @@ function _renderHero(){
  if(!S.pOk&&!S.P.size){el.innerHTML=msg('Un attimo…',S.slow?'L’archivio non risponde ancora. Controlla la connessione: continuo a riprovare da solo.':'Apro la tua collezione.');return}
  if(!S.P.size){el.innerHTML=msg('La collezione è vuota','Importa la tua collezione dal file, oppure aggiungi il primo profumo a mano.',`<button class="btn sun" type="button" data-act="settings">Importa</button><button class="btn ghost" type="button" data-act="new">+ Aggiungi</button>`);return}
  const w=S.W.get(t),ids=(w?w.ids:[]).filter(id=>S.P.has(id));
- const cambia=`<button class="btn ghost" type="button" data-act="pick" data-mode="replace">Cambia</button>`;
+ const PEN='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16v4z"/><path d="M13.5 6.5l4 4"/></svg>',SWP='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h14l-3.5-3.5"/><path d="M20 16H6l3.5 3.5"/></svg>';
+ const cambia=`<button class="ibtn" type="button" data-act="pick" data-mode="replace" aria-label="Cambia il profumo di oggi" title="Cambia">${SWP}</button>`;
  if(ids.length){
   const p=S.P.get(ids[0]),others=ids.slice(1).map(id=>S.P.get(id));
   const lay=others.length?`<p class="why" style="margin-top:14px">In layering con ${others.map(o=>`<button class="lnk" type="button" data-act="open" data-id="${esc(o.id)}">${esc(o.name)}</button>`).join(', ')}</p>`:'';
   if(!w.rv){
    const anim=S.fillAnim===p.id;S.fillAnim=null;
-   el.innerHTML=frame(p,'Il profumo di oggi',head(p),more(p,lay),`<button class="btn sun" type="button" data-act="review" data-id="${esc(p.id)}">Recensisci</button>${cambia}`,anim?'fill':'');
+   el.innerHTML=frame(p,'Il profumo di oggi',head(p),more(p,lay),'',anim?'fill':'','',`<button class="ibtn sun pulse" type="button" data-act="review" data-id="${esc(p.id)}" aria-label="Recensisci" title="Recensisci">${PEN}</button>${cambia}`);
    return;
   }
-  el.innerHTML=frame(p,'Il profumo di oggi',head(p),more(p,lay),`<button class="btn sun" type="button" data-act="open" data-id="${esc(p.id)}">${p.todo||revMissing(p).length?'Completa':'Modifica'}</button>${cambia}`);
+  el.innerHTML=frame(p,'Il profumo di oggi',head(p),more(p,lay),'','','',`<button class="ibtn sun" type="button" data-act="open" data-id="${esc(p.id)}" aria-label="${p.todo||revMissing(p).length?'Completa la recensione':'Modifica la recensione'}" title="Modifica">${PEN}</button>${cambia}`);
   return;
  }
  const L=ranked(c);if(!L.length){el.innerHTML=msg('Niente da indossare','Tutti i profumi risultano finiti o in wishlist.');return}
@@ -1567,7 +1583,7 @@ function openDetail(id,seed){
  const card=(t,body,id)=>`<section class="card"${id?` id="${id}"`:''}>${t?`<h4>${t}</h4>`:''}${body}</section>`;
  const row=(l,body)=>`<div class="crow"><span class="k">${l}</span>${body}</div>`;
  showSheet(`<div id="sh-h">${head()}</div>
- ${isNew?'':`<div class="acts"><button class="btn sun" type="button" data-act="s-wear">Indosso oggi</button><a class="btn ghost" id="fragL" href="${esc(fragURL(d))}" target="_blank" rel="noopener">Fragrantica ↗</a></div>`}
+ ${isNew?'':`<div class="acts"><button class="btn sun" type="button" data-act="s-wear">Indosso oggi</button></div>`}
  ${card('Voto',`<div id="sh-r">${rating()}</div>`)}
  ${card('Stagione',`<div id="sh-se">${seasH()}</div>`)}
  ${card('Momento',`<div id="sh-mo">${momH()}</div>`)}
@@ -1576,8 +1592,7 @@ function openDetail(id,seed){
  ${card('Tipologia',`<div id="sh-f">${fmtH()}</div>`)}
  ${card('Il mio racconto',`<textarea id="cm" rows="5" placeholder="L’apertura, come evolve sulla pelle, a cosa ti fa pensare, quando lo metti, i complimenti ricevuti…">${esc(d.comment)}</textarea>`)}
  ${card('Stato',`<div id="sh-s">${seg()}</div><p class="note sub">Nessuno dei due: è in collezione e lo usi.</p>`)}
- ${isNew?'':card('Foto',`<div class="acts" id="sh-ph" style="margin-top:0">${phH()}</div>`)}
- ${isNew?'':`<section class="card info" id="sh-i">${info()}</section>`}
+ <a class="btn ghost wide fragbtn" id="fragL" href="${esc(fragURL(d))}" target="_blank" rel="noopener">Trova su Fragrantica ↗</a>
  <div class="savebar"><p class="err" id="svW" role="alert"></p><button class="btn sun wide" type="button" data-act="s-save">${isNew?'Salva nella collezione':'Salva recensione'}</button><button class="btn ghost wide" type="button" data-act="s-draft">Salva come “ancora da recensire”</button><p class="req">Una recensione si registra solo con tutti i campi compilati: voto, stagione, momento, durata, scia, tipologia e racconto.</p></div>
  ${isNew?'':`<div class="danger" id="sh-d">${dangerH()}</div>`}`);
  const upHead=()=>{const b=$('#hBt');if(!b)return;b.innerHTML=bottle(d,true);$('#hMeta').innerHTML=metaH();$('#hProg').innerHTML=progH();const l=$('#fragL');if(l)l.href=fragURL(d)};
