@@ -1,5 +1,5 @@
-// Generato da scripts/build-web.mjs: versione 48e7796e09e8.
-const CACHE = 'nicchia-48e7796e09e8', FONTS = 'nicchia-fonts', BASE = "/nicchia-app/";
+// Generato da scripts/build-web.mjs: versione eb88e3e1d1e4.
+const CACHE = 'nicchia-eb88e3e1d1e4', FONTS = 'nicchia-fonts', BASE = "/nicchia-app/";
 const FILES = ["/nicchia-app/icons/apple-touch-icon.png","/nicchia-app/icons/icon-192.png","/nicchia-app/icons/icon-512.png","/nicchia-app/icons/icon-maskable-512.png","/nicchia-app/icons/icon.svg","/nicchia-app/index.html","/nicchia-app/manifest.webmanifest"];
 self.addEventListener('install', e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll([BASE, ...FILES])).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(keys => Promise.all(keys.filter(k => k.startsWith('nicchia-') && k !== CACHE && k !== FONTS).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
