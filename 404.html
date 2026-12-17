@@ -814,6 +814,12 @@ main{padding-bottom:calc(var(--tabb) + 100px)!important}
 .colo-q{font:italic 400 19px/1.45 var(--serif);color:var(--ink);margin:12px auto 0;max-width:26em;text-wrap:pretty}
 .colo-by{font:400 14px/1.4 var(--sans);color:var(--mut);margin:16px 0 0}
 .colo-by b{font-weight:700;color:var(--ink)}
+.hero .hero-txt .hlab{margin:0 0 8px!important;padding:0!important;text-align:left!important}
+.hero.t1 .hrow+.ibox,.hero.t1 .btns+.ibox,.hero.t1 .alt+.ibox{margin-top:12px!important}
+.hero.t1 .btns{margin-top:12px!important}.hero.t1 .alt{margin-top:6px!important}.hero.t1 .ibox{gap:5px!important;margin-top:10px!important}
+.hero.t1 .hero-txt .story{margin-top:8px!important}
+.hero.t2 .hero-txt .story{font-size:14.5px!important;line-height:1.35!important}
+.hero.t2 .btns .btn{min-height:42px!important}
 /* chi preferisce meno trasparenza o più movimento ridotto */
 @media (prefers-reduced-transparency:reduce){
  .top.scrolled,.tabs{background:#101b2e}
@@ -821,7 +827,7 @@ main{padding-bottom:calc(var(--tabb) + 100px)!important}
 }
 @media (prefers-reduced-motion:reduce){.lens,.btn,.fchip,.cd,.row,.tabs button{transition:none}}
 </style>
-<meta name="nicchia-build" content="2026-12-17T14:07:26.509Z e720a3e908fc">
+<meta name="nicchia-build" content="2026-12-17T14:38:00.679Z 8d0286a14e85">
 </head>
 <body>
 <header class="top"><div class="top-in"><span class="logo">La Niche</span><span class="today" id="todayLbl"></span><button class="gear" id="gear" type="button" data-act="settings" aria-label="Impostazioni, account e dati"><svg viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="3.6"/><path d="M4.8 20.2c1.1-3.7 3.9-5.6 7.2-5.6s6.1 1.9 7.2 5.6"/></svg></button></div></header>
@@ -1328,7 +1334,18 @@ const SEAI={primavera:'flower',estate:'sun',autunno:'leaf',inverno:'snow'};
 function dayBox(c){const d=c.date;
  const wx=c.wx?`<div>${ico(wxIco(c.wx.code))}<b>${Math.round(c.wx.temp)}°</b><span>${esc(wxWord(c.wx.code))}</span></div>`:`<button type="button" data-act="wx">${ico('part')}<b>Meteo</b><span>tocca per attivarlo</span></button>`;
  return`<div class="daybox"><div class="dd"><small>${esc(GGF[d.getDay()])}</small><b>${d.getDate()}</b><span>${esc(c.part)}</span></div>${wx}<div>${ico(SEAI[c.season]||'leaf')}<b class="sm">${esc(c.season)}</b><span>stagione</span></div></div>`}
-function renderHero(){_renderHero();fitName()}
+function renderHero(){_renderHero();fitName();fitHero();requestAnimationFrame(fitHero);if(document.fonts)document.fonts.ready.then(fitHero)}
+/* la carta "?" non deve mai coprire i box: se serve, la home si compatta; se non basta, si può scorrere */
+function fitHero(){
+ const h=$('#hero'),c=$('#qcard');if(!h||!c||!h.offsetParent||c.hidden)return;
+ h.classList.remove('t1','t2');h.style.paddingBottom='';
+ const low=()=>{const b=[...h.querySelectorAll('.ibox,.btns,.alt')].map(x=>x.getBoundingClientRect().bottom+window.scrollY);return b.length?Math.max(...b):0};
+ const top=()=>c.getBoundingClientRect().top+window.scrollY-10;
+ if(low()<=top())return;h.classList.add('t1');fitName();
+ if(low()<=top())return;h.classList.add('t2');fitName();
+ if(low()>top())h.style.paddingBottom=Math.ceil(window.innerHeight-c.getBoundingClientRect().top+16)+'px';
+}
+addEventListener('resize',()=>{if(tab()==='oggi')fitHero()});
 function fitName(){const h=$('#hero h1');if(!h||!h.offsetParent)return;h.style.fontSize='';let f=parseFloat(getComputedStyle(h).fontSize);for(let i=0;i<50&&f>14;i++){const lh=parseFloat(getComputedStyle(h).lineHeight)||f*1.05;if(h.scrollWidth<=h.clientWidth+1&&h.offsetHeight<=lh*2+2)break;f-=1.5;h.style.fontSize=f+'px'}}
 addEventListener('resize',()=>fitName());
 function _renderHero(){
@@ -1336,7 +1353,7 @@ function _renderHero(){
  const c=ctxNow(),t=today();
  const ph={brand:'La Niche',name:'',tags:[],comment:''};
  const kick=dayBox(c);
- const frame=(p,lab,head,more,acts,mode,alt,under)=>`<div class="hero-in">${kick}${lab?`<p class="lab">${lab}</p>`:''}<div class="hrow"><div class="hcol"><div class="hero-art${mode==='empty'?' dk':''}" style="--c:${p.name?famColor(p):'#ffffff'}">${bottle(p,!!p.name,mode)}</div>${under?`<div class="ibtns">${under}</div>`:''}</div><div class="hero-txt">${head}</div></div>${acts?`<div class="btns">${acts}</div>`:''}${alt||''}${more||''}</div>`;
+ const frame=(p,lab,head,more,acts,mode,alt,under)=>`<div class="hero-in">${kick}<div class="hrow"><div class="hcol"><div class="hero-art${mode==='empty'?' dk':''}" style="--c:${p.name?famColor(p):'#ffffff'}">${bottle(p,!!p.name,mode)}</div>${under?`<div class="ibtns">${under}</div>`:''}</div><div class="hero-txt">${lab?`<p class="lab hlab">${lab}</p>`:''}${head}</div></div>${acts?`<div class="btns">${acts}</div>`:''}${alt||''}${more||''}</div>`;
  const head=p=>{const cm=(p.comment||'').trim();return`<h1>${esc(p.name)}</h1><p class="brand">${esc(p.brand)}</p>${cm?`<p class="story">${esc(cm)}</p>`:''}`};
  const more=(p,extra)=>{
   const wm=wearMap().get(p.id),se=seasonsOf(p),mo=momentsOf(p),f=fam(p),B=[];
