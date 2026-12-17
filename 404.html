@@ -758,6 +758,17 @@ main{padding-bottom:calc(var(--tabb) + 100px)!important}
 .hero .hrow+.ibox{margin-top:24px!important}
 .top{padding-top:calc(env(safe-area-inset-top,0px) + 16px)!important}
 @media (max-height:860px){.hero .hrow{grid-template-columns:minmax(0,38%) minmax(0,1fr)!important}.hero .hrow+.ibox{margin-top:18px!important}.daybox b{font-size:21px}.daybox .dd b{font-size:24px}.hcol{gap:14px!important}}
+/* v8: intestazione più in basso, riquadro giorno tutto blu, ricerca grande in Scopri */
+.top{padding-top:calc(env(safe-area-inset-top,0px) + 30px)!important}
+.daybox{background:var(--burg)!important;color:#fff!important;border:2.5px solid #fff;border-radius:18px}
+.daybox>*+*{border-left:1.5px solid #fff!important}
+.daybox .dd{box-shadow:none!important;border-radius:0!important}
+.daybox small,.daybox span{opacity:.75}
+.bigsearch{position:relative;display:grid;grid-template-columns:minmax(0,1fr);gap:10px;margin-top:20px}
+.bigsearch svg{position:absolute;left:18px;top:19px;width:22px;height:22px;fill:none;stroke:var(--mut);stroke-width:2;stroke-linecap:round;pointer-events:none}
+.bigsearch input{min-height:60px;border-radius:18px!important;background:var(--s1)!important;border:0!important;padding-left:52px;font-size:17px!important}
+.bigsearch .btn{min-height:52px;width:100%;font-size:16px}
+#v-scopri .asec{margin-top:30px}
 /* chi preferisce meno trasparenza o più movimento ridotto */
 @media (prefers-reduced-transparency:reduce){
  .top.scrolled,.tabs{background:#101b2e}
@@ -765,7 +776,7 @@ main{padding-bottom:calc(var(--tabb) + 100px)!important}
 }
 @media (prefers-reduced-motion:reduce){.lens,.btn,.fchip,.cd,.row,.tabs button{transition:none}}
 </style>
-<meta name="nicchia-build" content="2026-12-17T10:22:08.406Z 9ec82ac4b9bb">
+<meta name="nicchia-build" content="2026-12-17T10:37:32.769Z 1854b4f9447f">
 </head>
 <body>
 <header class="top"><div class="top-in"><span class="logo">La Niche</span><span class="today" id="todayLbl"></span><button class="gear" id="gear" type="button" data-act="settings" aria-label="Impostazioni, account e dati"><svg viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="3.6"/><path d="M4.8 20.2c1.1-3.7 3.9-5.6 7.2-5.6s6.1 1.9 7.2 5.6"/></svg></button></div></header>
@@ -820,16 +831,14 @@ main{padding-bottom:calc(var(--tabb) + 100px)!important}
  <div class="wrap">
   <h1>Scopri</h1>
   <p class="sub">Qui trovi profumi <b>che non hai ancora</b>: Claude li cerca sul web partendo dai tuoi gusti. Quelli che ti incuriosiscono li salvi nella wishlist.</p>
-  <div class="sgate" id="sGate" hidden><p>Per cercare serve l’accesso: Claude lavora con il tuo account.</p><button class="btn sun" type="button" data-act="settings">Accedi</button></div>
+  <form id="sform" class="bigsearch"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 20 20"/></svg><input id="sq" type="search" placeholder="Cerca un profumo, un brand, una nota…" autocomplete="off" aria-label="Cerca un profumo"><button class="btn sun" type="submit">Cerca</button></form>
+  <p class="fraglink"><a id="fragA" href="https://www.fragrantica.com/" target="_blank" rel="noopener">Oppure apri Fragrantica ↗</a></p>
+  <div class="sgate" id="sGate" hidden><p>Senza accesso la ricerca apre Fragrantica. Con l’accesso cerca Claude, partendo dai tuoi gusti.</p><button class="btn sun" type="button" data-act="settings">Accedi</button></div>
   <div class="asec"><h3>Ispirami</h3><div class="dtiles">
    <button type="button" data-act="disc" data-k="similar"><b>Simili ai miei preferiti</b><span>Partendo dai profumi a cui hai dato 9 e 10</span></button>
    <button type="button" data-act="disc" data-k="new"><b>Uscite recenti</b><span>Le novità di nicchia degli ultimi mesi</span></button>
    <button type="button" data-act="disc" data-k="brands"><b>Dai miei brand</b><span>Cosa è uscito dai brand che hai in collezione</span></button>
   </div></div>
-  <div class="asec"><h3>Cerco qualcosa di preciso</h3>
-   <form id="sform" class="askrow"><input id="sq" type="search" placeholder="Un profumo, un brand, una nota…" autocomplete="off" aria-label="Cerca un profumo"><button class="btn sun" type="submit">Cerca</button></form>
-   <p class="fraglink"><a id="fragA" href="https://www.fragrantica.com/" target="_blank" rel="noopener">Oppure apri Fragrantica ↗</a></p>
-  </div>
   <p class="note" id="aiNote" hidden></p>
   <div id="discOut"></div>
   <section class="block"><h2>La tua wishlist</h2><p class="sub">I profumi che vuoi provare o comprare. Quando lo prendi, tocca “Preso!” e passa in collezione.</p><div id="wish" style="margin-top:6px"></div></section>
@@ -1469,11 +1478,11 @@ function resCard(r,i){
 }
 function renderScopri(){
  $('#sGate').hidden=!!smp;
- document.querySelectorAll('[data-act=disc],#sform button').forEach(b=>{b.disabled=!smp||!!(S.disc&&S.disc.busy)});
+ document.querySelectorAll('[data-act=disc]').forEach(b=>{b.disabled=!smp||!!(S.disc&&S.disc.busy)});{const sb=$('#sform button');if(sb)sb.disabled=!!(S.disc&&S.disc.busy)}
  const o=$('#discOut'),d=S.disc;
  if(!d)o.innerHTML='';
  else if(d.busy)o.innerHTML=`<p class="busy"><i></i>${esc(d.label)}: Claude sta cercando sul web… <button class="lnk" type="button" data-act="stopdisc">Annulla</button></p>`;
- else if(d.err)o.innerHTML=`<p class="err">${esc(d.err)}</p>`;
+ else if(d.err)o.innerHTML=`<p class="err">${esc(d.err)}</p>${d.q?`<p><a class="btn ghost" href="https://www.fragrantica.com/search/?query=${encodeURIComponent(d.q)}" target="_blank" rel="noopener">Cerca “${esc(d.q)}” su Fragrantica ↗</a></p>`:''}`;
  else o.innerHTML=`<h2 style="margin-top:26px">${esc(d.label)}</h2>${d.intro?`<p class="sub">${esc(d.intro)}</p>`:''}${d.res.length?`<div class="dgrid">${d.res.map(resCard).join('')}</div>`:'<p class="empty">Nessun risultato affidabile. Prova con parole diverse.</p>'}${d.sources&&d.sources.length?`<p class="src">Fonti: ${d.sources.map(s=>`<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.title||s.url)}</a>`).join(' · ')}</p>`:''}`;
  // schede
  const C=coll(),done=C.filter(p=>p.info).length,b=S.batch;
@@ -1510,7 +1519,7 @@ async function discover(kind,q){
   const res=(v&&Array.isArray(v.results)?v.results:[]).filter(r=>r&&typeof r.name==='string'&&typeof r.brand==='string'&&r.name.trim()).slice(0,8).map(r=>({name:str(r.name,160),brand:str(r.brand,120),why:str(r.why,300),info:cleanInfo({...r,url:r.url})}));
   const sources=(v&&Array.isArray(v.sources)?v.sources:[]).filter(s=>s&&okURL(s.url)).slice(0,8).map(s=>({url:s.url.slice(0,300),title:str(s.title,120)}));
   S.disc={busy:false,label,intro:str(v&&v.intro,300),res,sources};
- }catch(e){S.disc=e&&e.name==='AbortError'||discAbort.signal.aborted?null:{busy:false,label,err:errMsg(e)}}
+ }catch(e){if(e&&e.code==='not_allowed')S.aiOff=true;S.disc=e&&e.name==='AbortError'||discAbort.signal.aborted?null:{busy:false,label,q:kind==='search'?q:'',err:errMsg(e)}}
  renderScopri();
 }
 async function fetchInfo(p,signal){
@@ -1924,7 +1933,7 @@ $('#occTxt').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault
 $('#q').addEventListener('input',e=>{S.q=e.target.value;renderList()});
 document.addEventListener('input',e=>{if(e.target.id!=='fbq')return;S.fbq=e.target.value;const el=$('#fs-br');if(el){const h=filtersHTML(),m=h.match(/<div class="chips" id="fs-br">([\s\S]*?)<\/div><\/section>/);if(m)el.innerHTML=m[1]}});
 $('#sq').addEventListener('input',e=>{const v=e.target.value.trim();$('#fragA').href=v?'https://www.fragrantica.com/search/?query='+encodeURIComponent(v):'https://www.fragrantica.com/';$('#fragA').textContent=v?'Cerca “'+v+'” su Fragrantica ↗':'Oppure apri Fragrantica ↗'});
-$('#sform').addEventListener('submit',e=>{e.preventDefault();const v=$('#sq').value.trim();if(v)discover('search',v)});
+$('#sform').addEventListener('submit',e=>{e.preventDefault();const v=$('#sq').value.trim();if(!v)return;if(!smp||S.aiOff){window.open('https://www.fragrantica.com/search/?query='+encodeURIComponent(v),'_blank','noopener');return}discover('search',v)});
 let noteT=null;
 document.addEventListener('input',e=>{const t=e.target.dataset&&e.target.dataset.note;if(!t||!DAY_RX.test(t))return;const v=e.target.value;clearTimeout(noteT);noteT=setTimeout(()=>{const w=S.W.get(t);if(w)saveDoc('wears/'+t,{date:t,ids:w.ids,note:v,...(w.rv?{rv:true}:{})})},800)});
 document.addEventListener('focusout',e=>{if(e.target.id==='dayNote')setTimeout(()=>{if(document.activeElement&&document.activeElement.id==='dayNote')return;renderHero()},900)});
