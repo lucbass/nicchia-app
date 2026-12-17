@@ -818,12 +818,12 @@ main{padding-bottom:calc(var(--tabb) + 100px)!important}
 /* più respiro in home: boccetta e testi staccati dal box del giorno e dai box delle info */
 .hero .hrow{margin-top:var(--g1,34px)!important}
 .hero .hrow+.ibox,.hero .btns+.ibox,.hero .alt+.ibox{margin-top:var(--g2,42px)!important}
-.hero.t1 .hrow{margin-top:12px!important}
-.hero.t1 .hrow+.ibox,.hero.t1 .btns+.ibox,.hero.t1 .alt+.ibox{margin-top:12px!important}
-.hero.t1 .btns{margin-top:12px!important}.hero.t1 .alt{margin-top:6px!important}.hero.t1 .ibox{gap:5px!important;margin-top:10px!important}
-.hero.t1 .hero-txt .story{margin-top:8px!important}
-.hero.t2 .hero-txt .story{font-size:14.5px!important;line-height:1.35!important}
-.hero.t2 .btns .btn{min-height:42px!important}
+.hero.t1 .hero-txt .story{font-size:15px!important;line-height:1.36!important;margin-top:8px!important}
+.hero.t1 .btns{margin-top:14px!important}.hero.t1 .btns .btn{min-height:44px!important}.hero.t1 .alt{margin-top:6px!important}
+.hero.t1 .ibox{gap:5px!important}.hero.t1 .ibox>div{padding:8px 11px 9px!important}.hero.t1 .ibox>div.vt b{font-size:26px!important}
+.hero.t2 .hero-txt .story{font-size:14px!important;line-height:1.32!important}
+.hero.t2 .hrow{grid-template-columns:minmax(0,34%) minmax(0,1fr)!important}.hero.t2 .hcol{gap:16px!important}
+.hero.t2 .btns .btn{min-height:40px!important}.hero.t2 .ibox>div{padding:6px 10px 7px!important}
 /* chi preferisce meno trasparenza o più movimento ridotto */
 @media (prefers-reduced-transparency:reduce){
  .top.scrolled,.tabs{background:#101b2e}
@@ -843,7 +843,7 @@ main{padding-bottom:calc(var(--tabb) + 100px)!important}
 @media (prefers-reduced-motion:reduce){.qcard.nudge{animation:none}}
 @media (prefers-reduced-motion:reduce){.lens,.btn,.fchip,.cd,.row,.tabs button{transition:none}}
 </style>
-<meta name="nicchia-build" content="2026-12-17T14:56:14.803Z 80a550f14740">
+<meta name="nicchia-build" content="2026-12-17T15:06:06.606Z 48e7796e09e8">
 </head>
 <body>
 <header class="top"><div class="top-in"><span class="logo">La Niche</span><span class="today" id="todayLbl"></span><button class="gear" id="gear" type="button" data-act="settings" aria-label="Impostazioni, account e dati"><svg viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="3.6"/><path d="M4.8 20.2c1.1-3.7 3.9-5.6 7.2-5.6s6.1 1.9 7.2 5.6"/></svg></button></div></header>
@@ -1357,9 +1357,11 @@ function fitHero(){
  h.classList.remove('t1','t2');h.style.paddingBottom='';
  const low=()=>{const b=[...h.querySelectorAll('.ibox,.btns,.alt')].map(x=>x.getBoundingClientRect().bottom+window.scrollY);return b.length?Math.max(...b):0};
  const top=()=>c.getBoundingClientRect().top+window.scrollY-10;
- for(const [a,b] of [[34,42],[30,36],[26,30],[22,26],[18,22]]){h.style.setProperty('--g1',a+'px');h.style.setProperty('--g2',b+'px');if(low()<=top())return}
- h.classList.add('t1');fitName();
- if(low()<=top())return;h.classList.add('t2');fitName();
+ // lo stacco tra box del giorno, boccetta e box delle info resta sempre ampio: si recupera spazio altrove
+ for(const lv of [[],['t1'],['t1','t2']]){
+  h.classList.remove('t1','t2');h.classList.add(...lv);if(lv.length)fitName();
+  for(const [a,b] of [[34,42],[30,36],[28,32]]){h.style.setProperty('--g1',a+'px');h.style.setProperty('--g2',b+'px');if(low()<=top())return}
+ }
  if(low()>top())h.style.paddingBottom=Math.ceil(window.innerHeight-c.getBoundingClientRect().top+16)+'px';
 }
 addEventListener('resize',()=>{if(tab()==='oggi')fitHero()});
