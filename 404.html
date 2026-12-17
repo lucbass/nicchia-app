@@ -776,7 +776,7 @@ main{padding-bottom:calc(var(--tabb) + 100px)!important}
 }
 @media (prefers-reduced-motion:reduce){.lens,.btn,.fchip,.cd,.row,.tabs button{transition:none}}
 </style>
-<meta name="nicchia-build" content="2026-12-17T10:37:32.769Z 1854b4f9447f">
+<meta name="nicchia-build" content="2026-12-17T12:51:55.937Z 691f2f6439cb">
 </head>
 <body>
 <header class="top"><div class="top-in"><span class="logo">La Niche</span><span class="today" id="todayLbl"></span><button class="gear" id="gear" type="button" data-act="settings" aria-label="Impostazioni, account e dati"><svg viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="3.6"/><path d="M4.8 20.2c1.1-3.7 3.9-5.6 7.2-5.6s6.1 1.9 7.2 5.6"/></svg></button></div></header>
@@ -833,7 +833,7 @@ main{padding-bottom:calc(var(--tabb) + 100px)!important}
   <p class="sub">Qui trovi profumi <b>che non hai ancora</b>: Claude li cerca sul web partendo dai tuoi gusti. Quelli che ti incuriosiscono li salvi nella wishlist.</p>
   <form id="sform" class="bigsearch"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 20 20"/></svg><input id="sq" type="search" placeholder="Cerca un profumo, un brand, una nota…" autocomplete="off" aria-label="Cerca un profumo"><button class="btn sun" type="submit">Cerca</button></form>
   <p class="fraglink"><a id="fragA" href="https://www.fragrantica.com/" target="_blank" rel="noopener">Oppure apri Fragrantica ↗</a></p>
-  <div class="sgate" id="sGate" hidden><p>Senza accesso la ricerca apre Fragrantica. Con l’accesso cerca Claude, partendo dai tuoi gusti.</p><button class="btn sun" type="button" data-act="settings">Accedi</button></div>
+  <div class="sgate" id="sGate" hidden><p id="sGateT">Senza accesso la ricerca apre Fragrantica. Con l’accesso cerca Claude, partendo dai tuoi gusti.</p><button class="btn sun" type="button" data-act="settings">Accedi</button></div>
   <div class="asec"><h3>Ispirami</h3><div class="dtiles">
    <button type="button" data-act="disc" data-k="similar"><b>Simili ai miei preferiti</b><span>Partendo dai profumi a cui hai dato 9 e 10</span></button>
    <button type="button" data-act="disc" data-k="new"><b>Uscite recenti</b><span>Le novità di nicchia degli ultimi mesi</span></button>
@@ -1073,6 +1073,8 @@ async function askClaude(prompt,opts={}){
  try{r=await fetch(SB+'/functions/v1/nicchia-ai',{method:'POST',signal:opts.signal,headers:{apikey:SBK,Authorization:'Bearer '+s.accessToken,'Content-Type':'application/json'},body:JSON.stringify({prompt,web:!!opts.webSearch})})}
  catch(e){if(e&&e.name==='AbortError')throw e;throw fail('offline')}
  const b=await r.json().catch(()=>null);
+ if(!r.ok&&b&&(b.code==='ai_off'||b.code==='no_credit')){S.aiOff=b.code;setTimeout(()=>{try{renderAll()}catch(e){}},0)}
+ if(r.ok&&S.aiOff)S.aiOff=null;
  if(!r.ok)throw fail((b&&b.code)||(r.status===404?'not_configured':r.status===401||r.status===403?'not_allowed':r.status===429?'rate_limited':'http_'+r.status),r.status);
  return b||{};
 }
@@ -1150,7 +1152,7 @@ function clean(d,id){
 const strip=d=>({brand:d.brand,name:d.name,rating:d.rating??null,comment:d.comment||'',tags:d.tags||[],status:d.status||'',fmt:d.fmt||'',seasons:d.seasons||[],moments:d.moments||[],rv:!!d.rv,todo:!!d.todo,qty:d.qty??null,scia:d.scia??null,durata:d.durata??null,added:d.added||today(),ord:d.ord??0,photo:d.photo||'',info:d.info||null});
 
 /* scritture: sul telefono subito, online poco dopo */
-function errMsg(e){const c=e&&e.code;return({offline:'Non c’è connessione. Riprova quando sei online.',no_session:'Accedi dalle impostazioni per usare Claude.',not_allowed:'Questo account non è abilitato alle funzioni di Claude.',not_configured:'La funzione di Claude su Supabase non è ancora pronta.',rate_limited:'Troppe richieste a Claude, riprova tra qualche minuto.',overloaded:'Claude è molto richiesto in questo momento. Riprova tra poco.',bad_json:'Claude ha risposto in un formato inatteso. Riprova.',refusal:'Claude non ha potuto rispondere a questa richiesta.',paused:'La ricerca è durata troppo. Riprova.',bad_remote:'L’archivio online non è leggibile.'})[c]||'Qualcosa non ha funzionato'+(c?' ('+c+')':'')+'.'}
+function errMsg(e){const c=e&&e.code;return({offline:'Non c’è connessione. Riprova quando sei online.',no_session:'Accedi dalle impostazioni per usare Claude.',not_allowed:'Questo account non è abilitato alle funzioni di Claude.',ai_off:'Le funzioni AI non sono ancora attive.',no_credit:'Le funzioni AI sono in pausa: sul conto Anthropic non c’è credito.',not_configured:'La funzione di Claude su Supabase non è ancora pronta.',rate_limited:'Troppe richieste a Claude, riprova tra qualche minuto.',overloaded:'Claude è molto richiesto in questo momento. Riprova tra poco.',bad_json:'Claude ha risposto in un formato inatteso. Riprova.',refusal:'Claude non ha potuto rispondere a questa richiesta.',paused:'La ricerca è durata troppo. Riprova.',bad_remote:'L’archivio online non è leggibile.'})[c]||'Qualcosa non ha funzionato'+(c?' ('+c+')':'')+'.'}
 async function saveDoc(path,data){
  try{await idb.put(path,data)}catch(e){toast('Non riesco a salvare sul telefono. Riprova.');return false}
  applyDoc(path,data);changed();renderAll();return true;
@@ -1335,7 +1337,7 @@ function renderAsk(){
  $('#askCtx').innerHTML=`${esc(ctxLine(c))}${c.wx?'':` · <button class="lnk sm" type="button" data-act="wx">aggiungi il meteo</button>`}`;
  $('#occ').innerHTML=OCC.map(o=>`<button type="button" data-act="occ" data-o="${esc(o)}" aria-pressed="${S.occ===o}">${esc(o)}</button>`).join('');
  $('#mood').innerHTML=MOODS.map(o=>`<button type="button" data-act="mood" data-o="${esc(o)}" aria-pressed="${(S.moods||[]).includes(o)}">${esc(o)}</button>`).join('');
- $('#askNote').hidden=!!smp;
+ $('#askNote').hidden=!!smp&&!S.aiOff;$('#askNote').textContent=S.aiOff?errMsg({code:S.aiOff})+' Intanto scelgo io in base a voti, stagione, momento e meteo.':'Senza accesso scelgo io in base a voti, stagione, momento e meteo. Con l’accesso ragiona Claude, anche sul tuo racconto di ogni profumo.';
  const out=$('#askOut'),a=S.ask;$('#askBtn').disabled=!!(a&&a.busy)||!S.P.size;
  if(!a){out.innerHTML='';return}
  if(a.busy){out.innerHTML=`<p class="busy"><i></i>${smp?'Claude sta pensando alla tua giornata e sfogliando la collezione…':'Cerco nella collezione…'}</p>`;return}
@@ -1477,16 +1479,16 @@ function resCard(r,i){
  return`<article class="dcard">${bottle(p)}<div><h3>${esc(r.name)}</h3><p class="meta">${esc(r.brand)}${meta?' · '+esc(meta):''}</p>${inf.accords.length?`<div class="chips">${inf.accords.slice(0,5).map(a=>`<span class="tag">${esc(a)}</span>`).join('')}</div>`:''}${inf.description?`<p>${esc(inf.description)}</p>`:''}${notes.length?`<p class="note">Note: ${esc(notes.join(', '))}</p>`:''}${r.why?`<p><b>Per te:</b> ${esc(r.why)}</p>`:''}<div class="btns">${ex?`<span class="own">${ex.status==='wishlist'?'In wishlist':'Ce l’hai già'}</span><button class="btn ghost" type="button" data-act="open" data-id="${esc(ex.id)}">Scheda</button>`:`<button class="btn sun" type="button" data-act="addres" data-i="${i}" data-s="wishlist">+ Wishlist</button><button class="btn ghost" type="button" data-act="addres" data-i="${i}" data-s="flacone">+ Ce l’ho</button>`}<a class="btn ghost" href="${esc(fragURL(p))}" target="_blank" rel="noopener">Fragrantica ↗</a></div></div></article>`;
 }
 function renderScopri(){
- $('#sGate').hidden=!!smp;
- document.querySelectorAll('[data-act=disc]').forEach(b=>{b.disabled=!smp||!!(S.disc&&S.disc.busy)});{const sb=$('#sform button');if(sb)sb.disabled=!!(S.disc&&S.disc.busy)}
+ $('#sGate').hidden=!!smp&&!S.aiOff;$('#sGateT').textContent=S.aiOff?errMsg({code:S.aiOff})+' Intanto la ricerca apre Fragrantica.':'Senza accesso la ricerca apre Fragrantica. Con l’accesso cerca Claude, partendo dai tuoi gusti.';{const g=$('#sGate .btn');if(g)g.hidden=!!S.aiOff}
+ document.querySelectorAll('[data-act=disc]').forEach(b=>{b.disabled=!smp||!!S.aiOff||!!(S.disc&&S.disc.busy)});{const sb=$('#sform button');if(sb)sb.disabled=!!(S.disc&&S.disc.busy)}
  const o=$('#discOut'),d=S.disc;
  if(!d)o.innerHTML='';
  else if(d.busy)o.innerHTML=`<p class="busy"><i></i>${esc(d.label)}: Claude sta cercando sul web… <button class="lnk" type="button" data-act="stopdisc">Annulla</button></p>`;
- else if(d.err)o.innerHTML=`<p class="err">${esc(d.err)}</p>${d.q?`<p><a class="btn ghost" href="https://www.fragrantica.com/search/?query=${encodeURIComponent(d.q)}" target="_blank" rel="noopener">Cerca “${esc(d.q)}” su Fragrantica ↗</a></p>`:''}`;
+ else if(d.err)o.innerHTML=`<p class="${d.off?'note':'err'}">${esc(d.err)}</p>${d.q?`<p><a class="btn ghost" href="https://www.fragrantica.com/search/?query=${encodeURIComponent(d.q)}" target="_blank" rel="noopener">Cerca “${esc(d.q)}” su Fragrantica ↗</a></p>`:''}`;
  else o.innerHTML=`<h2 style="margin-top:26px">${esc(d.label)}</h2>${d.intro?`<p class="sub">${esc(d.intro)}</p>`:''}${d.res.length?`<div class="dgrid">${d.res.map(resCard).join('')}</div>`:'<p class="empty">Nessun risultato affidabile. Prova con parole diverse.</p>'}${d.sources&&d.sources.length?`<p class="src">Fonti: ${d.sources.map(s=>`<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.title||s.url)}</a>`).join(' · ')}</p>`:''}`;
  // schede
  const C=coll(),done=C.filter(p=>p.info).length,b=S.batch;
- $('#enrich').innerHTML=`<h2>Note olfattive della collezione</h2><p class="sub">Claude cerca piramide e accordi dei tuoi profumi: servono a consigliarti meglio in “Cosa mi metto”. ${done} di ${C.length} completati.</p><div class="prog"><i style="width:${C.length?done/C.length*100:0}%"></i></div>${b?`<p class="busy"><i></i>Cerco ${esc(b.cur)} (${b.i+1} di ${b.n})… <button class="lnk" type="button" data-act="stopbatch">Ferma</button></p>`:`<button class="btn sun" type="button" data-act="batch" ${!smp||done>=C.length||S.ro?'disabled':''}>Completa le prossime 5 schede</button>`}`;
+ $('#enrich').innerHTML=`<h2>Note olfattive della collezione</h2><p class="sub">Claude cerca piramide e accordi dei tuoi profumi: servono a consigliarti meglio in “Cosa mi metto”. ${done} di ${C.length} completati.</p><div class="prog"><i style="width:${C.length?done/C.length*100:0}%"></i></div>${b?`<p class="busy"><i></i>Cerco ${esc(b.cur)} (${b.i+1} di ${b.n})… <button class="lnk" type="button" data-act="stopbatch">Ferma</button></p>`:`<button class="btn sun" type="button" data-act="batch" ${!smp||S.aiOff||done>=C.length||S.ro?'disabled':''}>Completa le prossime 5 schede</button>`}`;
  // wishlist
  const W=[...S.P.values()].filter(p=>p.status==='wishlist').sort((a,b)=>(b.added||'').localeCompare(a.added||''));
  $('#wish').innerHTML=W.length?W.map(p=>`<div class="wrow">${rowHTML(p,true,null)}<button class="btn ghost" type="button" data-act="got" data-id="${esc(p.id)}">Preso!</button></div>`).join(''):'<p class="empty">La wishlist è vuota.</p>';
@@ -1504,7 +1506,7 @@ const FORMAT=`Rispondi SOLO con un oggetto JSON valido, testi in italiano, nessu
 Massimo 6 risultati. Solo profumi realmente esistenti e verificati.`;
 let discAbort=null;
 async function discover(kind,q){
- if(!smp||(S.disc&&S.disc.busy))return;
+ if(!smp||S.aiOff||(S.disc&&S.disc.busy))return;
  const d=new Date(),when=MESIF[d.getMonth()]+' '+d.getFullYear(),own=coll().map(p=>p.brand+' '+p.name).join('; ');
  let label,prompt;
  if(kind==='search'){label='Risultati per “'+q+'”';prompt=`Cerca sul web (preferisci Fragrantica, poi Parfumo e i siti dei brand): "${q}". Se è un profumo preciso, dai la sua scheda; se è un brand, una nota o un'idea, proponi i profumi di nicchia più pertinenti. Siamo a ${when}. ${taste()}\n${FORMAT}`}
@@ -1519,7 +1521,7 @@ async function discover(kind,q){
   const res=(v&&Array.isArray(v.results)?v.results:[]).filter(r=>r&&typeof r.name==='string'&&typeof r.brand==='string'&&r.name.trim()).slice(0,8).map(r=>({name:str(r.name,160),brand:str(r.brand,120),why:str(r.why,300),info:cleanInfo({...r,url:r.url})}));
   const sources=(v&&Array.isArray(v.sources)?v.sources:[]).filter(s=>s&&okURL(s.url)).slice(0,8).map(s=>({url:s.url.slice(0,300),title:str(s.title,120)}));
   S.disc={busy:false,label,intro:str(v&&v.intro,300),res,sources};
- }catch(e){if(e&&e.code==='not_allowed')S.aiOff=true;S.disc=e&&e.name==='AbortError'||discAbort.signal.aborted?null:{busy:false,label,q:kind==='search'?q:'',err:errMsg(e)}}
+ }catch(e){if(e&&e.code==='not_allowed')S.aiOff=true;S.disc=e&&e.name==='AbortError'||discAbort.signal.aborted?null:{busy:false,label,q:kind==='search'?q:'',off:!!(e&&(e.code==='ai_off'||e.code==='no_credit')),err:errMsg(e)}}
  renderScopri();
 }
 async function fetchInfo(p,signal){
@@ -1534,7 +1536,7 @@ Se non trovi la fragranza con ragionevole certezza rispondi {"found":false}.`;
  return i;
 }
 async function runBatch(){
- if(!smp||S.batch)return;
+ if(!smp||S.aiOff||S.batch)return;
  const todo=coll().filter(p=>!p.info).sort((a,b)=>(b.rating??-1)-(a.rating??-1)||a.ord-b.ord).slice(0,5);
  if(!todo.length)return;
  S.batch={i:0,n:todo.length,cur:todo[0].name,stop:false,ab:new AbortController()};renderScopri();
@@ -1850,7 +1852,7 @@ async function askToday(more){
  if(S.ask&&S.ask.busy||!S.P.size)return;
  const c=ctxNow();c.extra=$('#occTxt').value.trim();
  const exclude=more&&S.ask&&S.ask.res?[...(S.ask.ex||[]),...S.ask.res.map(r=>r.id)]:[];
- if(!smp){S.ask={res:localPicks(c,exclude),ex:exclude};renderAsk();return}
+ if(!smp||S.aiOff){S.ask={res:localPicks(c,exclude),ex:exclude};renderAsk();return}
  const wm=wearMap(),t=today(),d=c.date;
  const recent=[...wm.entries()].filter(([,e])=>(pday(t)-pday(e.last))/864e5<5).map(([id])=>id);
  const lines=wearable().filter(p=>!exclude.includes(p.id)&&!p.tags.includes(NO)).map(p=>{const w=wm.get(p.id);return[p.id,p.brand,p.name,p.rating==null?'-':fmtR(p.rating),FMT[p.fmt]||'-',seasonsOf(p).join('/')||'-',momentsOf(p).map(x=>MOM[x]).join('/')||'-',p.durata?DUR[p.durata]:'-',p.scia?SCIA[p.scia]:'-',fam(p)?fam(p)[1]:'-',p.info&&p.info.accords?p.info.accords.slice(0,4).join(','):'-',w?w.n+'x, ultima '+w.last:'mai',(p.comment||'').replace(/\s+/g,' ').slice(0,140)].join(' | ')}).join('\n');
