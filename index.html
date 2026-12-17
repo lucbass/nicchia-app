@@ -504,6 +504,7 @@ input:focus,select:focus,textarea:focus{border-color:#fff}
 .hf{min-width:0;padding-top:6px}
 .sheet .inv{display:block;width:100%;border:0!important;background:none!important;box-shadow:none!important;padding:0;margin:0;min-height:0;border-radius:0;color:var(--burg);outline:none}
 .sheet .inv.nm{font:400 30px/1.1 var(--serif)!important;resize:none;overflow:hidden;height:34px}
+.sheet .inv.nm{word-break:normal;overflow-wrap:normal;hyphens:none;-webkit-hyphens:none}
 .sheet .inv.br{font:500 18px/1.3 var(--sans)!important;margin-top:8px;height:26px}
 .sheet .inv::placeholder{color:color-mix(in srgb,var(--burg) 32%,transparent);opacity:1}
 .sheet .inv:focus::placeholder{color:color-mix(in srgb,var(--burg) 20%,transparent)}
@@ -820,7 +821,7 @@ main{padding-bottom:calc(var(--tabb) + 100px)!important}
 }
 @media (prefers-reduced-motion:reduce){.lens,.btn,.fchip,.cd,.row,.tabs button{transition:none}}
 </style>
-<meta name="nicchia-build" content="2026-12-17T13:35:03.146Z 9e29d1b032f8">
+<meta name="nicchia-build" content="2026-12-17T14:07:26.509Z e720a3e908fc">
 </head>
 <body>
 <header class="top"><div class="top-in"><span class="logo">La Niche</span><span class="today" id="todayLbl"></span><button class="gear" id="gear" type="button" data-act="settings" aria-label="Impostazioni, account e dati"><svg viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="3.6"/><path d="M4.8 20.2c1.1-3.7 3.9-5.6 7.2-5.6s6.1 1.9 7.2 5.6"/></svg></button></div></header>
@@ -974,7 +975,7 @@ function bottle(p,label,mode){
  let lab='';
  if(label){
   const nm=String(p.name||'');const t=nm.length>15?nm.slice(0,14)+'…':nm;const ly=y1+h*.44;
-  lab=`<g class="blab"><rect x="27" y="${ly}" width="66" height="34" fill="#fff"/><rect class="o" x="27" y="${ly}" width="66" height="34"/><text x="60" y="${ly+12}" text-anchor="middle" font-family="Inter Tight,sans-serif" font-size="6" font-weight="700" letter-spacing=".4" fill="#0b0b0b">${esc(String(p.brand||'').slice(0,20).toUpperCase())}</text><text x="60" y="${ly+27}" text-anchor="middle" font-family="Newsreader,serif" font-size="${t.length>11?10:12}" fill="#0b0b0b">${esc(t)}</text></g>`;
+  lab=`<g class="blab"><rect x="27" y="${ly}" width="66" height="34" fill="#fff"/><rect class="o" x="27" y="${ly}" width="66" height="34"/><text x="60" y="${ly+12}" text-anchor="middle" font-family="Inter Tight,sans-serif" font-size="6" font-weight="700" letter-spacing=".4" fill="#0b0b0b"${String(p.brand||'').slice(0,20).length*4.5>60?' textLength="60" lengthAdjust="spacingAndGlyphs"':''}>${esc(String(p.brand||'').slice(0,20).toUpperCase())}</text><text x="60" y="${ly+27}" text-anchor="middle" font-family="Newsreader,serif" font-size="${t.length>11?10:12}" fill="#0b0b0b"${t.length*(t.length>11?10:12)*.5>60?' textLength="60" lengthAdjust="spacingAndGlyphs"':''}>${esc(t)}</text></g>`;
  }
  const liq=mode==='empty'?`<path class="body" d="${s.b}"/>`:`<g clip-path="url(#k${n})"><rect class="liq" x="0" y="${lv}" width="120" height="${y2-lv+1}" fill="${c}"/></g>`;
  return `<svg class="bt${mode==='empty'?' dk':mode==='fill'?' fill':''}" viewBox="0 0 120 160" role="img" aria-label="${esc((mode==='empty'?'Flacone vuoto di ':'Flacone di ')+(p.name||''))}"><defs><clipPath id="k${n}"><path d="${s.b}"/></clipPath></defs><path d="${s.neck}" fill="currentColor"/><g fill="currentColor">${s.cap}</g>${liq}<path class="o" d="${s.b}"/>${lab}</svg>`;
@@ -1328,7 +1329,7 @@ function dayBox(c){const d=c.date;
  const wx=c.wx?`<div>${ico(wxIco(c.wx.code))}<b>${Math.round(c.wx.temp)}°</b><span>${esc(wxWord(c.wx.code))}</span></div>`:`<button type="button" data-act="wx">${ico('part')}<b>Meteo</b><span>tocca per attivarlo</span></button>`;
  return`<div class="daybox"><div class="dd"><small>${esc(GGF[d.getDay()])}</small><b>${d.getDate()}</b><span>${esc(c.part)}</span></div>${wx}<div>${ico(SEAI[c.season]||'leaf')}<b class="sm">${esc(c.season)}</b><span>stagione</span></div></div>`}
 function renderHero(){_renderHero();fitName()}
-function fitName(){const h=$('#hero h1');if(!h||!h.offsetParent)return;h.style.fontSize='';let f=parseFloat(getComputedStyle(h).fontSize);for(let i=0;i<40&&f>18;i++){const lh=parseFloat(getComputedStyle(h).lineHeight)||f*1.05;if(h.scrollWidth<=h.clientWidth+1&&h.offsetHeight<=lh*2+2)break;f-=1.5;h.style.fontSize=f+'px'}}
+function fitName(){const h=$('#hero h1');if(!h||!h.offsetParent)return;h.style.fontSize='';let f=parseFloat(getComputedStyle(h).fontSize);for(let i=0;i<50&&f>14;i++){const lh=parseFloat(getComputedStyle(h).lineHeight)||f*1.05;if(h.scrollWidth<=h.clientWidth+1&&h.offsetHeight<=lh*2+2)break;f-=1.5;h.style.fontSize=f+'px'}}
 addEventListener('resize',()=>fitName());
 function _renderHero(){
  const el=$('#hero');
@@ -1733,7 +1734,7 @@ function openDetail(id,seed){
  <div class="savebar"><p class="err" id="svW" role="alert"></p><button class="btn sun wide" type="button" data-act="s-save">${isNew?'Salva nella collezione':'Salva recensione'}</button><button class="btn ghost wide" type="button" data-act="s-draft">Salva come “ancora da recensire”</button><p class="req">Una recensione si registra solo con tutti i campi compilati: voto, stagione, momento, durata, scia, tipologia e racconto.</p></div>
  ${isNew?'':`<div class="danger" id="sh-d">${dangerH()}</div>`}`);
  const upHead=()=>{const b=$('#hBt');if(!b)return;b.innerHTML=bottle(d,true);$('#hMeta').innerHTML=metaH();$('#hProg').innerHTML=progH();const l=$('#fragL');if(l)l.href=fragURL(d)};
- const fit=()=>{const t=$('#nm');t.style.height='auto';t.style.height=t.scrollHeight+'px'};fit();requestAnimationFrame(fit);
+ const fit=()=>{const t=$('#nm');if(!t)return;t.style.fontSize='';const cs=getComputedStyle(t),w=t.clientWidth;if(w){const cx=(fit.c||(fit.c=document.createElement('canvas'))).getContext('2d');const long=(t.value||'').split(/\s+/).reduce((a,x)=>x.length>a.length?x:a,'');let f=parseFloat(cs.fontSize);for(let i=0;i<40&&f>16;i++){cx.font=cs.fontStyle+' '+cs.fontWeight+' '+f+'px '+cs.fontFamily;if(cx.measureText(long).width<=w-2)break;f-=1}t.style.setProperty('font-size',f+'px','important');cx.font=cs.fontStyle+' '+cs.fontWeight+' '+f+'px '+cs.fontFamily;t.style.overflowWrap=cx.measureText(long).width>w-2?'anywhere':''}t.style.height='auto';t.style.height=t.scrollHeight+'px'};fit();requestAnimationFrame(fit);if(document.fonts)document.fonts.ready.then(fit);
  const sugg=()=>{const el=$('#brS'),v=norm($('#br').value).trim();
   if(!v){el.hidden=true;return}
   const all=brands(),ex=all.find(b=>norm(b)===v),L=all.filter(b=>norm(b)!==v&&norm(b).startsWith(v)).concat(all.filter(b=>norm(b)!==v&&!norm(b).startsWith(v)&&norm(b).includes(v))).slice(0,5);
