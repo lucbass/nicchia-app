@@ -571,6 +571,35 @@ input:focus,select:focus,textarea:focus{border-color:#fff}
 .sheet .fmore{margin-top:30px;padding-top:0}
 .sheet .fmore summary{font:600 19px/1.2 var(--sans);color:var(--burg);opacity:.7}
 .sheet .fmore[open] summary{opacity:1}
+/* v3: home orizzontale, tab in fondo, fogli sotto la status bar, tastiera */
+:root{--tabb:max(8px,calc(env(safe-area-inset-bottom,0px) - 20px))}
+.tabs{bottom:var(--tabb)!important}
+.qcard{bottom:calc(var(--tabb) + 84px)!important}
+.toast{bottom:calc(var(--tabb) + 82px)!important}
+.hero{border:0!important;min-height:calc(100svh - 150px - env(safe-area-inset-top,0px));display:flex;align-items:center;padding:6px max(18px,4vw) 120px!important}
+.hero-in{display:block!important;width:100%!important;flex:1 1 auto;justify-items:normal!important;max-width:680px;margin:auto;text-align:left!important}
+.hero .kick{text-align:left;margin:0 0 4px}
+.hero .lab{margin:0}
+.hrow{display:grid;grid-template-columns:minmax(0,40%) minmax(0,1fr);gap:16px;align-items:center;margin-top:14px}
+.hero .hero-art{width:100%;aspect-ratio:1/1.12;border-radius:50%}
+.hero .bt{width:92%!important;margin:0 auto}
+.hero .pht{width:92%!important}
+.hero .hero-txt{display:flex;flex-direction:column;align-items:flex-start!important;text-align:left;max-width:none}
+.hero h1{font-size:clamp(30px,8.6vw,48px)!important;line-height:1.02;overflow-wrap:anywhere;hyphens:auto}
+.hero .brand{font-size:15px!important;margin:6px 0 12px!important}
+.hero .hchips{justify-content:flex-start!important}
+.hero .cmt{font:italic 400 17px/1.4 var(--serif);color:var(--mut);margin:14px 0 0;text-align:left}
+.hero .why{margin:10px 0 0!important;text-align:left}
+.hero .btns{justify-content:flex-start!important;margin-top:24px;align-items:center}
+.hero .rvbtn{margin-top:0;min-width:0}
+.hero .chg{margin:0 0 0 6px}
+.hero .msg{text-align:left}
+.scrim{padding-top:calc(env(safe-area-inset-top,0px) + 14px);top:var(--vvt,0px)!important;bottom:auto!important;height:var(--vvh,100%)}
+.sheet{max-height:100%!important}
+.sheet.tall{height:100%}
+.scrim.kb .sheet{margin-bottom:8px;padding-bottom:16px}
+.sheet .rb.good{background:#fff;color:var(--ink);border:1px solid rgba(0,0,0,.1)}
+.sheet .rb.hi{background:var(--burg);color:#fff}
 /* chi preferisce meno trasparenza o più movimento ridotto */
 @media (prefers-reduced-transparency:reduce){
  .top.scrolled,.tabs{background:#101b2e}
@@ -578,7 +607,7 @@ input:focus,select:focus,textarea:focus{border-color:#fff}
 }
 @media (prefers-reduced-motion:reduce){.lens,.btn,.fchip,.cd,.row,.tabs button{transition:none}}
 </style>
-<meta name="nicchia-build" content="2026-12-16T23:13:20.670Z 17ea990de8d3">
+<meta name="nicchia-build" content="2026-12-17T08:31:42.408Z b01baa0f460e">
 </head>
 <body>
 <header class="top"><div class="top-in"><span class="logo">La Niche</span><span class="today" id="todayLbl"></span><button class="gear" id="gear" type="button" data-act="settings" aria-label="Impostazioni, account e dati"><svg viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="3.6"/><path d="M4.8 20.2c1.1-3.7 3.9-5.6 7.2-5.6s6.1 1.9 7.2 5.6"/></svg></button></div></header>
@@ -1069,26 +1098,27 @@ function renderHero(){
  if(document.activeElement&&document.activeElement.id==='dayNote')return;
  const c=ctxNow(),t=today();
  const ph={brand:'La Niche',name:'',tags:[],comment:''};
- const frame=(p,body,mode)=>`<div class="hero-in"><div class="hero-art${mode==='empty'?' dk':''}" style="--c:${p.name?famColor(p):'#ffffff'}">${bottle(p,!!p.name,mode)}</div><div class="hero-txt"><p class="kick">${esc(ctxLine(c))}${c.wx?'':` · <button class="lnk sm" type="button" data-act="wx">attiva il meteo</button>`}</p>${body}</div></div>`;
- if(S.err&&!S.P.size){el.innerHTML=frame(ph,`<h1>La collezione non si apre</h1><p class="why msg">Questo browser non lascia salvare dati (forse sei in navigazione privata). Apri La Niche dall’icona sulla schermata Home.</p>`);return}
- if(!S.pOk&&!S.P.size){el.innerHTML=frame(ph,`<h1>Un attimo…</h1><p class="why msg">${S.slow?'L’archivio non risponde ancora. Controlla la connessione: continuo a riprovare da solo.':'Apro la tua collezione.'}</p>`);return}
- if(!S.P.size){el.innerHTML=frame(ph,`<h1>La collezione è vuota</h1><p class="why msg">Importa la tua collezione dal file, oppure aggiungi il primo profumo a mano.</p><div class="btns"><button class="btn sun" type="button" data-act="settings">Importa la collezione</button><button class="btn ghost" type="button" data-act="new">+ Aggiungi profumo</button></div>`);return}
+ const kick=`<p class="kick">${esc(ctxLine(c))}${c.wx?'':` · <button class="lnk sm" type="button" data-act="wx">attiva il meteo</button>`}</p>`;
+ const frame=(p,lab,info,acts,mode)=>`<div class="hero-in">${kick}${lab?`<p class="lab">${lab}</p>`:''}<div class="hrow"><div class="hero-art${mode==='empty'?' dk':''}" style="--c:${p.name?famColor(p):'#ffffff'}">${bottle(p,!!p.name,mode)}</div><div class="hero-txt">${info}</div></div>${acts?`<div class="btns">${acts}</div>`:''}</div>`;
+ const info=(p,extra)=>{const cm=(p.comment||'').split('\n')[0].trim();return`<h1>${esc(p.name)}</h1><p class="brand">${esc(p.brand)}</p><div class="hchips">${heroChips(p)}</div>${cm?`<p class="cmt">«${esc(cm.length>150?cm.slice(0,149)+'…':cm)}»</p>`:''}${extra||''}`};
+ if(S.err&&!S.P.size){el.innerHTML=frame(ph,'',`<h1>La collezione non si apre</h1><p class="why msg">Questo browser non lascia salvare dati (forse sei in navigazione privata). Apri La Niche dall’icona sulla schermata Home.</p>`);return}
+ if(!S.pOk&&!S.P.size){el.innerHTML=frame(ph,'',`<h1>Un attimo…</h1><p class="why msg">${S.slow?'L’archivio non risponde ancora. Controlla la connessione: continuo a riprovare da solo.':'Apro la tua collezione.'}</p>`);return}
+ if(!S.P.size){el.innerHTML=frame(ph,'',`<h1>La collezione è vuota</h1><p class="why msg">Importa la tua collezione dal file, oppure aggiungi il primo profumo a mano.</p>`,`<button class="btn sun" type="button" data-act="settings">Importa</button><button class="btn ghost" type="button" data-act="new">+ Aggiungi</button>`);return}
  const w=S.W.get(t),ids=(w?w.ids:[]).filter(id=>S.P.has(id));
  if(ids.length){
-  const p=S.P.get(ids[0]),others=ids.slice(1).map(id=>S.P.get(id)),pl=profileLine(p);
+  const p=S.P.get(ids[0]),others=ids.slice(1).map(id=>S.P.get(id));
+  const lay=others.length?`<p class="why">In layering con ${others.map(o=>`<button class="lnk" type="button" data-act="open" data-id="${esc(o.id)}">${esc(o.name)}</button>`).join(', ')}</p>`:'';
   if(!w.rv){
    const anim=S.fillAnim===p.id;S.fillAnim=null;
-   el.innerHTML=frame(p,`<p class="lab">Il profumo di oggi</p><h1>${esc(p.name)}</h1><p class="brand">${esc(p.brand)}</p><button class="btn sun rvbtn" type="button" data-act="review" data-id="${esc(p.id)}">Recensisci</button><button class="lnk sm chg" type="button" data-act="pick" data-mode="replace">Ho cambiato idea</button>`,anim?'fill':'');
+   el.innerHTML=frame(p,'Il profumo di oggi',info(p,lay),`<button class="btn sun rvbtn" type="button" data-act="review" data-id="${esc(p.id)}">Recensisci</button><button class="lnk sm chg" type="button" data-act="pick" data-mode="replace">Ho cambiato idea</button>`,anim?'fill':'');
    return;
   }
-  el.innerHTML=frame(p,`<p class="lab">Il profumo di oggi</p><h1>${esc(p.name)}</h1><p class="brand">${esc(p.brand)}</p><div class="hchips">${heroChips(p)}</div>${pl?`<p class="why">${esc(pl)}</p>`:''}${others.length?`<p class="why">In layering con ${others.map(o=>`<button class="lnk" type="button" data-act="open" data-id="${esc(o.id)}">${esc(o.name)}</button>`).join(', ')}</p>`:''}<label class="nl" for="dayNote">Com’è andata oggi?</label><textarea id="dayNote" data-note="${t}" rows="2" placeholder="Complimenti ricevuti, durata, sensazioni…">${esc(w.note||'')}</textarea><div class="btns"><button class="btn sun" type="button" data-act="open" data-id="${esc(p.id)}">${p.todo||revMissing(p).length?'Completa la recensione':'Modifica'}</button><button class="btn ghost" type="button" data-act="pick" data-mode="replace">Cambia</button><button class="btn ghost" type="button" data-act="pick" data-mode="add">+ Layering</button></div>`);
+  el.innerHTML=frame(p,'Il profumo di oggi',info(p,lay),`<button class="btn sun" type="button" data-act="open" data-id="${esc(p.id)}">${p.todo||revMissing(p).length?'Completa la recensione':'Modifica'}</button><button class="btn ghost" type="button" data-act="cday" data-day="${t}">La giornata</button>`);
   return;
  }
- const L=ranked(c);if(!L.length){el.innerHTML=frame(ph,`<h1>Niente da indossare</h1><p class="why msg">Tutti i profumi risultano finiti o in wishlist.</p>`);return}
- const p=L[S.sugg%Math.min(L.length,12)],wm=wearMap().get(p.id),bits=[...(p._why||[])].slice(0,2);
- bits.push(wm?'l’ultima volta il '+fmtD(wm.last):'mai segnato finora');
- const cm=(p.comment||'').split('\n')[0];
- el.innerHTML=frame(p,`<p class="lab">Il profumo del giorno</p><h1>${esc(p.name)}</h1><p class="brand">${esc(p.brand)}</p><div class="hchips">${heroChips(p)}</div><p class="why">${esc(bits.join(' · '))}</p>${cm?`<p class="why quote">«${esc(cm.length>160?cm.slice(0,159)+'…':cm)}»</p>`:''}<div class="btns"><button class="btn sun" type="button" data-act="wear" data-id="${esc(p.id)}">Lo indosso</button><button class="btn ghost" type="button" data-act="next">Un altro</button><button class="btn ghost" type="button" data-act="pick" data-mode="add">Scelgo io</button></div>`,'empty');
+ const L=ranked(c);if(!L.length){el.innerHTML=frame(ph,'',`<h1>Niente da indossare</h1><p class="why msg">Tutti i profumi risultano finiti o in wishlist.</p>`);return}
+ const p=L[S.sugg%Math.min(L.length,12)];
+ el.innerHTML=frame(p,'Il profumo del giorno',info(p),`<button class="btn sun" type="button" data-act="wear" data-id="${esc(p.id)}">Lo indosso</button><button class="btn ghost" type="button" data-act="next">Un altro</button><button class="btn ghost" type="button" data-act="pick" data-mode="add">Scelgo io</button>`,'empty');
 }
 /* campioni provati abbastanza: è ora di decidere */
 const BUY='da comprare',NO='bocciato';
@@ -1353,14 +1383,14 @@ function openFilters(){
 
 /* ---------- FOGLIO (scheda, scelta) ---------- */
 let lastFocus=null;
-function showSheet(html){lastFocus=document.activeElement;$('#sheet').innerHTML=html;$('#scrim').hidden=false;document.body.style.overflow='hidden';$('#sheet').scrollTop=0;const x=$('#sheet .x');if(x)x.focus({preventScroll:true})}
+function showSheet(html,cls){lastFocus=document.activeElement;$('#sheet').className='sheet'+(cls?' '+cls:'');$('#sheet').innerHTML=html;$('#scrim').hidden=false;document.body.style.overflow='hidden';$('#sheet').scrollTop=0;const x=$('#sheet .x');if(x)x.focus({preventScroll:true})}
 function closeSheet(){if($('#scrim').hidden)return;const f=S.onClose,af=S.after;S.onClose=null;S.after=null;S.ctl=null;S.pick=null;S.brandOpen=null;$('#scrim').hidden=true;document.body.style.overflow='';if(f)f();renderAll();if(af){af();return}if(lastFocus&&lastFocus.isConnected)lastFocus.focus({preventScroll:true});if(S.pendingConflict){const r=S.pendingConflict;S.pendingConflict=null;setTimeout(()=>conflict(r),300)}}
 
 function openPicker(day,mode){
  const t=today(),w=S.W.get(day);
  const title=day===t?(mode==='replace'?'Cambia il profumo di oggi':'Cosa indossi oggi?'):'Cosa indossavi '+(GGF[pday(day).getDay()])+' '+fmtD(day)+'?';
  S.pick={day,mode};
- showSheet(`<div class="sh-top"><h2>${esc(title)}</h2><button class="x" type="button" data-act="close" aria-label="Chiudi">×</button></div><input id="pq" type="search" placeholder="Cerca nella collezione…" autocomplete="off" aria-label="Cerca">${w&&w.ids.length?`<p><button class="lnk red" type="button" data-act="clearday">Togli quello che avevo segnato</button></p>`:''}<div id="pl" style="margin-top:8px"></div>`);
+ showSheet(`<div class="sh-top"><h2>${esc(title)}</h2><button class="x" type="button" data-act="close" aria-label="Chiudi">×</button></div><input id="pq" type="search" placeholder="Cerca nella collezione…" autocomplete="off" aria-label="Cerca">${w&&w.ids.length?`<p><button class="lnk red" type="button" data-act="clearday">Togli quello che avevo segnato</button></p>`:''}<div id="pl" style="margin-top:8px"></div>`,'tall');
  const R=ranked(),draw=()=>{const q=norm($('#pq').value).trim(),T=q.split(/\s+/);const L=(q?R.filter(p=>{const h=hay(p);return T.every(x=>h.includes(x))}):R).slice(0,80);$('#pl').innerHTML=L.length?L.map(p=>rowHTML(p,true,null).replace('data-act="open"','data-act="pickit"')).join(''):'<p class="empty">Nessun profumo trovato.</p>'};
  $('#pq').addEventListener('input',draw);draw();
 }
@@ -1690,6 +1720,9 @@ document.addEventListener('click',e=>{
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeSheet();else if(e.key==='Enter'&&e.target.id==='lgEmail'){e.preventDefault();const f=$('#lgPass');if(f)f.focus()}else if(e.key==='Enter'&&e.target.id==='lgPass'){e.preventDefault();settingsAct('s-login')}});
 document.addEventListener('change',e=>{if(e.target.id==='phFile'&&e.target.files&&e.target.files[0]){const f=e.target.files[0];e.target.value='';if(S.phSet)S.phSet(f);return}if(e.target.id==='impFile'&&e.target.files&&e.target.files[0]){const f=e.target.files[0];e.target.value='';readImport(f)}});
 $('#askBtn').addEventListener('click',()=>askToday(false));
+/* tastiera: il foglio resta nella parte visibile dello schermo */
+if(window.visualViewport){const vv=window.visualViewport,fit=()=>{const r=document.documentElement.style,kb=window.innerHeight-vv.height>120;r.setProperty('--vvh',vv.height+'px');r.setProperty('--vvt',vv.offsetTop+'px');$('#scrim').classList.toggle('kb',kb)};vv.addEventListener('resize',fit);vv.addEventListener('scroll',fit);fit()}
+
 let swX=null,swY=0;
 $('#cal').addEventListener('touchstart',e=>{const p=e.touches[0];swX=p.clientX;swY=p.clientY},{passive:true});
 $('#cal').addEventListener('touchend',e=>{if(swX==null)return;const p=e.changedTouches[0],dx=p.clientX-swX,dy=p.clientY-swY;swX=null;if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.5)shiftMonth(dx<0?1:-1)},{passive:true});
