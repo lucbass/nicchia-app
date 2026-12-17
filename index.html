@@ -826,9 +826,9 @@ main{padding-bottom:calc(var(--tabb) + 100px)!important}
 .hero.t2 .btns .btn{min-height:40px!important}.hero.t2 .ibox>div{padding:6px 10px 7px!important}
 .intro{position:fixed;inset:0;z-index:90;background:var(--burg);display:grid;place-items:center;pointer-events:none;overflow:hidden;animation:introbg .7s ease 1.7s forwards}
 @keyframes introbg{to{opacity:0;visibility:hidden}}
-.intro-w{position:relative;text-align:center;color:#fff;line-height:1;animation:introin .7s ease both}
+.intro-w{position:relative;text-align:left;color:#fff;line-height:1;animation:introin .7s ease both}
 @keyframes introin{from{opacity:0;transform:translateY(6px);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}
-.intro .i1{display:block;font:italic 400 17px/1 var(--serif);letter-spacing:.04em;margin-bottom:5px;opacity:.85}
+.intro .i1{display:block;font:italic 400 17px/1 var(--serif);letter-spacing:.04em;margin:0 0 5px 1px;opacity:.85}
 .intro .i2{display:block;font:400 34px/1 var(--serif);letter-spacing:-.01em}
 .intro .l{display:inline-block;animation:vap 1.15s cubic-bezier(.45,0,.6,1) forwards;animation-delay:calc(.8s + var(--d))}
 @keyframes vap{0%{transform:none;filter:blur(0);opacity:1}35%{opacity:.85}100%{transform:translate(var(--x),var(--y)) rotate(var(--r)) scale(1.7);filter:blur(12px);opacity:0}}
@@ -857,7 +857,7 @@ body.appin .top,body.appin main,body.appin .tabs{animation:appin .9s ease both}
 @media (prefers-reduced-motion:reduce){.qcard.nudge{animation:none}}
 @media (prefers-reduced-motion:reduce){.lens,.btn,.fchip,.cd,.row,.tabs button{transition:none}}
 </style>
-<meta name="nicchia-build" content="2026-12-17T15:12:29.061Z eb88e3e1d1e4">
+<meta name="nicchia-build" content="2026-12-17T15:16:29.918Z 6b83dc1e84bd">
 </head>
 <body>
 <div class="intro" id="intro" aria-hidden="true"><i class="m" style="--x:-40px;--y:-70px;--d:0s"></i><i class="m" style="--x:30px;--y:-90px;--d:0.1s"></i><i class="m" style="--x:0px;--y:-50px;--d:0.18s"></i><i class="m" style="--x:50px;--y:-40px;--d:0.26s"></i><i class="m" style="--x:-55px;--y:-30px;--d:0.3s"></i><div class="intro-w"><span class="i1"><span class="l" style="--x:-16px;--y:-34px;--r:-14deg;--d:0.05s">l</span><span class="l" style="--x:12px;--y:-42px;--r:16deg;--d:0.12s">a</span></span><span class="i2"><span class="l" style="--x:-30px;--y:-50px;--r:-18deg;--d:0s">N</span><span class="l" style="--x:-10px;--y:-66px;--r:8deg;--d:0.08s">i</span><span class="l" style="--x:2px;--y:-56px;--r:-10deg;--d:0.16s">c</span><span class="l" style="--x:16px;--y:-70px;--r:12deg;--d:0.1s">h</span><span class="l" style="--x:32px;--y:-48px;--r:20deg;--d:0.2s">e</span></span></div></div>
@@ -867,7 +867,7 @@ body.appin .top,body.appin main,body.appin .tabs{animation:appin .9s ease both}
 b.classList.add('intro');setTimeout(function(){b.classList.remove('intro');b.classList.add('appin')},t1);
 setTimeout(function(){b.classList.remove('appin');const i=document.getElementById('intro');if(i)i.remove()},t2)})();
 </script>
-<header class="top"><div class="top-in"><span class="logo">La Niche</span><span class="today" id="todayLbl"></span><button class="gear" id="gear" type="button" data-act="settings" aria-label="Impostazioni, account e dati"><svg viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="3.6"/><path d="M4.8 20.2c1.1-3.7 3.9-5.6 7.2-5.6s6.1 1.9 7.2 5.6"/></svg></button></div></header>
+<header class="top"><div class="top-in"><span class="logo">la Niche</span><span class="today" id="todayLbl"></span><button class="gear" id="gear" type="button" data-act="settings" aria-label="Impostazioni, account e dati"><svg viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="3.6"/><path d="M4.8 20.2c1.1-3.7 3.9-5.6 7.2-5.6s6.1 1.9 7.2 5.6"/></svg></button></div></header>
 
 <main>
 <section id="v-oggi">
@@ -2106,7 +2106,7 @@ function welHTML(){
   const acts=w.start?(empty?`<div class="wel-acts"><button class="btn sun" type="button" data-wel="new">Aggiungi il primo profumo</button>${session?'':'<button class="btn ghost" type="button" data-wel="login">Ho già un account</button>'}<button class="btn ghost" type="button" data-wel="import">Importa un file</button></div>`:`<div class="wel-acts"><button class="btn sun" type="button" data-wel="done">Torna alla collezione</button></div>`)+(inst?'<p class="wel-note">Per averla come un’app: in Safari tocca Condividi e poi “Aggiungi alla schermata Home”.</p>':''):'';
   const p=w.start?(empty?'Aggiungi a mano i tuoi profumi, oppure entra con l’account che ti hanno dato: la tua collezione arriva da sola.':'Puoi riaprire questa guida quando vuoi da Account.'):w.p;
   return`<section class="wel-pg" aria-label="${i+1} di ${WP.length}"><div class="wel-art" aria-hidden="true">${w.start?`<div class="wel-card"><svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></div>`:art}</div><p class="wel-k">${esc(w.k)}</p><h2 class="wel-h">${w.h}</h2><p class="wel-p">${esc(p)}</p>${acts}</section>`}).join('');
- return`<div class="wel-top"><span class="wel-brand">La Niche</span><button class="wel-skip" type="button" data-wel="skip">${empty?'Salta':'Chiudi'}</button></div><div class="wel-track" id="welT">${pg}</div><div class="wel-foot"><div class="wel-dots">${WP.map((_,i)=>`<i${i?'':' class="on"'}></i>`).join('')}</div><button class="btn sun wel-next" type="button" data-wel="next">Avanti</button></div>`;
+ return`<div class="wel-top"><span class="wel-brand">la Niche</span><button class="wel-skip" type="button" data-wel="skip">${empty?'Salta':'Chiudi'}</button></div><div class="wel-track" id="welT">${pg}</div><div class="wel-foot"><div class="wel-dots">${WP.map((_,i)=>`<i${i?'':' class="on"'}></i>`).join('')}</div><button class="btn sun wel-next" type="button" data-wel="next">Avanti</button></div>`;
 }
 function welPage(){const t=$('#welT');return t?Math.round(t.scrollLeft/Math.max(1,t.clientWidth)):0}
 function welSync(){const i=welPage();document.querySelectorAll('.wel-dots i').forEach((d,j)=>d.classList.toggle('on',j===i));const n=$('.wel-next');if(n)n.hidden=i===WP.length-1}
