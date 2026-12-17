@@ -605,7 +605,7 @@ input:focus,select:focus,textarea:focus{border-color:#fff}
 .top{padding-top:calc(env(safe-area-inset-top,0px) + 24px)!important;padding-bottom:14px!important}
 .gear,.gear[data-on=true]{box-shadow:none!important}
 body.kb .tabs,body.kb .qcard{display:none!important}
-main{padding-bottom:calc(var(--tabb) + 170px)!important}
+main{padding-bottom:calc(var(--tabb) + 100px)!important}
 /* sezioni: titolo come nella scheda di recensione, niente pannelli */
 .block,#askBlock,.profile,.grp,.calsum,.set{background:none!important;border:0!important;border-radius:0!important;padding:0!important;box-shadow:none!important}
 .block{margin-top:40px!important}
@@ -671,6 +671,33 @@ main{padding-bottom:calc(var(--tabb) + 170px)!important}
 .cd.on.has{box-shadow:inset 0 0 0 3px var(--burg),0 0 0 2px #fff!important}
 .cd.off,.cd.pad{background:transparent!important}
 .cd.off{box-shadow:inset 0 0 0 1px var(--hair,rgba(255,255,255,.08))}
+/* v5: home in una sola vista, card "?" libera, fogli più in basso */
+.hero h1{hyphens:none!important;-webkit-hyphens:none!important;overflow-wrap:normal!important;word-break:normal!important;line-height:1.05!important;font-size:clamp(30px,9.4vw,46px)!important}
+.hero .hrow{align-items:center}
+.hero .hero-txt .story{font:italic 400 16.5px/1.4 var(--serif);color:var(--ink);opacity:.85;white-space:pre-line;margin:12px 0 0;text-align:left}
+.hero .btns{margin-top:18px!important}
+.hero .btns .btn{min-height:46px;min-width:140px;font-size:15.5px}
+.hero .btns .btn.ghost{border:1.5px solid #fff!important;background:transparent!important}
+.hero .alt{margin-top:10px}
+.ibox{gap:6px;margin-top:16px!important}
+.ibox>div{border-radius:13px;padding:7px 10px 8px}
+.ibox small{font-size:9.5px;margin-bottom:2px;letter-spacing:.09em}
+.ibox b{font-size:13.5px;line-height:1.2}
+.ibox>div.vt b{font-size:24px}
+.ibox>div.cp b{font-size:15px}
+.qcard{bottom:calc(var(--tabb) + 84px)!important;z-index:21!important;width:52px!important;height:64px!important;font-size:34px!important}
+/* cosa mi metto: tutto in una vista */
+.askhead h2{font-size:clamp(28px,7vw,36px)!important}
+#askBlock .x{width:40px;height:40px}
+.asec{margin-top:18px}
+.asec h3{font-size:17px;margin-bottom:8px}
+.aseg{gap:6px}
+.aseg button{min-height:42px;font-size:14px;border-radius:12px}
+#askBlock input{min-height:44px}
+#askBtn{min-height:48px;margin-top:14px;font-size:16px}
+#askBlock .note{font-size:13px;margin-top:8px}
+/* fogli: partono più in basso, sotto l'ora e la batteria */
+.scrim{padding-top:calc(env(safe-area-inset-top,0px) + 46px)!important}
 /* chi preferisce meno trasparenza o più movimento ridotto */
 @media (prefers-reduced-transparency:reduce){
  .top.scrolled,.tabs{background:#101b2e}
@@ -678,7 +705,7 @@ main{padding-bottom:calc(var(--tabb) + 170px)!important}
 }
 @media (prefers-reduced-motion:reduce){.lens,.btn,.fchip,.cd,.row,.tabs button{transition:none}}
 </style>
-<meta name="nicchia-build" content="2026-12-17T08:50:29.270Z 4b95c71857b6">
+<meta name="nicchia-build" content="2026-12-17T09:30:16.788Z 2837e9f12b39">
 </head>
 <body>
 <header class="top"><div class="top-in"><span class="logo">La Niche</span><span class="today" id="todayLbl"></span><button class="gear" id="gear" type="button" data-act="settings" aria-label="Impostazioni, account e dati"><svg viewBox="0 0 24 24"><circle cx="12" cy="8.5" r="3.6"/><path d="M4.8 20.2c1.1-3.7 3.9-5.6 7.2-5.6s6.1 1.9 7.2 5.6"/></svg></button></div></header>
@@ -1163,13 +1190,16 @@ const OCC=['Ufficio','Cena','Appuntamento','Tempo libero','Evento elegante','Via
 const MOODS=['Fresco','Avvolgente','Pulito','Discreto','Audace','Sensuale'];
 function profileLine(p){const b=[];const m=momentsOf(p);if(m.length)b.push(m.length===2?'giorno e sera':MOM[m[0]].toLowerCase());if(p.scia)b.push('scia '+SCIA[p.scia]);if(p.durata)b.push('dura '+DUR[p.durata]);if(p.fmt)b.push(FMT[p.fmt].toLowerCase());return b.join(' · ')}
 function heroChips(p){return rb(p.rating)+(p.tags.includes('cop')?'<span class="copb lg">COP</span>':'')+seasonsOf(p).map(x=>`<span class="tag">${esc(x)}</span>`).join('')}
-function renderHero(){
+function renderHero(){_renderHero();fitName()}
+function fitName(){const h=$('#hero h1');if(!h||!h.offsetParent)return;h.style.fontSize='';let f=parseFloat(getComputedStyle(h).fontSize);for(let i=0;i<40&&f>18;i++){const lh=parseFloat(getComputedStyle(h).lineHeight)||f*1.05;if(h.scrollWidth<=h.clientWidth+1&&h.offsetHeight<=lh*2+2)break;f-=1.5;h.style.fontSize=f+'px'}}
+addEventListener('resize',()=>fitName());
+function _renderHero(){
  const el=$('#hero');
  const c=ctxNow(),t=today();
  const ph={brand:'La Niche',name:'',tags:[],comment:''};
  const kick=`<p class="kick">${esc(ctxLine(c))}${c.wx?'':` · <button class="lnk sm" type="button" data-act="wx">attiva il meteo</button>`}</p>`;
  const frame=(p,lab,head,more,acts,mode,alt)=>`<div class="hero-in">${kick}${lab?`<p class="lab">${lab}</p>`:''}<div class="hrow"><div class="hero-art${mode==='empty'?' dk':''}" style="--c:${p.name?famColor(p):'#ffffff'}">${bottle(p,!!p.name,mode)}</div><div class="hero-txt">${head}</div></div>${acts?`<div class="btns">${acts}</div>`:''}${alt||''}${more||''}</div>`;
- const head=p=>`<h1>${esc(p.name)}</h1><p class="brand">${esc(p.brand)}</p>`;
+ const head=p=>{const cm=(p.comment||'').trim();return`<h1>${esc(p.name)}</h1><p class="brand">${esc(p.brand)}</p>${cm?`<p class="story">${esc(cm)}</p>`:''}`};
  const more=(p,extra)=>{
   const wm=wearMap().get(p.id),se=seasonsOf(p),mo=momentsOf(p),f=fam(p),B=[];
   B.push(`<div class="vt"><small>Voto</small><b>${p.rating!=null?esc(fmtR(p.rating)):'–'}</b></div>`);
@@ -1181,8 +1211,7 @@ function renderHero(){
   if(f)B.push(`<div><small>Famiglia</small><b>${esc(f[1])}</b></div>`);
   if(p.fmt)B.push(`<div><small>Tipologia</small><b>${esc(FMT[p.fmt].toLowerCase())}</b></div>`);
   B.push(`<div><small>Indossato</small><b>${wm?wm.n+(wm.n===1?' volta':' volte'):'mai'}</b></div>`);
-  const cm=(p.comment||'').trim();
-  return`<div class="ibox">${B.join('')}</div>${extra||''}${cm?`<div class="story"><small>Il mio racconto</small><p>${esc(cm)}</p></div>`:''}`;
+  return`<div class="ibox">${B.join('')}</div>${extra||''}`;
  };
  const msg=(h,m,acts)=>frame(ph,'',`<h1>${h}</h1>`,`<p class="why msg">${m}</p>`,acts);
  if(S.err&&!S.P.size){el.innerHTML=msg('La collezione non si apre','Questo browser non lascia salvare dati (forse sei in navigazione privata). Apri La Niche dall’icona sulla schermata Home.');return}
